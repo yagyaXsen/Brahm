@@ -109,3 +109,46 @@ earlier automated record. Windows and Linux device behavior remains unverified.
 The foundation push and PR workflows for `a1dd6de` both finished successfully.
 The cancelled macOS check no longer blocks the recorded foundation build.
 [Push workflow](https://github.com/yagyaXsen/Brahm/actions/runs/48792216442) · [PR workflow](https://github.com/yagyaXsen/Brahm/actions/runs/48792225230)
+
+## Phase 1B two-way voice
+
+| Option | Evidence and trade-off |
+|---|---|
+| Apple Speech and AVAudioEngine | Selected for the macOS 14+ spike. System frameworks add no bundled model or external runtime. Local capability probe on macOS 27.2.1 returned `available=true, onDevice=true` for `en-US` and `available=true, onDevice=false` for `hi-IN`; the OS reported the Hindi asset missing. Capture requires microphone and speech usage strings and permission. [Apple on-device request](https://developer.apple.com/documentation/speech/sfspeechrecognitionrequest/requiresondevicerecognition) |
+| Apple SpeechAnalyzer | Candidate for newer macOS versions. Its on-device modules use system-managed assets and require a newer OS than the spike baseline. Evaluate supported locales and explicit asset installation. [Apple asset inventory](https://developer.apple.com/documentation/speech/assetinventory) |
+| whisper.cpp | MIT C/C++ runtime with offline multilingual models including English and Hindi. Upstream lists tiny at 75 MiB disk and about 273 MB memory and base at 142 MiB disk and about 388 MB memory before capture and app overhead. Quantization is available. VAD has a separate model. Package binaries and licensed model assets per OS/architecture and benchmark short commands before selecting it. [Upstream README](https://github.com/ggml-org/whisper.cpp) |
+| Vosk | Offline streaming candidate with Apache-2.0 small English (40 MB US or 36 MB Indian English) and Hindi (42 MB) models. Upstream cites about 300 MB runtime for small models generally. A constrained grammar could help with short commands. Separate language models and native-library packaging need testing, especially for mixed Hindi/English. [Model catalogue](https://alphacephei.com/vosk/models) |
+
+The probe buffers microphone audio for one native request and consumes only
+its final transcript in Rust. The accepted grammar is intentionally small.
+A low-confidence result can offer a specific visual action for confirmation.
+A spoken skip also requires confirmation. Start takes the approved simple
+Done path. Relative reschedule changes the one persisted reminder deadline.
+Explicit date/time and series changes need clarification and a future editor.
+The Hindi fixture covers a narrow command subset only. No models were
+downloaded for the probe.
+
+Capture runs for up to eight seconds, then allows up to two seconds for
+finalization. A pending OS permission prompt has a separate 30-second
+session expiry. The probe has a hard timeout and supports immediate release
+or cancellation. It has no separate acoustic VAD or silence-end tuning.
+A replacement reminder or a pause invalidates capture. Automatic
+conversation is process-local opt-in, requires previously granted OS
+permissions and starts after successful reminder playback exit. Preview and
+confirmation playback cannot open a conversation. The microphone is off
+during parsing, persistence and confirmation. The existing speech-monitor
+poll runs only while its speech process is active. Recognition uses callbacks,
+and the spike retains no audio and logs no transcripts.
+
+**PASS** · Locked macOS build, strict verification of the locally ad-hoc
+signed app bundle with both permission strings, local English offline
+capability, and eleven Rust tests covering the core and simulated callbacks. **UNAVAILABLE ON THIS MAC** · Hindi
+offline capability. **MANUAL VALIDATION REQUIRED** · Actual microphone input,
+permission and denial prompts, audible confirmation, the automatic listening
+window, and session CPU, memory and latency. No two-way capture performance
+was measured. Desktop control of the signed bundle timed out. During the owner run, record Talk-to-Mic-on and release-to-Saved
+latency, and sample the main app, attributable speech services, and WebKit
+processes before capture, during capture and after confirmation. Record OS,
+locale, app build, sample count and median/range. Repeat offline and compare
+with an output-only baseline. Keep conversation approval as the production
+foundation gate.

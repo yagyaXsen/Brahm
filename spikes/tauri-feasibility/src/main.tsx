@@ -1,7 +1,7 @@
 import { invoke, isTauri } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 
@@ -12,8 +12,10 @@ interface Reminder {
   next_at: number | null;
   revision: number;
   retries: number;
-  state: 'scheduled' | 'awaiting' | 'completed' | 'overdue';
+  state: 'scheduled' | 'awaiting' | 'completed' | 'overdue' | 'skipped' | 'acknowledged';
 }
+
+type VoiceMode = 'output_only' | 'push_to_talk' | 'conversation';
 
 interface Snapshot {
   reminders: Reminder[];
@@ -21,6 +23,16 @@ interface Snapshot {
   visual_status: string;
   speech: string;
   paused: boolean;
+  voice: {
+    mode: VoiceMode;
+    supported: boolean;
+    hindi: boolean;
+    busy: boolean;
+    listening: boolean;
+    status: string;
+    confirm_skip: boolean;
+    review: string | null;
+  };
 }
 
 const overlay = isTauri() && getCurrentWindow().label === 'overlay';
@@ -39,7 +51,9 @@ function message(error: unknown) {
 
 function App() {
   const [snapshot, setSnapshot] = useState<Snapshot>();
+  const heldReply = useRef<{ operation: Promise<void>; target: { id: number; revision: number } } | null>(null);
   const [error, setError] = useState('');
+  const [delay, setDelay] = useState('30');
   const [title, setTitle] = useState("Hey, it's time to solve your five DSA questions.");
 
   useEffect(() => {
@@ -88,10 +102,73 @@ function App() {
 
   if (overlay) {
     const item = snapshot?.active;
-    return <main>
+    const voice = snapshot?.voice;
+    const target = item && { id: item.id, revision: item.revision };
+    const startHold = () => {
+      if (target && !heldReply.current && !voice?.busy && !snapshot?.paused) {
+        heldReply.current = { operation: command('voice_start', target), target };
+      }
+    };
+    const endHold = (submit: boolean) => {
+      const pending = heldReply.current;
+      heldReply.current = null;
+      if (pending) void pending.operation.then(() => command(submit ? 'voice_submit' : 'voice_cancel', pending.target));
+    };
+    const visual = (kind: string) => void command('voice_action', {
+      ...target, action: { kind, minutes: Number(delay) },
+    });
+    return <main onKeyDown={(event) => {
+      if (target && event.key === 'Escape' && (voice?.busy || voice?.confirm_skip || voice?.review)) {
+        event.preventDefault();
+        void command('voice_cancel', target);
+      }
+    }}>
       <h1>{item?.title ?? 'Reminder'}</h1>
       <p>{item ? formatTime(item.due) : 'No current delivery.'}</p>
+      {voice && <p role="status">{voice.status} · Mic {voice.listening ? 'on' : 'off'}</p>}
       {item && actions(item)}
+      {target && <>
+        <div className="actions">
+          <label htmlFor="delay">Delay in minutes</label>
+          <input id="delay" type="number" min="1" max="1440" value={delay}
+            onChange={(event) => setDelay(event.currentTarget.value)} />
+          <button onClick={() => visual('snooze')}>Snooze</button>
+          <button onClick={() => visual('reschedule')}>Reschedule</button>
+          <button onClick={() => visual('acknowledge')}>Acknowledge</button>
+          <button onClick={() => visual('start')}>Start now</button>
+          <button onClick={() => visual('skip')}>{voice?.confirm_skip ? 'Confirm skip' : 'Skip this reminder'}</button>
+        </div>
+        <div className="actions">
+          {voice?.mode !== 'output_only' && <button disabled={!voice || voice.busy || !!snapshot?.paused}
+            onClick={() => void command('voice_start', target)}>Talk</button>}
+          {voice?.mode === 'push_to_talk' && <button
+            onPointerDown={(event) => {
+              if (event.button !== 0) return;
+              event.currentTarget.setPointerCapture(event.pointerId);
+              startHold();
+            }}
+            onPointerUp={() => endHold(true)}
+            onPointerCancel={() => endHold(false)}
+            onKeyDown={(event) => {
+              if (event.key === ' ' && !event.repeat) {
+                event.preventDefault();
+                startHold();
+              }
+            }}
+            onKeyUp={(event) => {
+              if (event.key === ' ') {
+                event.preventDefault();
+                endHold(true);
+              }
+            }}
+            onBlur={() => endHold(false)}
+          >Hold to talk (Space)</button>}
+          {voice?.review && <button onClick={() => visual('confirm_voice')}>{voice.review}</button>}
+          {voice?.listening && <button onClick={() => void command('voice_submit', target)}>Finish reply</button>}
+          {(voice?.busy || voice?.confirm_skip || voice?.review) && <button onClick={() => void command('voice_cancel', target)}>Cancel reply</button>}
+          <button onClick={() => void command('stop_speech')}>Stop speech</button>
+        </div>
+      </>}
       <button onClick={() => void command('dismiss')}>Dismiss</button>
       {error && <p role="alert">{error}</p>}
     </main>;
@@ -102,6 +179,21 @@ function App() {
     {error && <p role="alert">{error}</p>}
     <p>{snapshot?.visual_status ?? 'Connecting to the desktop shell…'}</p>
     {snapshot && <p role="status">Speech · {snapshot.speech}</p>}
+    {snapshot?.voice.supported && <div className="actions">
+      <label htmlFor="voice-mode">Voice input</label>
+      <select id="voice-mode" value={snapshot.voice.mode} onChange={(event) =>
+        void command('voice_configure', { mode: event.currentTarget.value, hindi: snapshot.voice.hindi })}>
+        <option value="output_only">Voice output only</option>
+        <option value="push_to_talk">Push-to-talk</option>
+        <option value="conversation">Allow an automatic 8-second reply after reminders</option>
+      </select>
+      <label htmlFor="voice-language">Recognition locale</label>
+      <select id="voice-language" value={snapshot.voice.hindi ? 'hi' : 'en'} onChange={(event) =>
+        void command('voice_configure', { mode: snapshot.voice.mode, hindi: event.currentTarget.value === 'hi' })}>
+        <option value="en">English (US)</option>
+        <option value="hi">Hindi (India, probe)</option>
+      </select>
+    </div>}
     <form onSubmit={(event) => {
       event.preventDefault();
       void command('create_sample', { title, delaySeconds: 30 });
@@ -125,7 +217,7 @@ function App() {
         <strong>{item.title}</strong>
         <span>{item.state} · {formatTime(item.due)} · {item.retries}/3 retries</span>
         {item.next_at != null && <span>Next delivery · {formatTime(item.next_at)}</span>}
-        {item.state !== 'completed' && actions(item)}
+        {item.state !== 'completed' && item.state !== 'skipped' && actions(item)}
       </li>)}
     </ul>
   </main>;

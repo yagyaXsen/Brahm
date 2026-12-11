@@ -53,3 +53,9 @@ Approve Phase 2 after a real Mac run and a credible Windows device validation pa
 This evidence covers the Phase 1B build. Microphone recognition, detailed
 focus and accessibility checks, and Windows and Linux device operation
 remain open.
+
+| Two-way voice check | macOS | Windows | Linux |
+|---|---|---|---|
+| On-device recognition capability | PASS · en-US capability flag on the owner Mac. Hindi offline asset unavailable. | NOT TESTED | NOT TESTED |
+| Audio capture and transcription | MANUAL VALIDATION REQUIRED · Both push-to-talk and opt-in conversation | NOT TESTED · Button fallback | NOT TESTED · Button fallback |
+| Voice intent and persistence | PASS · Deterministic Rust/SQLite and simulated callback tests. MANUAL VALIDATION REQUIRED · Actual spoken snooze. | Shared automated logic | Shared automated logic |

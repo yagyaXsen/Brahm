@@ -103,3 +103,12 @@ keyboard parity, explicit automatic-listening opt-in and persisted
 confirmation. The owner reported passing the twelve macOS output and
 lifecycle checks. Production foundation work awaits review of real
 microphone feasibility. [Validation matrix](18-platform-validation-matrix.md)
+
+## ADR 10 · Probe on-device recognition on macOS
+
+Use Apple Speech with AVAudioEngine in a narrow macOS adapter for the
+first microphone probe. Request access on the deliberate Talk action and
+require an on-device recognizer before opening capture. The Windows and
+Linux spike keeps button actions. Compare local cross-platform engines
+only after recording actual recognition quality, latency and resource
+cost. [Feasibility evidence](17-cross-platform-feasibility.md#phase-1b-two-way-voice)

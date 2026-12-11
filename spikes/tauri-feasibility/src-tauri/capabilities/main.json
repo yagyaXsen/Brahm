@@ -4,6 +4,6 @@
   "permissions": [
     "core:event:allow-listen", "core:event:allow-unlisten",
     "allow-snapshot", "allow-create-sample", "allow-act", "allow-reconcile", "allow-open-overlay", "allow-quit",
-    "allow-set-paused", "allow-speech-sample", "allow-stop-speech"
+    "allow-set-paused", "allow-speech-sample", "allow-stop-speech", "allow-voice-configure"
   ]
 }

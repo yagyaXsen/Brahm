@@ -1,3 +1,5 @@
+pub mod voice;
+
 use rusqlite::{params, Connection, OptionalExtension, TransactionBehavior};
 use serde::Serialize;
 use std::path::Path;
@@ -6,7 +8,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 const RETRIES: [i64; 3] = [300, 900, 1800];
 const CATCH_UP: i64 = 1800;
 const SELECT: &str =
-    "SELECT id, title, due, next_at, revision, retries, anchor, state FROM reminder";
+    "SELECT id, title, due, next_at, revision, retries, anchor, coalesce(disposition, state) FROM reminder";
 
 pub trait Clock {
     fn now(&self) -> i64;
@@ -76,8 +78,12 @@ impl<C: Clock> Store<C> {
         let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
         match version {
-            0 => tx.execute_batch(include_str!("migration.sql"))?,
-            1 => {}
+            0 => {
+                tx.execute_batch(include_str!("migration.sql"))?;
+                tx.execute_batch(include_str!("migration-2.sql"))?;
+            }
+            1 => tx.execute_batch(include_str!("migration-2.sql"))?,
+            2 => {}
             _ => return Err(Error::Storage),
         }
         tx.commit()?;
@@ -108,18 +114,41 @@ impl<C: Clock> Store<C> {
 
     pub fn complete(&mut self, id: i64, revision: i64) -> Result<()> {
         self.update(
-            "UPDATE reminder SET state='completed', next_at=NULL, revision=revision+1
+            "UPDATE reminder SET state='completed', disposition=NULL, next_at=NULL, revision=revision+1
              WHERE id=?1 AND revision=?2 AND state!='completed'",
             params![id, revision],
         )
     }
 
     pub fn snooze(&mut self, id: i64, revision: i64) -> Result<()> {
-        let due = self.clock.now().saturating_add(600);
+        self.postpone(id, revision, 10)
+    }
+
+    pub fn postpone(&mut self, id: i64, revision: i64, minutes: u16) -> Result<()> {
+        if !(1..=1440).contains(&minutes) {
+            return Err(Error::InvalidInput);
+        }
+        let due = self.clock.now().saturating_add(i64::from(minutes) * 60);
         self.update(
-            "UPDATE reminder SET due=?3, next_at=?3, anchor=NULL, state='scheduled', revision=revision+1
+            "UPDATE reminder SET due=?3, next_at=?3, anchor=NULL, state='scheduled', disposition=NULL, revision=revision+1
              WHERE id=?1 AND revision=?2 AND state!='completed'",
             params![id, revision, due],
+        )
+    }
+
+    pub fn skip(&mut self, id: i64, revision: i64) -> Result<()> {
+        self.update(
+            "UPDATE reminder SET state='completed', disposition='skipped',
+             next_at=NULL, revision=revision+1 WHERE id=?1 AND revision=?2 AND state='awaiting'",
+            params![id, revision],
+        )
+    }
+
+    pub fn acknowledge(&mut self, id: i64, revision: i64) -> Result<()> {
+        self.update(
+            "UPDATE reminder SET next_at=NULL, disposition='acknowledged', revision=revision+1
+             WHERE id=?1 AND revision=?2 AND state='awaiting'",
+            params![id, revision],
         )
     }
 

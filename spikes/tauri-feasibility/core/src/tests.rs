@@ -175,3 +175,58 @@ fn simultaneous_deadlines_are_claimed_once_in_order() {
     assert_eq!(followups.len(), 1);
     assert_eq!(followups[0].id, second);
 }
+
+#[test]
+fn voice_delay_replaces_followup_and_rejects_replayed_revision() {
+    let time = Time::new();
+    let mut store = Store::open(":memory:", time.clone()).unwrap();
+    let id = store.create("Voice test", 30).unwrap();
+    time.at(1030);
+    let claim = store.reconcile().unwrap().pop().unwrap();
+    assert!(matches!(
+        store.postpone(id, claim.revision, 0),
+        Err(Error::InvalidInput)
+    ));
+    store.postpone(id, claim.revision, 30).unwrap();
+    assert!(matches!(
+        store.postpone(id, claim.revision, 30),
+        Err(Error::StaleRevision)
+    ));
+    assert_eq!(store.list().unwrap()[0].next_at, Some(2830));
+    time.at(1330);
+    assert!(store.reconcile().unwrap().is_empty());
+    time.at(2830);
+    let next = store.reconcile().unwrap().pop().unwrap();
+    assert_eq!(next.due, 2830);
+    store.skip(id, next.revision).unwrap();
+    let item = store.list().unwrap().pop().unwrap();
+    assert_eq!(item.state, "skipped");
+    assert_eq!(item.next_at, None);
+}
+
+#[test]
+fn upgrades_legacy_database_before_voice_actions() {
+    let time = Time::new();
+    let path = std::env::temp_dir().join(format!("brahm-legacy-{}.sqlite", std::process::id()));
+    {
+        let db = Connection::open(&path).unwrap();
+        db.execute_batch(include_str!("migration.sql")).unwrap();
+        db.execute(
+            "INSERT INTO reminder (title, due, next_at) VALUES ('Legacy', 1000, 1000)",
+            [],
+        )
+        .unwrap();
+    }
+    {
+        let mut store = Store::open(&path, time.clone()).unwrap();
+        let claim = store.reconcile().unwrap().pop().unwrap();
+        store.acknowledge(claim.id, claim.revision).unwrap();
+    }
+    let mut reopened = Store::open(&path, time).unwrap();
+    let item = &reopened.list().unwrap()[0];
+    assert_eq!(item.next_at, None);
+    assert_eq!(item.state, "acknowledged");
+    assert!(reopened.reconcile().unwrap().is_empty());
+    drop(reopened);
+    std::fs::remove_file(path).unwrap();
+}

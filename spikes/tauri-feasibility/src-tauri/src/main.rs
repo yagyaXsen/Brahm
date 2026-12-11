@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod speech;
+mod voice_input;
 
 use brahm_feasibility_core::{Error, Reminder, Store, SystemClock};
 use serde::Serialize;
@@ -30,6 +31,7 @@ struct Runtime {
     playback: Mutex<speech::Playback>,
     speech_change: Notify,
     tray_available: bool,
+    voice: Mutex<voice_input::VoiceInput>,
 }
 
 #[derive(Serialize)]
@@ -39,6 +41,7 @@ struct Snapshot {
     visual_status: &'static str,
     speech: &'static str,
     paused: bool,
+    voice: voice_input::VoiceSnapshot,
 }
 
 #[tauri::command]
@@ -57,6 +60,7 @@ fn snapshot(window: WebviewWindow, runtime: State<'_, Runtime>) -> Result<Snapsh
             .transpose()?
             .flatten(),
         visual_status,
+        voice: runtime.voice.lock().map_err(|_| Error::Storage)?.snapshot(),
         speech: runtime
             .playback
             .lock()
@@ -115,6 +119,11 @@ fn act(
             .map_err(|_| Error::Storage)?
             .stop_owner((id, revision));
         if *active == Some((id, revision)) {
+            runtime
+                .voice
+                .lock()
+                .map_err(|_| Error::Storage)?
+                .new_reminder();
             *active = None;
             if let Some(panel) = app.get_webview_window("overlay") {
                 let _ = panel.hide();
@@ -132,7 +141,8 @@ fn reconcile(runtime: State<'_, Runtime>) {
 }
 
 #[tauri::command]
-fn dismiss(window: WebviewWindow) -> Result<()> {
+fn dismiss(window: WebviewWindow, app: AppHandle, runtime: State<'_, Runtime>) -> Result<()> {
+    voice_input::cancel(&app, &runtime)?;
     window.hide().map_err(|_| Error::InvalidInput)
 }
 
@@ -141,6 +151,7 @@ fn set_pause(app: &AppHandle, runtime: &Runtime, paused: bool) -> Result<()> {
     let _store = runtime.store.lock().map_err(|_| Error::Storage)?;
     runtime.paused.store(paused, Ordering::Relaxed);
     if paused {
+        runtime.voice.lock().map_err(|_| Error::Storage)?.cancel();
         runtime.playback.lock().map_err(|_| Error::Storage)?.stop();
     }
     runtime.change.notify_one();
@@ -158,6 +169,7 @@ fn speech_sample(app: AppHandle, runtime: State<'_, Runtime>) -> Result<()> {
     if runtime.paused.load(Ordering::Relaxed) {
         return Err(Error::InvalidInput);
     }
+    runtime.voice.lock().map_err(|_| Error::Storage)?.cancel();
     play(
         &runtime,
         "Hey, it's time to solve your five DSA questions.",
@@ -187,10 +199,23 @@ async fn monitor_speech(app: AppHandle) {
     loop {
         runtime.speech_change.notified().await;
         loop {
-            let (running, updated) = match runtime.playback.lock() {
-                Ok(mut playback) => playback.poll(),
+            let ((running, updated, finished), generation) = match runtime.playback.lock() {
+                Ok(mut playback) => (playback.poll(), playback.generation()),
                 Err(_) => return,
             };
+            if let Some(reminder) = finished {
+                let handle = app.clone();
+                let _ = app.run_on_main_thread(move || {
+                    let runtime = handle.state::<Runtime>();
+                    let current = runtime
+                        .playback
+                        .lock()
+                        .is_ok_and(|playback| playback.generation() == generation);
+                    if current {
+                        voice_input::after_playback(&handle, reminder);
+                    }
+                });
+            }
             if updated {
                 changed(&app);
             }
@@ -232,7 +257,7 @@ fn overlay(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     }
     WebviewWindowBuilder::new(app, "overlay", WebviewUrl::App("index.html".into()))
         .title("Brahm Reminder")
-        .inner_size(400.0, 270.0)
+        .inner_size(440.0, 410.0)
         .always_on_top(true)
         .visible(false)
         .focused(false)
@@ -288,6 +313,9 @@ fn show_claim(app: &AppHandle, id: i64, revision: i64) {
     let Ok(Some(item)) = store.awaiting(id, revision) else {
         return;
     };
+    if let Ok(mut voice) = runtime.voice.lock() {
+        voice.new_reminder();
+    }
     if !runtime.paused.load(Ordering::Relaxed) {
         play(&runtime, &item.title, Some((id, revision)));
     }
@@ -367,8 +395,11 @@ fn main() {
                 playback: Mutex::default(),
                 speech_change: Notify::new(),
                 tray_available: tray,
+                voice: Mutex::default(),
             });
             let handle = app.handle().clone();
+            #[cfg(target_os = "macos")]
+            voice_input::native::init(handle.clone());
             tauri::async_runtime::spawn(monitor_speech(handle.clone()));
             tauri::async_runtime::spawn(drive(handle));
             Ok(())
@@ -377,6 +408,7 @@ fn main() {
             if let WindowEvent::CloseRequested { api, .. } = event {
                 if window.label() == "overlay" {
                     api.prevent_close();
+                    let _ = voice_input::cancel(window.app_handle(), &window.state::<Runtime>());
                     let _ = window.hide();
                 } else if window.label() == "main" {
                     api.prevent_close();
@@ -398,12 +430,20 @@ fn main() {
             set_paused,
             speech_sample,
             stop_speech,
+            voice_input::voice_configure,
+            voice_input::voice_start,
+            voice_input::voice_submit,
+            voice_input::voice_cancel,
+            voice_input::voice_action,
             quit
         ])
         .build(tauri::generate_context!())
         .expect("build Brahm feasibility application")
         .run(|app, event| match event {
             tauri::RunEvent::Exit => {
+                if let Ok(mut voice) = app.state::<Runtime>().voice.lock() {
+                    voice.cancel();
+                }
                 if let Ok(mut playback) = app.state::<Runtime>().playback.lock() {
                     playback.stop();
                 }
