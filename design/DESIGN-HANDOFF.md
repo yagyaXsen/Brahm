@@ -93,7 +93,19 @@ The prototype's preview runtime is a reimplementation of the canvas format made 
 
 Fixes 1–3 and 7 were applied to the prototype boards and synced back to the original canvas.
 
-## 8. Open decisions (owner to decide)
+## 8. Owner-approved decisions (2026-12-12)
+
+The product owner approved these decisions from this handoff. They are no longer open:
+
+| Decision | Approved value | Spec |
+|---|---|---|
+| Window dimensions | Minimum 800×600, default 1120×760 | PLATFORM-SPEC §2 |
+| Sidebar breakpoint | Collapses to 60 px below 960 px of window width | PLATFORM-SPEC §3 |
+| Content width | Maximum 1040 px (Settings 840, Integrations 900), left-aligned | PLATFORM-SPEC §3 |
+| Reduced motion | Removes movement and keeps short fades of 120 ms or less | MOTION-SPEC |
+| Confirmation ring | Semantic success ring and check (`success-ring` / `success`) | COMPONENT-SPECIFICATIONS §1, §8 |
+
+## 9. Open decisions (owner to decide)
 
 | # | Question | Recommendation |
 |---|---|---|
@@ -105,7 +117,7 @@ Fixes 1–3 and 7 were applied to the prototype boards and synced back to the or
 | D6 | App icon | The concepts in `assets/brand/` are directional. Commission a final icon and outline the wordmark |
 | D7 | Theme default | Follow the system. Boards show dark as the brand-forward default |
 
-## 9. Scope guard
+## 10. Scope guard
 
 Out of scope for this handoff, and not to be inferred from it:
 - Rust implementation, the scheduler, database or speech services.
