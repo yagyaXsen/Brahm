@@ -11,7 +11,7 @@ Phases 0 and 1 cover the architecture revision and isolated technical spike. Pha
 | 4 · Production engine | Durable recovery, quiet hours, serialized voice, actionable panel and snooze/reschedule/follow-ups. |
 | 5 · Platform adapters | macOS and Windows native tests, Linux compatibility and graceful fallback. |
 | 6 · External integrations | Read-only EventKit, provider contracts, identity reconciliation, permissions and duplicate prevention. Assess future providers separately. |
-| 7 · Conversational features | Optional deterministic parsing and structured intents, later push-to-talk, task shortcuts and supported context signals. |
+| 7 · Conversational features | MVP push-to-talk and opt-in bounded conversation for deterministic reminder intents. Task shortcuts and broader context are later work. |
 | 8 · Quality and packaging | Resource benchmarks, accessibility, reliability, security and OS-specific packaging verification. |
 
 Use the [platform matrix](18-platform-validation-matrix.md) for Phase 1 sign-off. Resolve native feasibility blockers or approve a documented fallback before starting the production foundation.

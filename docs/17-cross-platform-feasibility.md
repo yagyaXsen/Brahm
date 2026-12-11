@@ -96,3 +96,16 @@ CPU sample to the scheduler or establish sustained idle CPU. Hidden-window
 and active-speech memory remain MANUAL VALIDATION REQUIRED. Compare repeated
 samples of the main process and its attributable WebKit and speech processes
 with the dashboard open, hidden and speaking.
+
+## Owner-reported macOS device results
+
+The owner reported PASS for application startup, audible voice playback,
+Stop speech, scheduled delivery, background execution, floating reminder,
+menu bar, snooze, completion, pause and resume, restart recovery, and physical
+sleep and wake. These twelve observations apply to the Phase 1B output-only
+spike. The prior tool-side desktop control restriction remains part of the
+earlier automated record. Windows and Linux device behavior remains unverified.
+
+The foundation push and PR workflows for `a1dd6de` both finished successfully.
+The cancelled macOS check no longer blocks the recorded foundation build.
+[Push workflow](https://github.com/yagyaXsen/Brahm/actions/runs/48792216442) · [PR workflow](https://github.com/yagyaXsen/Brahm/actions/runs/48792225230)

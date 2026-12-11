@@ -6,11 +6,11 @@ Use local templates and system speech through the platform speech adapter. List 
 
 Use one cancellable priority queue across reminders and previews. Reminder delivery preempts preview. Recheck eligibility before playback. Record callbacks as playback outcomes, without assuming audible sound from a callback. If audio route or mute prevents hearing speech, visual actions remain available. Test routing and interruption on each desktop OS. Handle cancel, finish and failure even when the item revision changes during playback.
 
-## P1 input
+## MVP voice input
 
 Push-to-talk requests microphone and speech permissions in context. Stop synthesis and wait for playback shutdown before opening the microphone. Show Listening, Transcribing and Review states. Bound capture to a short interaction, close the input stream on release, cancellation or timeout, and offer a transcript edit. Prefer on-device recognition when available for the selected locale. If unavailable, offer typing or buttons. Network-backed recognition requires separate informed opt-in. Discard audio and transcript after the interaction unless the user explicitly saves resulting reminder content.
 
-## P1 intents
+## MVP reminder intents
 
 Pipeline is user input → local parser → optional opted-in model → schema validation → scoped target resolution → preview/confirmation → existing command handler → persisted result. Mutating intents carry an expected target revision after resolution.
 

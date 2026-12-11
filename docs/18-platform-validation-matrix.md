@@ -32,3 +32,24 @@ macOS and Windows are the primary product targets. Validate on the owner’s Mac
 8. On macOS, use the [Swift research checklist](18-manual-validation-checklist.md) with a disposable Apple Reminders list for EventKit permission and identity behavior. Keep source records unchanged from Brahm.
 
 Approve Phase 2 after a real Mac run and a credible Windows device validation path. Resolve build or IPC issues and document accepted fallbacks for unresolved native behavior. Validate Linux coverage before making Linux support claims.
+
+## Owner device evidence · macOS Phase 1B
+
+| Check | Status |
+|---|---|
+| Application startup | PASS · Owner reported |
+| Audible voice playback | PASS · Owner reported |
+| Stop speech | PASS · Owner reported |
+| Scheduled reminder | PASS · Owner reported |
+| Background execution | PASS · Owner reported |
+| Floating reminder | PASS · Owner reported |
+| Menu bar | PASS · Owner reported |
+| Snooze | PASS · Owner reported |
+| Completion | PASS · Owner reported |
+| Pause and resume | PASS · Owner reported |
+| Restart recovery | PASS · Owner reported |
+| Physical sleep and wake | PASS · Owner reported |
+
+This evidence covers the Phase 1B build. Microphone recognition, detailed
+focus and accessibility checks, and Windows and Linux device operation
+remain open.

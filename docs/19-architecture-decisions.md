@@ -93,3 +93,13 @@ recurrence identity with the preserved Swift probe. Consider a helper only if
 bindings or packaging require it. Evaluate `SMAppService.mainApp` in a
 signed bundle for an explicit user-controlled login toggle, including OS
 approval and de-registration. [Apple EventKit access](https://developer.apple.com/documentation/eventkit/accessing-the-event-store)
+
+## ADR 09 · Adopt the approved design and validate two-way voice first
+
+The foundation includes handoff commit `b2c7693` and the subsequent
+owner-approved layout and motion decisions. The [handoff](../design/DESIGN-HANDOFF.md)
+governs production screens. Bounded two-way voice enters the MVP with
+keyboard parity, explicit automatic-listening opt-in and persisted
+confirmation. The owner reported passing the twelve macOS output and
+lifecycle checks. Production foundation work awaits review of real
+microphone feasibility. [Validation matrix](18-platform-validation-matrix.md)
