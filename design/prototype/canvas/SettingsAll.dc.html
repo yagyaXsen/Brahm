@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brahm — Settings, all sections</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 2440px; height: 1400px; box-sizing: border-box; padding: 40px; background: #0C0C0C; color: #FAFAFA; font-family: Geist, -apple-system, 'Segoe UI', system-ui, sans-serif; font-size: 13px; font-feature-settings: 'tnum'; display: flex; flex-direction: column; gap: 28px">
+  <header>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Settings · every section</h1>
+    <p style="margin: 6px 0 0; color: #A1A1A1">Each panel is the right-hand pane of the Settings window (sidebar as on the Voice interaction board). Rows are grouped, never carded.</p>
+  </header>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; align-items: start">
+    <sc-for list="{{ panes }}" as="p" hint-placeholder-count="7">
+      <section style="display: flex; flex-direction: column; gap: 18px; padding: 24px; border: 1px solid #1F1F1F; border-radius: 14px; background: #0F0F0F">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">{{ p.title }}</h2>
+        <sc-for list="{{ p.groups }}" as="g" hint-placeholder-count="2">
+          <div>
+            <h3 style="margin: 0 0 8px; font-size: 13px; font-weight: 600">{{ g.name }}</h3>
+            <div style="border: 1px solid #2B2B2B; border-radius: 10px; background: #161616">
+              <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; box-sizing: border-box; border-top: {{ r.sep }}">
+                  <div style="flex: 1; min-width: 0">
+                    <div style="color: {{ r.labelColor }}">{{ r.label }}</div>
+                    <sc-if value="{{ r.hasHelp }}" hint-placeholder-val="{{ false }}"><div style="color: #A1A1A1; font-size: 12px; margin-top: 2px">{{ r.help }}</div></sc-if>
+                  </div>
+                  <sc-if value="{{ r.isSwitch }}" hint-placeholder-val="{{ false }}">
+                    <span role="switch" aria-checked="{{ r.ariaOn }}" aria-label="{{ r.label }}" style="flex: none; width: 34px; height: 20px; border-radius: 10px; background: {{ r.track }}; position: relative; opacity: {{ r.op }}"><span style="position: absolute; top: 2px; left: {{ r.knobX }}; width: 16px; height: 16px; border-radius: 50%; background: {{ r.knob }}"></span></span>
+                  </sc-if>
+                  <sc-if value="{{ r.isValue }}" hint-placeholder-val="{{ true }}"><span style="flex: none; color: {{ r.valueColor }}">{{ r.value }}</span></sc-if>
+                  <sc-if value="{{ r.isButton }}" hint-placeholder-val="{{ false }}"><span style="flex: none; height: 28px; line-height: 28px; padding: 0 12px; border: 1px solid {{ r.btnBorder }}; border-radius: 7px; color: {{ r.btnColor }}">{{ r.value }}</span></sc-if>
+                  <sc-if value="{{ r.isSeg }}" hint-placeholder-val="{{ false }}">
+                    <span style="flex: none; display: flex; border: 1px solid #2B2B2B; border-radius: 7px; overflow: hidden">
+                      <sc-for list="{{ r.opts }}" as="o" hint-placeholder-count="3"><span style="height: 26px; line-height: 26px; padding: 0 10px; font-size: 12px; background: {{ o.bg }}; color: {{ o.fg }}">{{ o.t }}</span></sc-for>
+                    </span>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ p.isAppearance }}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+            <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; border: 2px solid #E5E5E5; background: #0C0C0C; display: flex; overflow: hidden"><span style="width: 30%; background: #111111; border-right: 1px solid #2B2B2B"></span><span style="flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 6px"><span style="height: 6px; width: 60%; background: #404040; border-radius: 3px"></span><span style="height: 6px; width: 80%; background: #292929; border-radius: 3px"></span></span></div><span style="font-size: 12px; text-align: center">Dark</span></div>
+            <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; border: 1px solid #2B2B2B; background: #FAFAFA; display: flex; overflow: hidden"><span style="width: 30%; background: #F4F4F4; border-right: 1px solid #E5E5E5"></span><span style="flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 6px"><span style="height: 6px; width: 60%; background: #D4D4D4; border-radius: 3px"></span><span style="height: 6px; width: 80%; background: #E8E8E8; border-radius: 3px"></span></span></div><span style="font-size: 12px; text-align: center; color: #A1A1A1">Light</span></div>
+            <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 72px; border-radius: 8px; border: 1px solid #2B2B2B; background: linear-gradient(90deg, #0C0C0C 50%, #FAFAFA 50%)"></div><span style="font-size: 12px; text-align: center; color: #A1A1A1">Match system</span></div>
+          </div>
+        </sc-if>
+      </section>
+    </sc-for>
+    <section style="padding: 24px; border: 1px dashed #2B2B2B; border-radius: 14px; color: #A1A1A1; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #FAFAFA">Voice interaction</h2>
+      <p style="margin: 0">Shown full size on its own board, “Settings · Voice interaction”. Section order: General, Appearance, Voice, Voice interaction, Reminders, Quiet hours, Privacy, About.</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sw = (label, on, help, disabled) => ({ kind: 'switch', label, on, help, disabled });
+    const val = (label, value, help, tone) => ({ kind: 'value', label, value, help, tone });
+    const btn = (label, value, help, danger) => ({ kind: 'button', label, value, help, danger });
+    const seg = (label, opts, sel, help) => ({ kind: 'seg', label, opts, sel, help });
+    const P = [
+      { title: 'General', groups: [
+        { name: 'Startup', rows: [sw('Open at login', true, 'Needs approval in System Settings › Login Items'), sw('Keep running when the window closes', true, 'Reminders keep arriving from the menu bar'), val('On launch, show', 'Today ▾')] },
+        { name: 'Time', rows: [seg('Clock', ['12-hour', '24-hour'], 0), val('Week starts on', 'Monday ▾')] } ] },
+      { title: 'Appearance', isAppearance: true, groups: [
+        { name: 'Theme', rows: [seg('Appearance', ['Dark', 'Light', 'System'], 0), seg('Density', ['Comfortable', 'Compact'], 0), sw('Reduce motion', false, 'Also follows the system setting')] } ] },
+      { title: 'Voice', groups: [
+        { name: 'Speech', rows: [sw('Speak reminders', true), val('Voice', 'Samantha · English (US) ▾', 'Voices installed on this Mac'), btn('Preview', '▶ Play'), val('Speaking rate', '1.0×  ─────●──'), val('Volume', 'System')] },
+        { name: 'Discretion', rows: [sw('Discreet speech', false, 'Say “You have a reminder” instead of the title'), sw('Stay silent in meetings', false, 'Unsupported on this Mac — no camera/mic-in-use signal', true)] } ] },
+      { title: 'Reminders', groups: [
+        { name: 'Defaults', rows: [val('Interaction', 'Conversation ▾'), val('Default snooze', '10 minutes ▾')] },
+        { name: 'If there is no response', rows: [val('Follow up every', '10 minutes ▾'), val('Stop after', '3 follow-ups ▾', 'Then the reminder is marked Missed'), val('Missed reminders', 'Show in Today ▾')] } ] },
+      { title: 'Quiet hours', groups: [
+        { name: 'Schedule', rows: [sw('Quiet hours', true, 'Reminders wait silently and appear when quiet hours end'), val('From', '10:30 PM'), val('Until', '7:00 AM'), seg('Days', ['M', 'T', 'W', 'T', 'F', 'S', 'S'], -1)] },
+        { name: 'Exceptions', rows: [sw('Let high-priority reminders speak', false), btn('Pause everything', 'For 1 hour ▾')] } ] },
+      { title: 'Privacy', groups: [
+        { name: 'Microphone', rows: [val('Access', 'Allowed', 'Opens only while the listening indicator is on', 'ok'), sw('Keep transcripts', false, 'Audio is never stored')] },
+        { name: 'Data', rows: [val('Online services', 'None', 'No reminder text or audio leaves this Mac'), val('Diagnostics', 'Off', 'Never includes reminder titles'), btn('Delete all local data…', 'Delete…', 'Removes reminders, settings and activity', true)] } ] },
+      { title: 'About', groups: [
+        { name: 'Brahm', rows: [val('Version', '[VERSION] (build [BUILD])'), val('Platform', 'macOS 15 · Apple silicon'), val('Speech output', 'System voices'), val('Speech input', '[ENGINE] · on-device'), btn('Licenses', 'View'), btn('Diagnostics', 'Export…', 'A text file without reminder titles')] } ] }
+    ];
+    const panes = P.map((p) => ({ ...p, isAppearance: !!p.isAppearance, groups: p.groups.map((g) => ({ ...g, rows: g.rows.map((r, i) => ({
+      ...r, sep: i ? '1px solid #222222' : '0', hasHelp: !!r.help,
+      labelColor: r.disabled ? '#858585' : '#FAFAFA',
+      isSwitch: r.kind === 'switch', isValue: r.kind === 'value', isButton: r.kind === 'button', isSeg: r.kind === 'seg',
+      ariaOn: r.on ? 'true' : 'false', track: r.on ? '#E5E5E5' : '#404040', knob: r.on ? '#0C0C0C' : '#A1A1A1', knobX: r.on ? '16px' : '2px', op: r.disabled ? 0.45 : 1,
+      valueColor: r.tone === 'ok' ? '#8FD19E' : '#A1A1A1',
+      btnBorder: r.danger ? '#6B3434' : '#404040', btnColor: r.danger ? '#F08A8A' : '#FAFAFA',
+      opts: (r.opts || []).map((t, k) => { const on = r.sel === -1 ? k < 5 : k === r.sel; return { t, bg: on ? '#E5E5E5' : 'transparent', fg: on ? '#0C0C0C' : '#A1A1A1' }; })
+    })) })) }));
+    return { panes };
+  }
+}
+</script>
+</body>
+</html>

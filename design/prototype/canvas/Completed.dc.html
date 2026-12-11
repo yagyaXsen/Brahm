@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brahm — Completed (light)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAFA}
+a{color:#525252}a:hover{color:#171717}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; background: #FAFAFA; color: #171717; font-family: Geist, -apple-system, 'Segoe UI', system-ui, sans-serif; font-size: 13px; font-feature-settings: 'tnum'">
+  <dc-import name="Sidebar" active="completed" dark="{{ false }}" hint-size="224px,760px"></dc-import>
+  <main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 40px 32px 32px; display: flex; flex-direction: column; gap: 22px; position: relative; max-width: 1040px">
+    <header>
+      <div style="color: #6B6B6B; font-size: 12px; margin-bottom: 6px">Last 30 days</div>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Completed</h1>
+    </header>
+    <sc-for list="{{ days }}" as="d" hint-placeholder-count="2">
+      <section>
+        <h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 600">{{ d.name }}</h2>
+        <div style="border-top: 1px solid #E5E5E5">
+          <sc-for list="{{ d.items }}" as="r" hint-placeholder-count="2">
+            <div style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 8px; border-bottom: 1px solid #EEEEEE">
+              <span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 50%; background: #171717; display: grid; place-items: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+              <div style="flex: 1; min-width: 0">
+                <div style="font-size: 14px">{{ r.title }}</div>
+                <div style="color: #525252; font-size: 12px; margin-top: 2px">{{ r.meta }}</div>
+              </div>
+              <span style="font-size: 11px; color: #525252; border: 1px solid #E5E5E5; border-radius: 5px; padding: 2px 6px; background: #FFFFFF">{{ r.source }}</span>
+              <span style="width: 120px; text-align: right; color: #525252">{{ r.done }}</span>
+              <sc-if value="{{ r.undo }}" hint-placeholder-val="{{ false }}"><button type="button" style="all: unset; width: 48px; text-align: right; color: #171717; font-weight: 500; cursor: pointer">Undo</button></sc-if>
+              <sc-if value="{{ r.noUndo }}" hint-placeholder-val="{{ true }}"><span style="width: 48px"></span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-for>
+    <p style="margin: 0; color: #6B6B6B; font-size: 12px">Completing one occurrence of a repeating reminder never removes the ones after it.</p>
+
+    <div role="status" style="position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 8px 0 14px; background: #171717; color: #FAFAFA; border-radius: 10px; box-shadow: 0 10px 24px rgba(0,0,0,.18)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8FD19E" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      <span>Solve five DSA questions completed · next Mon 1:00 PM</span>
+      <button type="button" style="all: unset; height: 28px; padding: 0 10px; border-radius: 6px; background: #2B2B2B; cursor: pointer">Undo</button>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const days = [
+      { name: 'Today', items: [
+        { title: 'Solve five DSA questions', meta: 'Scheduled 1:00 PM · said “I’ve done it” · weekdays, next Mon', source: 'Brahm', done: '1:24 PM', undo: true },
+        { title: 'Morning stretch', meta: 'Scheduled 8:00 AM · Done button', source: 'Brahm', done: '8:04 AM', undo: true } ] },
+      { name: 'Yesterday', items: [
+        { title: 'Pick up dry cleaning', meta: 'Completed in Brahm only · still open in Apple Reminders', source: 'Apple Reminders', done: '6:10 PM' },
+        { title: 'Evening walk', meta: 'Scheduled 7:30 PM · after 1 follow-up', source: 'Brahm', done: '7:52 PM' } ] }
+    ];
+    return { days: days.map((d) => ({ ...d, items: d.items.map((r) => ({ ...r, undo: !!r.undo, noUndo: !r.undo })) })) };
+  }
+}
+</script>
+</body>
+</html>
