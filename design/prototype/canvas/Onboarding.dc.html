@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brahm — Onboarding, interaction mode</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A1A1A1}a:hover{color:#FAFAFA}
+</style>
+</helmet>
+<div style="width: 1120px; height: 760px; box-sizing: border-box; background: #0C0C0C; color: #FAFAFA; font-family: Geist, -apple-system, 'Segoe UI', system-ui, sans-serif; font-size: 13px; display: flex; flex-direction: column; align-items: center; padding: 48px 0 32px">
+  <div role="progressbar" aria-label="Setup progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="3" aria-valuetext="Step 3 of 5" style="display: flex; align-items: center; gap: 8px">
+    <span style="width: 24px; height: 3px; border-radius: 2px; background: #A1A1A1"></span>
+    <span style="width: 24px; height: 3px; border-radius: 2px; background: #A1A1A1"></span>
+    <span style="width: 40px; height: 3px; border-radius: 2px; background: #FAFAFA"></span>
+    <span style="width: 24px; height: 3px; border-radius: 2px; background: #2B2B2B"></span>
+    <span style="width: 24px; height: 3px; border-radius: 2px; background: #2B2B2B"></span>
+    <span style="margin-left: 8px; color: #858585; font-size: 12px; font-feature-settings: 'tnum'">3 of 5</span>
+  </div>
+
+  <div style="width: 560px; flex: 1; display: flex; flex-direction: column; gap: 22px; padding-top: 48px">
+    <div style="text-align: center">
+      <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">How will you answer Brahm?</h1>
+      <p style="margin: 10px auto 0; color: #A1A1A1; font-size: 14px; max-width: 440px">When a reminder speaks, you can reply out loud or just click. You can change this any time.</p>
+    </div>
+
+    <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+      <legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Interaction mode</legend>
+      <label style="display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid #E5E5E5; border-radius: 12px; background: #161616; cursor: pointer">
+        <input type="radio" name="m" checked style="accent-color: #E5E5E5; margin: 0">
+        <div style="flex: 1">
+          <div style="font-weight: 600; font-size: 14px">Talk back automatically</div>
+          <div style="color: #A1A1A1; margin-top: 3px">After Brahm speaks, it listens for 8 seconds, then the mic turns off.</div>
+        </div>
+        <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#0C0C0C" stroke="#A1A1A1" stroke-width="1.25"/><g fill="#FAFAFA"><rect x="13" y="20" width="3" height="8" rx="1.5"/><rect x="18" y="16" width="3" height="16" rx="1.5"/><rect x="23" y="12" width="3" height="24" rx="1.5"/><rect x="28" y="16" width="3" height="16" rx="1.5"/><rect x="33" y="20" width="3" height="8" rx="1.5"/></g></svg>
+      </label>
+      <label style="display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid #2B2B2B; border-radius: 12px; cursor: pointer">
+        <input type="radio" name="m" style="accent-color: #E5E5E5; margin: 0">
+        <div style="flex: 1">
+          <div style="font-weight: 500; font-size: 14px">Push to talk</div>
+          <div style="color: #A1A1A1; margin-top: 3px">The mic opens only when you press the mic button.</div>
+        </div>
+        <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #404040; display: grid; place-items: center; color: #A1A1A1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg></span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid #2B2B2B; border-radius: 12px; cursor: pointer">
+        <input type="radio" name="m" style="accent-color: #E5E5E5; margin: 0">
+        <div style="flex: 1">
+          <div style="font-weight: 500; font-size: 14px">Just speak to me</div>
+          <div style="color: #A1A1A1; margin-top: 3px">No microphone. You reply with buttons or the keyboard.</div>
+        </div>
+        <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #404040; display: grid; place-items: center; color: #A1A1A1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span>
+      </label>
+    </fieldset>
+
+    <div style="display: flex; gap: 12px; padding: 12px 14px; border-radius: 10px; border: 1px solid #2B2B2B; color: #A1A1A1; font-size: 12px; line-height: 1.5">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg>
+      <span>macOS will ask for microphone access when you continue. Brahm never listens in the background, never keeps audio, and works fully if you say no.</span>
+    </div>
+  </div>
+
+  <footer style="width: 560px; display: flex; align-items: center; gap: 8px">
+    <button type="button" style="all: unset; box-sizing: border-box; height: 36px; padding: 0 12px; color: #A1A1A1; cursor: pointer">Back</button>
+    <span style="flex: 1"></span>
+    <button type="button" style="all: unset; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid #404040; border-radius: 8px; cursor: pointer">Skip setup</button>
+    <button type="button" style="all: unset; box-sizing: border-box; height: 36px; padding: 0 18px; border-radius: 8px; background: #E5E5E5; color: #0C0C0C; font-weight: 500; cursor: pointer">Continue</button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

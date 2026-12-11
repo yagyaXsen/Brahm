@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brahm — Today (dark)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0C0C}
+a{color:#A1A1A1}a:hover{color:#FAFAFA}
+.vb{transform-box:fill-box;transform-origin:center;animation:brw 1.2s ease-in-out infinite}
+.vb:nth-child(2n){animation-delay:-.4s}.vb:nth-child(3n){animation-delay:-.8s}
+@keyframes brw{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+.row:hover{background:#161616}
+@media (prefers-reduced-motion:reduce){.vb{animation:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #0C0C0C; color: #FAFAFA; font-family: Geist, -apple-system, 'Segoe UI', system-ui, sans-serif; font-size: 13px; font-feature-settings: 'tnum'">
+
+  <nav aria-label="Primary" style="flex: 1 1 224px; max-width: 224px; min-height: 100vh; box-sizing: border-box; background: #111111; border-right: 1px solid #2B2B2B; display: flex; flex-direction: column; padding: 12px 10px 12px">
+    <div aria-hidden="true" style="display: flex; gap: 8px; padding: 2px 6px 18px">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #3A3A3A"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #3A3A3A"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #3A3A3A"></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 14px">
+      <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#0C0C0C" stroke="#404040" stroke-width="2"/><g fill="#E5E5E5"><rect x="13.5" y="20" width="3" height="8" rx="1.5"/><rect x="19" y="15" width="3" height="18" rx="1.5"/><rect x="24.5" y="11" width="3" height="26" rx="1.5"/><rect x="30" y="17" width="3" height="14" rx="1.5"/></g></svg>
+      <span style="font-weight: 600; font-size: 14px; letter-spacing: -0.01em">Brahm</span>
+    </div>
+    <button type="button" style="all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; margin-bottom: 16px; border: 1px solid #2B2B2B; border-radius: 8px; background: #161616; color: #858585; cursor: pointer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span style="flex: 1">Search or run…</span>
+      <kbd style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #A1A1A1; border: 1px solid #2B2B2B; border-radius: 4px; padding: 1px 5px">⌘K</kbd>
+    </button>
+    <div style="font-size: 11px; font-weight: 500; color: #858585; padding: 0 10px 6px; letter-spacing: 0.02em">Personal</div>
+    <a href="#" aria-current="page" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 7px; background: #292929; color: #FAFAFA; text-decoration: none; font-weight: 500">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span style="flex: 1">Today</span><span style="color: #A1A1A1; font-size: 12px">4</span>
+    </a>
+    <a href="Upcoming.dc.html" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 7px; color: #A1A1A1; text-decoration: none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span style="flex: 1">Upcoming</span><span style="font-size: 12px">9</span>
+    </a>
+    <a href="#" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 7px; color: #A1A1A1; text-decoration: none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span>All Reminders</span>
+    </a>
+    <a href="#" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 7px; color: #A1A1A1; text-decoration: none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+      <span>Completed</span>
+    </a>
+    <div style="font-size: 11px; font-weight: 500; color: #858585; padding: 18px 10px 6px; letter-spacing: 0.02em">Workspace</div>
+    <a href="#" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 7px; color: #A1A1A1; text-decoration: none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      <span>Activity</span>
+    </a>
+    <a href="Integrations.dc.html" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 7px; color: #A1A1A1; text-decoration: none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8z"/></svg>
+      <span>Integrations</span>
+    </a>
+    <a href="Settings.dc.html" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 7px; color: #A1A1A1; text-decoration: none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+      <span>Settings</span>
+    </a>
+    <div style="flex: 1; min-height: 24px"></div>
+    <div role="status" style="border: 1px solid #2B2B2B; border-radius: 10px; padding: 10px 12px; background: #161616; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #FAFAFA; box-shadow: 0 0 0 3px #2B2B2B"></span>
+        <span style="font-weight: 500">Active</span>
+        <span style="color: #858585; margin-left: auto; font-size: 12px">Voice on</span>
+      </div>
+      <div style="color: #A1A1A1; font-size: 12px">Next · DSA practice at 1:00 PM</div>
+      <button type="button" style="all: unset; box-sizing: border-box; height: 28px; border: 1px solid #2B2B2B; border-radius: 6px; text-align: center; color: #FAFAFA; font-size: 12px; cursor: pointer">Pause reminders</button>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px 32px 32px; display: flex; flex-direction: column; gap: 24px; max-width: 1040px">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
+      <div style="flex: 1; min-width: 200px">
+        <div style="color: #858585; font-size: 12px; margin-bottom: 6px">Friday, 11 December</div>
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Today</h1>
+      </div>
+      <button type="button" style="all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 8px; background: #E5E5E5; color: #0C0C0C; font-weight: 500; cursor: pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        New reminder
+        <kbd style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #525252">⌘N</kbd>
+      </button>
+    </header>
+
+    <section aria-label="Up next" style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid #2B2B2B; border-radius: 10px; background: #161616">
+      <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#0C0C0C" stroke="#2B2B2B" stroke-width="1.5"/><g fill="#A1A1A1"><rect x="13.5" y="21" width="3" height="6" rx="1.5"/><rect x="19" y="18" width="3" height="12" rx="1.5"/><rect x="24.5" y="15" width="3" height="18" rx="1.5"/><rect x="30" y="19" width="3" height="10" rx="1.5"/></g></svg>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-weight: 500">Solve five DSA questions</div>
+        <div style="color: #A1A1A1; font-size: 12px; margin-top: 2px">1:00 PM · in 18 min · Spoken, then listens for 8 s</div>
+      </div>
+      <button type="button" style="all: unset; box-sizing: border-box; height: 30px; padding: 0 12px; border: 1px solid #404040; border-radius: 7px; color: #FAFAFA; font-size: 12px; cursor: pointer">Preview voice</button>
+    </section>
+
+    <section aria-labelledby="h-overdue">
+      <h2 id="h-overdue" style="margin: 0 0 4px; font-size: 13px; font-weight: 600; display: flex; gap: 8px; align-items: center">
+        <span style="color: #E0A84E">Overdue</span><span style="color: #858585; font-weight: 400">1</span>
+      </h2>
+      <div style="border-top: 1px solid #2B2B2B">
+        <div class="row" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 8px; border-bottom: 1px solid #1F1F1F; border-radius: 6px">
+          <button type="button" aria-label="Mark Submit lab report complete" style="all: unset; width: 16px; height: 16px; border: 1.5px solid #858585; border-radius: 50%; cursor: pointer"></button>
+          <div style="flex: 1; min-width: 0">
+            <div style="font-size: 14px">Submit lab report</div>
+            <div style="color: #A1A1A1; font-size: 12px; margin-top: 2px">Missed at 9:30 AM · 2 follow-ups delivered</div>
+          </div>
+          <span style="font-size: 11px; color: #E0A84E; border: 1px solid #4A3A1E; border-radius: 5px; padding: 2px 6px">Overdue</span>
+          <span style="width: 72px; text-align: right; color: #A1A1A1">9:30 AM</span>
+          <button type="button" aria-label="More actions for Submit lab report" style="all: unset; width: 28px; height: 28px; display: grid; place-items: center; color: #858585; border-radius: 6px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-later">
+      <h2 id="h-later" style="margin: 0 0 4px; font-size: 13px; font-weight: 600; display: flex; gap: 8px">Later today<span style="color: #858585; font-weight: 400">3</span></h2>
+      <div style="border-top: 1px solid #2B2B2B">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+          <div class="row" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 8px; border-bottom: 1px solid #1F1F1F; border-radius: 6px">
+            <button type="button" aria-label="{{ r.doneLabel }}" style="all: unset; width: 16px; height: 16px; border: 1.5px solid #858585; border-radius: 50%; cursor: pointer"></button>
+            <div style="flex: 1; min-width: 0">
+              <div style="font-size: 14px">{{ r.title }}</div>
+              <div style="color: #A1A1A1; font-size: 12px; margin-top: 2px; display: flex; gap: 10px; flex-wrap: wrap">
+                <span>{{ r.repeat }}</span><span>{{ r.voice }}</span>
+              </div>
+            </div>
+            <span style="font-size: 11px; color: #A1A1A1; border: 1px solid #2B2B2B; border-radius: 5px; padding: 2px 6px">{{ r.source }}</span>
+            <span style="width: 72px; text-align: right; color: #FAFAFA">{{ r.time }}</span>
+            <button type="button" aria-label="More actions" style="all: unset; width: 28px; height: 28px; display: grid; place-items: center; color: #858585; border-radius: 6px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-done">
+      <h2 id="h-done" style="margin: 0 0 4px; font-size: 13px; font-weight: 600; display: flex; gap: 8px; color: #A1A1A1">Completed<span style="color: #858585; font-weight: 400">1</span></h2>
+      <div style="border-top: 1px solid #2B2B2B">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 8px">
+          <span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 50%; background: #E5E5E5; display: grid; place-items: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0C0C0C" stroke-width="3.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div style="flex: 1; color: #858585; text-decoration: line-through">Morning stretch</div>
+          <span style="color: #858585; font-size: 12px">Done 8:04 AM · by voice</span>
+          <button type="button" style="all: unset; color: #A1A1A1; font-size: 12px; padding: 4px 8px; cursor: pointer">Undo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      { title: 'Solve five DSA questions', time: '1:00 PM', repeat: 'Weekdays', voice: 'Conversation', source: 'Brahm' },
+      { title: 'Call the bank about card renewal', time: '4:15 PM', repeat: 'Once', voice: 'Push-to-talk', source: 'Apple Reminders' },
+      { title: 'Evening walk', time: '7:30 PM', repeat: 'Daily', voice: 'Voice only', source: 'Brahm' }
+    ];
+    return { rows: rows.map((r) => ({ ...r, doneLabel: 'Mark ' + r.title + ' complete' })) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brahm — Floating reminder, more states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1520px; height: 980px; box-sizing: border-box; padding: 40px 48px; background: #232323; color: #FAFAFA; font-family: Geist, -apple-system, system-ui, sans-serif; font-size: 13px; font-feature-settings: 'tnum'; display: flex; flex-direction: column; gap: 26px">
+  <header>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Floating reminder · choosing, recovering, stacking</h1>
+    <p style="margin: 6px 0 0; color: #B5B5B5">Same 440 px panel. Menus open inside it instead of making a new window.</p>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #B5B5B5">Snooze selection · S or Snooze ▾</div>
+      <section style="width: 440px; box-sizing: border-box; background: #1C1C1C; border: 1px solid #2B2B2B; border-radius: 18px; box-shadow: 0 16px 40px rgba(0,0,0,.35); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 15px; font-weight: 600; flex: 1">Solve five DSA questions</span><span style="color: #858585; font-size: 12px">1:00 PM</span></div>
+        <div role="menu" aria-label="Snooze for" style="border: 1px solid #404040; border-radius: 10px; padding: 4px; background: #161616">
+          <div role="menuitem" style="display: flex; height: 32px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1">5 minutes</span><kbd style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #858585">1</kbd></div>
+          <div role="menuitem" style="display: flex; height: 32px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1">10 minutes <span style="color: #858585">· default</span></span><kbd style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #858585">2</kbd></div>
+          <div role="menuitem" style="display: flex; height: 32px; align-items: center; padding: 0 10px; border-radius: 6px; background: #292929; box-shadow: inset 0 0 0 1px #5A5A5A"><span style="flex: 1">30 minutes <span style="color: #A1A1A1">· 1:30 PM</span></span><kbd style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #A1A1A1">3</kbd></div>
+          <div role="menuitem" style="display: flex; height: 32px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1">1 hour</span><kbd style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #858585">4</kbd></div>
+          <div role="menuitem" style="display: flex; height: 32px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1">This evening · 6:00 PM</span><kbd style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #858585">5</kbd></div>
+          <div role="separator" style="height: 1px; background: #2B2B2B; margin: 4px"></div>
+          <div role="menuitem" style="display: flex; height: 32px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1">Pick a time…</span><kbd style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #858585">R</kbd></div>
+        </div>
+        <div style="color: #858585; font-size: 12px">Snoozing moves only this occurrence. The schedule stays the same.</div>
+      </section>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #B5B5B5">Rescheduling · R or “move this to 5 PM”</div>
+      <section style="width: 440px; box-sizing: border-box; background: #1C1C1C; border: 1px solid #2B2B2B; border-radius: 18px; box-shadow: 0 16px 40px rgba(0,0,0,.35); padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 15px; font-weight: 600; flex: 1">Move “Solve five DSA questions”</span></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #A1A1A1">Day</span><input type="text" value="Today" style="all: unset; box-sizing: border-box; height: 36px; padding: 0 12px; border: 1px solid #404040; border-radius: 8px; background: #161616"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #A1A1A1">Time</span><input type="text" value="5:00 PM" style="all: unset; box-sizing: border-box; height: 36px; padding: 0 12px; border: 1px solid #E5E5E5; border-radius: 8px; background: #161616"></label>
+        </div>
+        <div role="radiogroup" aria-label="Apply to" style="display: flex; flex-direction: column; gap: 8px">
+          <label style="display: flex; gap: 10px; align-items: center"><input type="radio" name="sc" checked style="accent-color: #E5E5E5; margin: 0">Only today’s</label>
+          <label style="display: flex; gap: 10px; align-items: center"><input type="radio" name="sc" style="accent-color: #E5E5E5; margin: 0">Every weekday from now on</label>
+        </div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end">
+          <button type="button" style="all: unset; height: 32px; padding: 0 12px; border: 1px solid #404040; border-radius: 8px; cursor: pointer">Back</button>
+          <button type="button" style="all: unset; height: 32px; padding: 0 14px; border-radius: 8px; background: #E5E5E5; color: #0C0C0C; font-weight: 500; cursor: pointer">Move to 5:00 PM</button>
+        </div>
+      </section>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #B5B5B5">Saving failed · nothing changed</div>
+      <section style="width: 440px; box-sizing: border-box; background: #1C1C1C; border: 1px solid #2B2B2B; border-radius: 18px; box-shadow: 0 16px 40px rgba(0,0,0,.35); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+        <div role="alert" style="display: flex; gap: 10px; align-items: flex-start">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F08A8A" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>
+          <div><div style="font-weight: 600">Couldn’t save the snooze</div><div style="color: #A1A1A1; margin-top: 3px">The reminder is still due now. Your data is safe.</div></div>
+        </div>
+        <div style="display: flex; gap: 8px"><button type="button" style="all: unset; height: 32px; padding: 0 12px; border-radius: 8px; background: #E5E5E5; color: #0C0C0C; font-weight: 500; cursor: pointer">Try again</button><button type="button" style="all: unset; height: 32px; padding: 0 12px; border: 1px solid #404040; border-radius: 8px; cursor: pointer">Open Brahm</button></div>
+      </section>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #B5B5B5">Dismissed · reminder kept, not completed</div>
+      <div style="width: 440px; height: 200px; box-sizing: border-box; border-radius: 14px; background: #2C2C2C; border: 1px dashed #4A4A4A; position: relative">
+        <div style="position: absolute; right: 12px; top: 12px; display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 6px 0 10px; background: #1C1C1C; border: 1px solid #2B2B2B; border-radius: 19px; box-shadow: 0 8px 20px rgba(0,0,0,.35)">
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0C0C0C" stroke="#404040" stroke-width="2.5"/><g fill="#A1A1A1"><rect x="15" y="20" width="4" height="8" rx="2"/><rect x="22" y="15" width="4" height="18" rx="2"/><rect x="29" y="19" width="4" height="10" rx="2"/></g></svg>
+          <span>DSA questions · still due</span>
+          <button type="button" style="all: unset; height: 28px; padding: 0 10px; border-radius: 14px; background: #E5E5E5; color: #0C0C0C; font-weight: 500; cursor: pointer">Show</button>
+        </div>
+        <div style="position: absolute; left: 16px; bottom: 14px; right: 16px; color: #B5B5B5; font-size: 12px; line-height: 1.5">After Esc or ×, a pill stays for 10 s, then the menu bar icon shows a dot. ⌃⌥B or the menu brings the panel back. Follow-ups continue as set.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; grid-column: span 2">
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #B5B5B5">Multiple pending · one panel, queued, never stacked windows</div>
+      <div style="display: flex; gap: 36px; align-items: flex-start">
+        <section aria-label="3 reminders due" style="width: 440px; box-sizing: border-box; background: #1C1C1C; border: 1px solid #2B2B2B; border-radius: 18px; box-shadow: 0 16px 40px rgba(0,0,0,.35), 0 6px 0 -2px #181818, 0 12px 0 -4px #151515; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 8px; color: #858585; font-size: 12px">
+            <span style="color: #A1A1A1; font-weight: 500">Brahm</span><span>·</span><span>1:00 PM</span><span style="flex: 1"></span>
+            <button type="button" aria-label="Previous reminder" style="all: unset; width: 22px; text-align: center; color: #5A5A5A">‹</button><span style="color: #FAFAFA">1 of 3</span><button type="button" aria-label="Next reminder" style="all: unset; width: 22px; text-align: center; color: #FAFAFA; cursor: pointer">›</button>
+          </div>
+          <div style="font-size: 15px; font-weight: 600">Solve five DSA questions</div>
+          <div style="color: #A1A1A1">Spoken first. The others wait their turn and are spoken one at a time.</div>
+          <div style="display: flex; gap: 8px"><span style="height: 32px; line-height: 32px; padding: 0 12px; border-radius: 8px; background: #E5E5E5; color: #0C0C0C; font-weight: 500">Start now</span><span style="height: 32px; line-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #404040">Snooze ▾</span><span style="height: 32px; line-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #404040">Done</span></div>
+          <div style="border-top: 1px solid #2B2B2B; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; color: #A1A1A1; font-size: 12px">
+            <div style="display: flex"><span style="flex: 1">Submit lab report</span><span style="color: #E0A84E">Overdue · follow-up 3</span></div>
+            <div style="display: flex"><span style="flex: 1">Stand up and stretch</span><span>1:00 PM</span></div>
+            <button type="button" style="all: unset; color: #FAFAFA; margin-top: 2px; cursor: pointer">Snooze all 3 for 10 min</button>
+          </div>
+        </section>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 600">Keyboard, when the panel is focused (⌃⌥B)</h2>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; color: #B5B5B5">
+            <span><kbd style="font-family: 'Geist Mono', monospace; color: #FAFAFA">↵</kbd> Primary action</span>
+            <span><kbd style="font-family: 'Geist Mono', monospace; color: #FAFAFA">D</kbd> Done</span>
+            <span><kbd style="font-family: 'Geist Mono', monospace; color: #FAFAFA">S</kbd> Snooze menu</span>
+            <span><kbd style="font-family: 'Geist Mono', monospace; color: #FAFAFA">R</kbd> Reschedule</span>
+            <span><kbd style="font-family: 'Geist Mono', monospace; color: #FAFAFA">Space</kbd> Hold to talk</span>
+            <span><kbd style="font-family: 'Geist Mono', monospace; color: #FAFAFA">[ ]</kbd> Previous / next</span>
+            <span><kbd style="font-family: 'Geist Mono', monospace; color: #FAFAFA">Esc</kbd> Hide, keep due</span>
+            <span><kbd style="font-family: 'Geist Mono', monospace; color: #FAFAFA">⌘.</kbd> Stop speaking</span>
+          </div>
+          <p style="margin: 6px 0 0; color: #B5B5B5; line-height: 1.5">Panel appears on the display with the pointer, above the Dock or taskbar. It never takes focus by itself; VoiceOver and Narrator announce “Reminder: title” as a polite live region.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1520,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

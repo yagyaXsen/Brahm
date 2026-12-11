@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brahm — Component and interface states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes sh{0%{opacity:.5}50%{opacity:1}100%{opacity:.5}}
+.sk{animation:sh 1.4s ease-in-out infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.spin{animation:rot .9s linear infinite;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.sk,.spin{animation:none}}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1500px; box-sizing: border-box; padding: 40px; background: #0C0C0C; color: #FAFAFA; font-family: Geist, -apple-system, 'Segoe UI', system-ui, sans-serif; font-size: 13px; font-feature-settings: 'tnum'; display: flex; flex-direction: column; gap: 28px">
+  <header>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Interaction and interface states</h1>
+    <p style="margin: 6px 0 0; color: #A1A1A1">Focus is always a 2 px ring, 2 px offset (#E5E5E5 dark / #171717 light). Hover 120 ms, press 80 ms, no scale on press beyond 0.98.</p>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 15px; font-weight: 600">Buttons</h2>
+    <sc-for list="{{ themes }}" as="th" hint-placeholder-count="2">
+      <div style="border-radius: 12px; padding: 16px 18px; background: {{ th.bg }}; border: 1px solid {{ th.border }}; color: {{ th.text }}">
+        <div style="display: grid; grid-template-columns: 110px repeat(6, minmax(0, 1fr)); gap: 12px 10px; align-items: center">
+          <span style="font-size: 12px; color: {{ th.muted }}">{{ th.name }}</span>
+          <sc-for list="{{ stateNames }}" as="sn" hint-placeholder-count="6"><span style="font-size: 12px; color: {{ th.muted }}">{{ sn }}</span></sc-for>
+          <sc-for list="{{ th.rows }}" as="r" hint-placeholder-count="4">
+            <span style="font-size: 12px; color: {{ th.muted }}">{{ r.kind }}</span>
+            <sc-for list="{{ r.cells }}" as="b" hint-placeholder-count="6">
+              <span style="justify-self: start; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 8px; background: {{ b.bg }}; color: {{ b.fg }}; border: 1px solid {{ b.bd }}; outline: {{ b.ring }}; outline-offset: 2px; opacity: {{ b.op }}; transform: {{ b.tf }}; font-weight: 500">
+                <sc-if value="{{ b.loading }}" hint-placeholder-val="{{ false }}"><svg class="spin" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6"></path></svg></sc-if>
+                {{ b.label }}
+              </span>
+            </sc-for>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600">Reminder row</h2>
+      <div style="border-top: 1px solid #2B2B2B">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+          <div style="display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 10px; border-bottom: 1px solid #1F1F1F; border-radius: 6px; background: {{ r.bg }}; outline: {{ r.ring }}; outline-offset: -2px; box-shadow: {{ r.bar }}; opacity: {{ r.op }}">
+            <span style="width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid {{ r.check }}; background: {{ r.fill }}"></span>
+            <span style="flex: 1; color: {{ r.fg }}; text-decoration: {{ r.strike }}">Solve five DSA questions</span>
+            <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #858585; width: 150px">{{ r.state }}</span>
+            <span style="color: #A1A1A1; width: 64px; text-align: right">1:00 PM</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600">Fields and controls</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+        <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #A1A1A1">Default</span><input type="text" placeholder="Reminder title" style="all: unset; box-sizing: border-box; height: 38px; padding: 0 12px; border: 1px solid #2B2B2B; border-radius: 8px; background: #161616"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #A1A1A1">Focused</span><input type="text" value="Call mom" style="all: unset; box-sizing: border-box; height: 38px; padding: 0 12px; border: 1px solid #E5E5E5; border-radius: 8px; background: #161616; outline: 2px solid #404040; outline-offset: 2px"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #A1A1A1">Error</span><input type="text" value="" aria-invalid="true" style="all: unset; box-sizing: border-box; height: 38px; padding: 0 12px; border: 1.5px solid #F08A8A; border-radius: 8px; background: #161616"><span style="font-size: 12px; color: #F08A8A">Add a title</span></label>
+        <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #858585">Disabled · imported, read-only</span><input type="text" value="Pay electricity bill" disabled style="all: unset; box-sizing: border-box; height: 38px; padding: 0 12px; border: 1px solid #1F1F1F; border-radius: 8px; background: #111111; color: #858585"></label>
+      </div>
+      <div style="display: flex; gap: 22px; align-items: center; flex-wrap: wrap; padding-top: 6px; color: #A1A1A1">
+        <span style="display: flex; align-items: center; gap: 8px"><span style="width: 34px; height: 20px; border-radius: 10px; background: #E5E5E5; position: relative"><span style="position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #0C0C0C"></span></span>On</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span style="width: 34px; height: 20px; border-radius: 10px; background: #404040; position: relative"><span style="position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #A1A1A1"></span></span>Off</span>
+        <span style="display: flex; align-items: center; gap: 8px; opacity: .45"><span style="width: 34px; height: 20px; border-radius: 10px; background: #404040; position: relative"><span style="position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #A1A1A1"></span></span>Unavailable</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #E5E5E5; display: grid; place-items: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0C0C0C" stroke-width="4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span>Checked</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 50%; border: 5px solid #E5E5E5; box-sizing: border-box"></span>Radio</span>
+      </div>
+    </section>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 15px; font-weight: 600">Screen and system states</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+      <div style="border: 1px solid #2B2B2B; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #858585">LOADING · after 300 ms</span>
+        <span class="sk" style="height: 12px; width: 40%; border-radius: 4px; background: #1F1F1F"></span>
+        <span class="sk" style="height: 40px; border-radius: 6px; background: #161616"></span>
+        <span class="sk" style="height: 40px; border-radius: 6px; background: #161616"></span>
+      </div>
+      <div style="border: 1px solid #2B2B2B; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #858585">EMPTY · Today</span>
+        <span style="font-weight: 600">Nothing left today</span>
+        <span style="color: #A1A1A1">Next: Water the plants, tomorrow 8:00 AM.</span>
+        <span style="align-self: flex-start; margin-top: 4px; height: 30px; line-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #404040">New reminder  ⌘N</span>
+      </div>
+      <div style="border: 1px solid #2B2B2B; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #858585">EMPTY · no search matches</span>
+        <span style="font-weight: 600">No reminders match “gym”</span>
+        <span style="color: #A1A1A1">Filters: Paused, Brahm only.</span>
+        <span style="align-self: flex-start; margin-top: 4px; height: 30px; line-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #404040">Clear filters</span>
+      </div>
+      <div style="border: 1px solid #5A2E2E; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #F08A8A">ERROR · storage</span>
+        <span style="font-weight: 600">Couldn’t load reminders</span>
+        <span style="color: #A1A1A1">Scheduled reminders still arrive. Code DB-LOCK.</span>
+        <span style="align-self: flex-start; margin-top: 4px; height: 30px; line-height: 30px; padding: 0 12px; border-radius: 8px; background: #E5E5E5; color: #0C0C0C; font-weight: 500">Retry</span>
+      </div>
+      <div role="status" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 10px; background: #1C1C1C; border: 1px solid #2E4A35">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8FD19E" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span style="flex: 1">SUCCESS · Reminder created for 6:00 PM</span><span style="color: #A1A1A1">Undo</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px; box-sizing: border-box; border-radius: 10px; border: 1px solid #4A3A1E">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E0A84E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M2 2l20 20"/></svg><span style="flex: 1">PERMISSION DENIED · Mic blocked</span><span style="color: #FAFAFA; text-decoration: underline">Open Settings</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px; box-sizing: border-box; border-radius: 10px; border: 1px solid #2B2B2B; color: #A1A1A1">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span style="flex: 1">UNSUPPORTED · Apple Reminders needs macOS</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px; box-sizing: border-box; border-radius: 10px; border: 1px solid #2B2B2B; color: #A1A1A1">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.3-1.6M12 20h.01"/></svg><span style="flex: 1">OFFLINE · Everything works locally</span>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = [
+      { name: 'Dark', bg: '#111111', border: '#2B2B2B', text: '#FAFAFA', muted: '#858585',
+        k: { primary: ['#E5E5E5', '#0C0C0C', '#E5E5E5', '#FFFFFF', '#CFCFCF'], secondary: ['transparent', '#FAFAFA', '#404040', '#242424', '#2B2B2B'], ghost: ['transparent', '#A1A1A1', 'transparent', '#242424', '#2B2B2B'], danger: ['transparent', '#F08A8A', '#6B3434', '#2A1A1A', '#341E1E'] }, ring: '2px solid #E5E5E5' },
+      { name: 'Light', bg: '#FFFFFF', border: '#E5E5E5', text: '#171717', muted: '#6B6B6B',
+        k: { primary: ['#171717', '#FFFFFF', '#171717', '#2B2B2B', '#000000'], secondary: ['#FFFFFF', '#171717', '#D4D4D4', '#EEEEEE', '#E8E8E8'], ghost: ['transparent', '#525252', 'transparent', '#EEEEEE', '#E8E8E8'], danger: ['#FFFFFF', '#B42318', '#F2C4C0', '#FDF1F1', '#FBE3E1'] }, ring: '2px solid #171717' }
+    ];
+    const labels = { primary: 'Snooze', secondary: 'Cancel', ghost: 'Undo', danger: 'Delete' };
+    const stateNames = ['Default', 'Hover', 'Pressed', 'Focused', 'Disabled', 'Loading'];
+    const themes = T.map((t) => ({ ...t, rows: Object.keys(t.k).map((kind) => {
+      const [bg, fg, bd, hov, prs] = t.k[kind];
+      const base = { bg, fg, bd, ring: 'none', op: 1, tf: 'none', loading: false, label: labels[kind] };
+      return { kind: kind[0].toUpperCase() + kind.slice(1), cells: [
+        base, { ...base, bg: hov }, { ...base, bg: prs, tf: 'scale(0.98)' }, { ...base, ring: t.ring },
+        { ...base, op: 0.4 }, { ...base, loading: true, label: 'Saving…', op: 0.85 } ] };
+    }) }));
+    const rows = [
+      { state: 'default', bg: 'transparent', ring: 'none', bar: 'none', check: '#858585', fill: 'transparent', fg: '#FAFAFA', strike: 'none', op: 1 },
+      { state: 'hover', bg: '#161616', ring: 'none', bar: 'none', check: '#A1A1A1', fill: 'transparent', fg: '#FAFAFA', strike: 'none', op: 1 },
+      { state: 'selected (↑↓)', bg: '#1C1C1C', ring: 'none', bar: 'inset 2px 0 0 #E5E5E5', check: '#A1A1A1', fill: 'transparent', fg: '#FAFAFA', strike: 'none', op: 1 },
+      { state: 'focused (Tab)', bg: 'transparent', ring: '2px solid #E5E5E5', bar: 'none', check: '#858585', fill: 'transparent', fg: '#FAFAFA', strike: 'none', op: 1 },
+      { state: 'completing → saved', bg: 'transparent', ring: 'none', bar: 'none', check: '#E5E5E5', fill: '#E5E5E5', fg: '#858585', strike: 'line-through', op: 1 },
+      { state: 'disabled · read-only', bg: 'transparent', ring: 'none', bar: 'none', check: '#404040', fill: 'transparent', fg: '#858585', strike: 'none', op: 0.7 }
+    ];
+    return { themes, stateNames, rows };
+  }
+}
+</script>
+</body>
+</html>

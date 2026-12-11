@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Brahm design assets — preview</title>
+<style>
+body{margin:0;font:13px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;background:#FAFAFA;color:#171717}
+section{padding:20px 28px;border-bottom:1px solid #E5E5E5}
+section.dark{background:#0C0C0C;color:#FAFAFA;border-color:#2B2B2B}
+h2{font-size:14px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#6B6B6B}
+.dark figure{color:#858585}
+.tile{padding:8px;border-radius:8px}
+.mbar{background:#ECECEC}.mbar.night{background:#2A2A2A}.mbar.night img{filter:invert(1)}
+.task-dark{background:#1F1F1F}.task-light{background:#F3F3F3}
+</style></head><body>
+<section><h2>Brand</h2><div class="row" id="brand"></div></section>
+<section><h2>macOS menu bar (template images, shown on light and dark menu bars at 2×) · Windows tray (16 and 32 px)</h2><div class="row" id="tray"></div></section>
+<section class="dark"><h2>Voice · dark</h2><div class="row" id="voice-dark"></div></section>
+<section><h2>Voice · light</h2><div class="row" id="voice-light"></div></section>
+<script>
+const states=["idle","speaking","listening","transcribing","validating","saving","processing","clarification","confirmed","error","timeout","muted","permission-denied","recognition-unavailable"];
+const fig=(src,label,w,cls='')=>`<figure><div class="tile ${cls}"><img src="${src}" width="${w}" alt=""></div>${label}</figure>`;
+document.getElementById('brand').innerHTML=[
+ fig('brand/brahm-symbol-dark.svg','symbol dark',48),fig('brand/brahm-symbol-light.svg','symbol light',48),
+ fig('brand/brahm-symbol-mono-black.svg','mono black',48),fig('brand/brahm-wordmark-light.svg','wordmark light',160),
+ `<figure><div class="tile" style="background:#0C0C0C"><img src="brand/brahm-wordmark-dark.svg" width="160" alt=""></div>wordmark dark</figure>`,
+ fig('brand/app-icon-macos-concept.svg','app icon macOS (concept)',160),fig('brand/app-icon-windows-linux-concept.svg','app icon Win/Linux (concept)',128)].join('');
+let t='';
+for(const s of ['active','paused','attention','listening']){t+=fig(`icons/menubar-template-${s}.svg`,`menu bar ${s}`,36,'mbar');t+=fig(`icons/menubar-template-${s}.svg`,`menu bar ${s} (dark)`,36,'mbar night');}
+for(const th of ['dark','light'])for(const s of ['active','paused','attention'])for(const z of [16,32])t+=fig(`icons/tray-windows-${th}-${s}-${z}.svg`,`${th} ${s} ${z}`,z,'task-'+th);
+document.getElementById('tray').innerHTML=t;
+for(const th of ['dark','light']){let h='';
+ for(const a of ['speaking','listening','processing'])h+=fig(`voice/pulse-ring-${a}-animated-${th}.svg`,`animated ${a}`,64);
+ for(const a of ['speaking','listening'])h+=fig(`voice/capsule-wave-${a}-animated-${th}.svg`,`capsule ${a}`,64);
+ h+='<div style="flex-basis:100%"></div>';
+ for(const s of states)h+=fig(`voice/states/${th}/pulse-ring-${s}.svg`,s,48);
+ h+='<div style="flex-basis:100%"></div>';
+ for(const s of states)h+=fig(`voice/states/${th}/capsule-wave-${s}.svg`,s,56);
+ document.getElementById('voice-'+th).innerHTML=h;}
+</script></body></html>

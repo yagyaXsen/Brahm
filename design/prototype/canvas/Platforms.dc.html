@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brahm — macOS, Windows, Linux</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{border-bottom:1px solid #2B2B2B;padding:9px 12px;text-align:left;vertical-align:top}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1280px; box-sizing: border-box; padding: 40px; background: #0C0C0C; color: #FAFAFA; font-family: Geist, -apple-system, 'Segoe UI', system-ui, sans-serif; font-size: 13px; display: flex; flex-direction: column; gap: 26px">
+  <header>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">One identity, native edges</h1>
+    <p style="margin: 6px 0 0; color: #A1A1A1">Same tokens, type and components everywhere. Window controls, shortcuts, tray and panel placement follow each OS.</p>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #A1A1A1">macOS · native traffic lights in an inset title bar, ⌘ shortcuts</div>
+      <div style="height: 300px; border: 1px solid #404040; border-radius: 12px; overflow: hidden; display: flex; background: #0C0C0C">
+        <div style="width: 170px; background: #111111; border-right: 1px solid #2B2B2B; padding: 12px 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+          <div aria-hidden="true" style="display: flex; gap: 7px; padding: 0 4px 12px"><span style="width: 11px; height: 11px; border-radius: 50%; background: #FF5F57"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #28C840"></span></div>
+          <div style="height: 28px; border: 1px solid #2B2B2B; border-radius: 7px; display: flex; align-items: center; padding: 0 8px; color: #858585; font-size: 12px"><span style="flex: 1">Search…</span><span style="font-family: 'Geist Mono', monospace; font-size: 10px">⌘K</span></div>
+          <div style="height: 28px; border-radius: 6px; background: #292929; padding: 0 8px; line-height: 28px; font-size: 12px">Today</div>
+          <div style="height: 28px; padding: 0 8px; line-height: 28px; font-size: 12px; color: #A1A1A1">Upcoming</div>
+        </div>
+        <div style="flex: 1; padding: 28px 24px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 20px; font-weight: 600">Today</div><div style="height: 36px; border-bottom: 1px solid #1F1F1F"></div><div style="height: 36px; border-bottom: 1px solid #1F1F1F"></div></div>
+      </div>
+      <div style="color: #A1A1A1; font-size: 12px">Traffic lights are drawn by macOS (titleBarStyle: overlay). Colors shown here only to place them.</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #A1A1A1">Windows 11 · native caption buttons on the right, Ctrl shortcuts</div>
+      <div style="height: 300px; border: 1px solid #404040; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; background: #0C0C0C">
+        <div style="height: 32px; display: flex; align-items: center; background: #111111; border-bottom: 1px solid #2B2B2B; font-size: 12px">
+          <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" style="margin: 0 8px 0 12px"><circle cx="24" cy="24" r="21" fill="#0C0C0C" stroke="#A1A1A1" stroke-width="3"/><g fill="#E5E5E5"><rect x="15" y="20" width="4" height="8" rx="2"/><rect x="22" y="14" width="4" height="20" rx="2"/><rect x="29" y="18" width="4" height="12" rx="2"/></g></svg>
+          <span style="flex: 1; color: #A1A1A1">Brahm</span>
+          <span aria-hidden="true" style="width: 46px; height: 32px; display: grid; place-items: center; color: #A1A1A1"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor"/></svg></span>
+          <span aria-hidden="true" style="width: 46px; height: 32px; display: grid; place-items: center; color: #A1A1A1"><svg width="10" height="10" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg></span>
+          <span aria-hidden="true" style="width: 46px; height: 32px; display: grid; place-items: center; color: #A1A1A1"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor"/></svg></span>
+        </div>
+        <div style="flex: 1; display: flex">
+          <div style="width: 170px; background: #111111; border-right: 1px solid #2B2B2B; padding: 12px 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+            <div style="height: 28px; border: 1px solid #2B2B2B; border-radius: 6px; display: flex; align-items: center; padding: 0 8px; color: #858585; font-size: 12px"><span style="flex: 1">Search…</span><span style="font-family: 'Geist Mono', monospace; font-size: 10px">Ctrl K</span></div>
+            <div style="height: 28px; border-radius: 5px; background: #292929; padding: 0 8px; line-height: 28px; font-size: 12px; box-shadow: inset 3px 0 0 #E5E5E5">Today</div>
+            <div style="height: 28px; padding: 0 8px; line-height: 28px; font-size: 12px; color: #A1A1A1">Upcoming</div>
+          </div>
+          <div style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 20px; font-weight: 600">Today</div><div style="height: 36px; border-bottom: 1px solid #1F1F1F"></div><div style="height: 36px; border-bottom: 1px solid #1F1F1F"></div></div>
+        </div>
+      </div>
+      <div style="color: #A1A1A1; font-size: 12px">Native title bar (decorations on, dark caption via theme). No traffic lights. Radii 8 px to sit with Windows 11 corners. Selected nav gets a left indicator, as Windows users expect.</div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #A1A1A1">macOS menu bar · dropdown under the status item (full board: “Menu bar / tray”)</div>
+      <div style="height: 210px; border-radius: 10px; background: #1A1A1A; border: 1px solid #2B2B2B; position: relative; overflow: hidden">
+        <div style="height: 24px; background: #101010; border-bottom: 1px solid #2B2B2B"></div>
+        <div style="position: absolute; right: 60px; top: 2px; width: 22px; height: 20px; border-radius: 4px; background: #3A3A3A"></div>
+        <div style="position: absolute; right: 30px; top: 30px; width: 260px; height: 168px; background: #1C1C1C; border: 1px solid #404040; border-radius: 10px; padding: 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; font-size: 12px"><b style="font-weight: 600">Brahm is active</b><span style="color: #A1A1A1">Next · DSA questions 1:00 PM</span><span style="height: 1px; background: #2B2B2B"></span><span>New reminder…</span><span>Pause reminders ›</span><span>Quit Brahm</span></div>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #A1A1A1">Windows notification area · left-click opens a flyout, right-click opens the native menu</div>
+      <div style="height: 210px; border-radius: 10px; background: #1A1A1A; border: 1px solid #2B2B2B; position: relative; overflow: hidden">
+        <div style="position: absolute; right: 16px; bottom: 44px; width: 300px; background: #1C1C1C; border: 1px solid #404040; border-radius: 8px; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; font-size: 12px">
+          <div style="display: flex; align-items: center; gap: 8px"><b style="font-weight: 600; flex: 1">Brahm is active</b><span style="color: #A1A1A1">Voice on</span></div>
+          <span style="color: #A1A1A1">Next · DSA questions 1:00 PM</span>
+          <div style="display: flex; gap: 6px"><span style="height: 28px; line-height: 28px; padding: 0 10px; border-radius: 6px; background: #E5E5E5; color: #0C0C0C">New reminder</span><span style="height: 28px; line-height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid #404040">Pause</span><span style="height: 28px; line-height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid #404040">Open</span></div>
+        </div>
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 36px; background: #101010; border-top: 1px solid #2B2B2B; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 0 14px; color: #A1A1A1; font-size: 11px"><span style="width: 20px; height: 20px; border-radius: 4px; background: #3A3A3A"></span><span>12:42<br>11-12-2026</span></div>
+      </div>
+    </div>
+  </div>
+
+  <table class="t" style="width: 100%; font-size: 12px; color: #A1A1A1; border: 1px solid #2B2B2B; border-radius: 12px">
+    <thead><tr>
+      <th scope="col" style="width: 16%; color: #858585; font-weight: 500">Concern</th>
+      <th scope="col" style="width: 28%; color: #FAFAFA; font-weight: 600">macOS (primary)</th>
+      <th scope="col" style="width: 28%; color: #FAFAFA; font-weight: 600">Windows (primary)</th>
+      <th scope="col" style="width: 28%; color: #FAFAFA; font-weight: 600">Linux (secondary)</th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row" style="color: #FAFAFA; font-weight: 500">Window chrome</th><td>Overlay title bar, native traffic lights</td><td>Native title bar and caption buttons</td><td>Native decorations from the desktop</td></tr>
+      <tr><th scope="row" style="color: #FAFAFA; font-weight: 500">Shortcuts</th><td>⌘K, ⌘N, ⌘, · panel focus ⌃⌥B</td><td>Ctrl K, Ctrl N, Ctrl , · panel focus Ctrl Alt B</td><td>As Windows</td></tr>
+      <tr><th scope="row" style="color: #FAFAFA; font-weight: 500">Tray</th><td>Menu bar status item, template icon</td><td>Notification area icon, light and dark icon variants</td><td>AppIndicator when present. If missing: keep a taskbar window and say so in Settings</td></tr>
+      <tr><th scope="row" style="color: #FAFAFA; font-weight: 500">Floating panel</th><td>Non-activating panel, top-right of active display</td><td>Tool window, bottom-right above the taskbar, no focus steal</td><td>X11: as Windows. Wayland: always-on-top not guaranteed, fall back to a system notification</td></tr>
+      <tr><th scope="row" style="color: #FAFAFA; font-weight: 500">Speech output</th><td>Validated (system voices)</td><td>Planned · not yet validated</td><td>speech-dispatcher if installed · not yet validated</td></tr>
+      <tr><th scope="row" style="color: #FAFAFA; font-weight: 500">Speech input</th><td>Milestone B decides the engine</td><td>Not yet validated</td><td>Not yet validated · button replies always work</td></tr>
+    </tbody>
+  </table>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1280}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

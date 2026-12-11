@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brahm — Command palette</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.cmd:hover{background:#242424}
+input::placeholder{color:#858585}
+</style>
+</helmet>
+<div style="width: 1120px; height: 760px; position: relative; overflow: hidden; background: #0C0C0C; color: #FAFAFA; font-family: Geist, -apple-system, 'Segoe UI', system-ui, sans-serif; font-size: 13px">
+  <div aria-hidden="true" style="position: absolute; inset: 0 auto 0 0; width: 224px; background: #111111; border-right: 1px solid #2B2B2B"></div>
+  <div aria-hidden="true" style="position: absolute; left: 256px; top: 40px; display: flex; flex-direction: column; gap: 14px">
+    <div style="width: 120px; height: 10px; border-radius: 4px; background: #1C1C1C"></div>
+    <div style="width: 160px; height: 22px; border-radius: 5px; background: #1C1C1C"></div>
+    <div style="width: 800px; height: 60px; border-radius: 10px; background: #161616"></div>
+    <div style="width: 800px; height: 220px; border-radius: 10px; background: #131313"></div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,0.5)"></div>
+
+  <section role="dialog" aria-modal="true" aria-label="Command palette" style="position: absolute; left: 50%; top: 96px; transform: translateX(-50%); width: 620px; background: #1C1C1C; border: 1px solid #404040; border-radius: 14px; box-shadow: 0 24px 56px rgba(0,0,0,0.5); overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border-bottom: 1px solid #2B2B2B">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A1A1A1" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-label="Search commands and reminders" placeholder="Search commands and reminders…" value="{{ query }}" onChange="{{ onQuery }}" onKeyDown="{{ onKey }}" style="all: unset; flex: 1; font-size: 15px; color: #FAFAFA">
+      <kbd style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #A1A1A1; border: 1px solid #2B2B2B; border-radius: 4px; padding: 1px 6px">esc</kbd>
+    </div>
+    <div id="cmd-list" role="listbox" aria-label="Results" style="max-height: 400px; overflow: auto; padding: 6px">
+      <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 28px 12px; text-align: center; color: #A1A1A1">No commands match “{{ query }}”.<br><span style="color: #858585; font-size: 12px">Press ↵ to create a reminder named “{{ query }}”.</span></div>
+      </sc-if>
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+        <div style="font-size: 11px; color: #858585; padding: 10px 10px 4px; font-weight: 500">{{ g.name }}</div>
+        <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="4">
+          <button type="button" role="option" aria-selected="{{ c.selected }}" class="cmd" onClick="{{ c.pick }}" style="all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; border-radius: 8px; cursor: pointer; background: {{ c.bg }}">
+            <span aria-hidden="true" style="width: 26px; height: 26px; display: grid; place-items: center; border-radius: 6px; border: 1px solid #2B2B2B; background: #161616; color: #A1A1A1; font-size: 13px">{{ c.glyph }}</span>
+            <span style="flex: 1; color: #A1A1A1">{{ c.pre }}<strong style="color: #FAFAFA; font-weight: 600">{{ c.hit }}</strong>{{ c.post }}</span>
+            <span style="color: #858585; font-size: 12px">{{ c.hint }}</span>
+            <sc-if value="{{ c.hasKey }}" hint-placeholder-val="{{ false }}"><kbd style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #A1A1A1; border: 1px solid #2B2B2B; border-radius: 4px; padding: 1px 6px">{{ c.key }}</kbd></sc-if>
+          </button>
+        </sc-for>
+      </sc-for>
+    </div>
+    <footer style="display: flex; align-items: center; gap: 16px; height: 38px; padding: 0 14px; border-top: 1px solid #2B2B2B; color: #858585; font-size: 12px">
+      <span>↑↓ to move</span><span>↵ to run</span><span style="flex: 1"></span>
+      <span role="status">{{ status }}</span>
+    </footer>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":760}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { query: '', sel: 0, ran: '' }; }
+  renderVals() {
+    const all = [
+      { group: 'Actions', label: 'Create reminder', glyph: '+', key: '⌘N', hint: '' },
+      { group: 'Actions', label: 'Search reminders', glyph: '⌕', key: '⌘F', hint: '' },
+      { group: 'Actions', label: 'Pause reminders', glyph: '‖', key: '', hint: 'for 1 hour…' },
+      { group: 'Actions', label: 'Preview voice', glyph: '◐', key: '', hint: 'Samantha · 1.0×' },
+      { group: 'Go to', label: 'Open Today', glyph: '○', key: '⌘1', hint: '' },
+      { group: 'Go to', label: 'Open Upcoming', glyph: '□', key: '⌘2', hint: '' },
+      { group: 'Go to', label: 'View integrations', glyph: '⌁', key: '', hint: '' },
+      { group: 'Go to', label: 'Open settings', glyph: '≡', key: '⌘,', hint: '' },
+      { group: 'Reminders', label: 'Solve five DSA questions', glyph: '•', key: '', hint: 'Today 1:00 PM' },
+      { group: 'Reminders', label: 'Submit lab report', glyph: '•', key: '', hint: 'Overdue' }
+    ];
+    const q = this.state.query.trim().toLowerCase();
+    const hits = all.filter((c) => !q || c.label.toLowerCase().includes(q));
+    const sel = Math.min(this.state.sel, Math.max(hits.length - 1, 0));
+    const names = ['Actions', 'Go to', 'Reminders'];
+    const groups = names.map((n) => ({ name: n, items: hits.map((c, i) => ({ c, i })).filter((x) => x.c.group === n).map(({ c, i }) => {
+      const at = q ? c.label.toLowerCase().indexOf(q) : -1;
+      return { ...c,
+        pre: at < 0 ? c.label : c.label.slice(0, at), hit: at < 0 ? '' : c.label.slice(at, at + q.length), post: at < 0 ? '' : c.label.slice(at + q.length),
+        selected: i === sel ? 'true' : 'false', bg: i === sel ? '#292929' : 'transparent', hasKey: !!c.key,
+        pick: () => this.setState({ sel: i, ran: c.label }) };
+    }) })).filter((g) => g.items.length);
+    return {
+      query: this.state.query, groups, empty: hits.length === 0,
+      status: this.state.ran ? 'Ran: ' + this.state.ran : hits.length + ' results',
+      onQuery: (e) => this.setState({ query: e.target.value, sel: 0, ran: '' }),
+      onKey: (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); this.setState({ sel: Math.min(sel + 1, hits.length - 1) }); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); this.setState({ sel: Math.max(sel - 1, 0) }); }
+        else if (e.key === 'Enter' && hits[sel]) { this.setState({ ran: hits[sel].label }); }
+        else if (e.key === 'Escape') { this.setState({ query: '', sel: 0, ran: '' }); }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brahm — Settings, Voice interaction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0C0C}
+a{color:#E5E5E5}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #0C0C0C; color: #FAFAFA; font-family: Geist, -apple-system, 'Segoe UI', system-ui, sans-serif; font-size: 13px">
+  <nav aria-label="Settings sections" style="flex: 1 1 200px; max-width: 220px; box-sizing: border-box; background: #111111; border-right: 1px solid #2B2B2B; padding: 44px 10px 16px; display: flex; flex-direction: column; gap: 2px">
+    <div style="font-size: 11px; color: #858585; padding: 0 10px 8px; font-weight: 500">Settings</div>
+    <a href="#" style="display: block; height: 32px; line-height: 32px; padding: 0 10px; border-radius: 7px; color: #A1A1A1; text-decoration: none">General</a>
+    <a href="#" style="display: block; height: 32px; line-height: 32px; padding: 0 10px; border-radius: 7px; color: #A1A1A1; text-decoration: none">Appearance</a>
+    <a href="#" style="display: block; height: 32px; line-height: 32px; padding: 0 10px; border-radius: 7px; color: #A1A1A1; text-decoration: none">Voice</a>
+    <a href="#" aria-current="page" style="display: block; height: 32px; line-height: 32px; padding: 0 10px; border-radius: 7px; background: #292929; color: #FAFAFA; text-decoration: none; font-weight: 500">Voice interaction</a>
+    <a href="#" style="display: block; height: 32px; line-height: 32px; padding: 0 10px; border-radius: 7px; color: #A1A1A1; text-decoration: none">Reminders</a>
+    <a href="#" style="display: block; height: 32px; line-height: 32px; padding: 0 10px; border-radius: 7px; color: #A1A1A1; text-decoration: none">Quiet hours</a>
+    <a href="#" style="display: block; height: 32px; line-height: 32px; padding: 0 10px; border-radius: 7px; color: #A1A1A1; text-decoration: none">Privacy</a>
+    <a href="#" style="display: block; height: 32px; line-height: 32px; padding: 0 10px; border-radius: 7px; color: #A1A1A1; text-decoration: none">About</a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px 40px 32px; display: flex; flex-direction: column; gap: 24px; max-width: 840px">
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Voice interaction</h1>
+
+    <fieldset style="border: 0; margin: 0; padding: 0">
+      <legend style="font-size: 13px; font-weight: 600; padding: 0 0 10px">How you respond to reminders</legend>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+        <label style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid #E5E5E5; border-radius: 10px; background: #161616; cursor: pointer">
+          <span style="display: flex; align-items: center; gap: 8px; font-weight: 600"><input type="radio" name="mode" checked style="accent-color: #E5E5E5; margin: 0">Conversation</span>
+          <span style="color: #A1A1A1; font-size: 12px">Brahm listens for a few seconds after it speaks.</span>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid #2B2B2B; border-radius: 10px; cursor: pointer">
+          <span style="display: flex; align-items: center; gap: 8px; font-weight: 500"><input type="radio" name="mode" style="accent-color: #E5E5E5; margin: 0">Push-to-talk</span>
+          <span style="color: #A1A1A1; font-size: 12px">The mic opens only when you press it.</span>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid #2B2B2B; border-radius: 10px; cursor: pointer">
+          <span style="display: flex; align-items: center; gap: 8px; font-weight: 500"><input type="radio" name="mode" style="accent-color: #E5E5E5; margin: 0">Voice only</span>
+          <span style="color: #A1A1A1; font-size: 12px">Brahm speaks. You answer with buttons.</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <section aria-labelledby="h-listen">
+      <h2 id="h-listen" style="margin: 0 0 8px; font-size: 13px; font-weight: 600">Listening</h2>
+      <div style="border: 1px solid #2B2B2B; border-radius: 10px; background: #161616">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; border-bottom: 1px solid #222">
+          <span style="flex: 1">Listen for up to</span>
+          <div role="group" aria-label="Listening timeout" style="display: flex; align-items: center; border: 1px solid #404040; border-radius: 7px; height: 28px">
+            <button type="button" aria-label="Shorter" style="all: unset; width: 28px; text-align: center; cursor: pointer">−</button>
+            <span style="width: 44px; text-align: center; font-feature-settings: 'tnum'">8 s</span>
+            <button type="button" aria-label="Longer" style="all: unset; width: 28px; text-align: center; cursor: pointer">+</button>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; border-bottom: 1px solid #222">
+          <span style="flex: 1">Stop when I stop speaking</span>
+          <button type="button" role="switch" aria-checked="true" aria-label="Stop when I stop speaking" style="all: unset; width: 34px; height: 20px; border-radius: 10px; background: #E5E5E5; position: relative; cursor: pointer"><span style="position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #0C0C0C"></span></button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px">
+          <div style="flex: 1"><div>Microphone</div><div style="color: #A1A1A1; font-size: 12px; margin-top: 2px">Used only while the listening indicator is on.</div></div>
+          <span style="display: flex; align-items: center; gap: 6px; color: #8FD19E; font-size: 12px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Allowed</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-rec">
+      <h2 id="h-rec" style="margin: 0 0 8px; font-size: 13px; font-weight: 600">Speech recognition</h2>
+      <div style="border: 1px solid #2B2B2B; border-radius: 10px; background: #161616">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-bottom: 1px solid #222">
+          <div style="flex: 1"><div>Engine</div><div style="color: #A1A1A1; font-size: 12px; margin-top: 2px">On this Mac · nothing is sent online</div></div>
+          <button type="button" style="all: unset; color: #A1A1A1; cursor: pointer">[ENGINE CHOSEN IN MILESTONE B] ▾</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-bottom: 1px solid #222">
+          <div style="flex: 1"><div>Languages</div><div style="color: #A1A1A1; font-size: 12px; margin-top: 2px">Hindi and Hinglish appear here once tested.</div></div>
+          <span style="color: #FAFAFA">English</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px">
+          <div style="flex: 1"><div>Keep transcripts</div><div style="color: #A1A1A1; font-size: 12px; margin-top: 2px">Audio is never saved. Activity shows the action, not your words.</div></div>
+          <button type="button" role="switch" aria-checked="false" aria-label="Keep transcripts" style="all: unset; width: 34px; height: 20px; border-radius: 10px; background: #404040; position: relative; cursor: pointer"><span style="position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #A1A1A1"></span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
