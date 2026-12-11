@@ -1,0 +1,8 @@
+{
+  "identifier": "overlay",
+  "windows": ["overlay"],
+  "permissions": [
+    "core:event:allow-listen", "core:event:allow-unlisten",
+    "allow-snapshot", "allow-act", "allow-dismiss"
+  ]
+}
