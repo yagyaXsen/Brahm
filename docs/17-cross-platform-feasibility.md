@@ -15,7 +15,7 @@ The base machine lacked GLib, GTK3, WebKitGTK 4.1 and AppIndicator development m
 | Shared Rust and SQLite | PASS. `cargo test --locked -p brahm-feasibility-core` runs five tests covering deadlines, bounded follow-ups, stale actions, completion, simulated recovery, SQLite reopen and mock speech. |
 | Frontend | PASS. `npm ci` and `npm run build` completed TypeScript checking and the Vite production bundle. Frontend behavioral tests remain outside this spike. |
 | Linux native | PASS. With extracted Debian dependencies, `cargo check --locked -p brahm-tauri-feasibility` and `npm run tauri -- build --debug --no-bundle -- --locked` succeeded. The output was an x86-64 ELF and all linked libraries resolved with the local library path. |
-| macOS and Windows builds | NOT TESTED in Linux. Native CI jobs are configured. |
+| Native CI builds | PASS. GitHub Actions built unbundled debug executables on macos-15, windows-2025 and ubuntu-24.04. The shared frontend and Rust job also passed. [CI run](https://github.com/yagyaXsen/Brahm/actions/runs/48768052322) |
 | Linux virtual-display startup | BLOCKED. Under Xvfb, WebKitGTK terminated the process (exit 133) while spawning its hardcoded system-path `WebKitNetworkProcess`. Workspace-local libraries enabled linking but the helper was absent from its expected system location. No IPC or UI behavior was verified. |
 | Device runtime | MANUAL VALIDATION REQUIRED. Compilation does not exercise a WebView, tray host, monitor layout, session or audio output. |
 
@@ -25,8 +25,10 @@ The base machine lacked GLib, GTK3, WebKitGTK 4.1 and AppIndicator development m
 - A durable deadline and unique claim plus schedule update commit before an overlay request. Only one panel is requested per reconciliation pass; other claims are visible in the main list. Stale UI actions are rejected. A crash after claim commit can suppress a presentation that never happened. Older deadlines become overdue, and multiple elapsed retry slots within the window coalesce. No exactly-once guarantee applies to physical output.
 - The driver lives outside React, sleeps up to 60 seconds, wakes after mutations or explicit reconciliation, and rereads wall time. Reopen behavior is tested with SQLite; physical wake signals and session-lock handling are deferred native work.
 - The tray offers Hide, Open and Quit. Closing the main window minimizes to retain a discoverable entry point. The floating window requests always-on-top and no initial focus. Focus, positioning, dismiss and multiple-display behavior depend on the OS.
-- The mock speech adapter is exercised only by tests and produces no sound. The desktop currently uses visual delivery. Autostart was evaluated as an opt-in platform capability and this spike makes no registrations. Native notifications, secure credential storage and EventKit remain device-dependent follow-on probes.
+- The mock speech adapter is exercised only by tests and produces no sound. The desktop currently uses visual delivery. The official Tauri autostart plugin documents enable, disable and status for macOS, Windows and Linux. For production, compare its behavior with the intended packaged app and native approval flow. Keep registration behind an explicit user action and narrowly scoped Rust command. This spike makes no registrations. Native notifications, secure credential storage and EventKit remain device-dependent follow-on probes.
 - CSP and generated command permissions are scoped to bundled local windows. The shell exposes no generic process, file or SQL command. Production adapters must preserve that boundary.
 - The earlier Swift Xcode project and its [historical report](17-macos-feasibility-report.md) remain available for macOS-specific research. They still require native validation.
 
 See the [Mac build commands](../spikes/tauri-feasibility/README.md) and [manual device tests](18-platform-validation-matrix.md).
+
+Autostart API reference · [Tauri plugin source](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/autostart).

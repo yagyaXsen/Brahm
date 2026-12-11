@@ -1,8 +1,10 @@
 # Brahm
 
+Traditional reminders tell you what to do. Brahm helps you actually get it done.
+
 Brahm is a planned cross-platform desktop assistant for people who miss visual reminders while working. It pairs spoken reminders with an accessible floating panel, quick snoozes and bounded follow-ups. Users can create reminders locally or opt in to spoken delivery for selected Apple Reminders lists.
 
-The proposed MVP is local-first. It includes native reminder management, basic recurrence, system speech, Gentle and Persistent modes, quiet hours, wake recovery, a menu bar and basic activity history. Apple Reminders is the only planned MVP integration and is available on macOS subject to validation. Its recommended initial scope is read-only import with local delivery controls. Natural-language commands, push-to-talk and task shortcuts follow in P1.
+The proposed MVP is local-first. It includes native reminder management, basic recurrence, system speech, Gentle and Persistent modes, quiet hours, wake recovery, a tray or menu bar where supported, and basic activity history. Apple Reminders is the only planned MVP integration and is available on macOS subject to validation. Its recommended initial scope is read-only import with local delivery controls. Natural-language commands, push-to-talk and task shortcuts follow in P1.
 
 **Status** · Cross-platform architecture and Phase 1 feasibility. Brahm targets macOS and Windows first, with Linux as a secondary platform. The shared stack is Tauri v2, React, TypeScript and Rust with SQLite. See the [spike instructions](spikes/tauri-feasibility/README.md) and [platform validation matrix](docs/18-platform-validation-matrix.md). Production implementation remains gated on owner review.
 

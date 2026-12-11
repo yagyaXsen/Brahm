@@ -4,7 +4,7 @@ macOS and Windows are the primary product targets. Validate on the owner’s Mac
 
 | Capability | macOS | Windows | Linux |
 |---|---|---|---|
-| Build | NOT TESTED · macOS 14+ arm64 first | NOT TESTED · Windows 11 x64 first | PASS · Debian 13 x86_64, unbundled debug build with workspace-local dependencies |
+| Build | PASS · macos-15 CI, unbundled debug. macOS 14 device pending. | PASS · windows-2025 CI, unbundled debug. Windows 11 device pending. | PASS · ubuntu-24.04 CI and Debian 13 x86_64 Cloud, unbundled debug. |
 | Desktop startup / IPC | NOT TESTED | NOT TESTED | BLOCKED · Xvfb startup stopped before IPC because the WebKitGTK helper was unavailable at its system path |
 | Speech | MANUAL VALIDATION REQUIRED · Native adapter pending | MANUAL VALIDATION REQUIRED · Native adapter pending | NOT TESTED · No supported speech service in this Cloud session. Mock only. |
 | Tray / reopen | MANUAL VALIDATION REQUIRED · Menu bar | MANUAL VALIDATION REQUIRED · Notification area | MANUAL VALIDATION REQUIRED · Host and compositor dependent |
@@ -17,6 +17,8 @@ macOS and Windows are the primary product targets. Validate on the owner’s Mac
 | Accessibility | MANUAL VALIDATION REQUIRED · VoiceOver and keyboard | MANUAL VALIDATION REQUIRED · Narrator and keyboard | MANUAL VALIDATION REQUIRED · Orca and keyboard |
 | Packaging / signing | NOT TESTED | NOT TESTED | NOT TESTED |
 | Native integrations | NOT TESTED · EventKit research preserved | NOT TESTED · No provider adapter implemented | NOT TESTED · No provider adapter implemented |
+
+[Recorded GitHub Actions run](https://github.com/yagyaXsen/Brahm/actions/runs/48768052322) verified the compile and link stage on all three OS runners.
 
 ## Device checklist
 
