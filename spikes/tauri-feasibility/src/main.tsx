@@ -20,6 +20,7 @@ interface Snapshot {
   active: Reminder | null;
   visual_status: string;
   speech: string;
+  paused: boolean;
 }
 
 const overlay = isTauri() && getCurrentWindow().label === 'overlay';
@@ -39,7 +40,7 @@ function message(error: unknown) {
 function App() {
   const [snapshot, setSnapshot] = useState<Snapshot>();
   const [error, setError] = useState('');
-  const [title, setTitle] = useState('Feasibility reminder');
+  const [title, setTitle] = useState("Hey, it's time to solve your five DSA questions.");
 
   useEffect(() => {
     if (!isTauri()) return;
@@ -100,16 +101,19 @@ function App() {
     <h1>Brahm Feasibility</h1>
     {error && <p role="alert">{error}</p>}
     <p>{snapshot?.visual_status ?? 'Connecting to the desktop shell…'}</p>
-    {snapshot && <p>Speech · {snapshot.speech}</p>}
+    {snapshot && <p role="status">Speech · {snapshot.speech}</p>}
     <form onSubmit={(event) => {
       event.preventDefault();
-      void command('create_sample', { title, delaySeconds: 10 });
+      void command('create_sample', { title, delaySeconds: 30 });
     }}>
       <label htmlFor="title">Reminder title</label>
       <input id="title" value={title} maxLength={120} required onChange={(event) => setTitle(event.currentTarget.value)} />
-      <button type="submit">Schedule in 10 seconds</button>
+      <button type="submit">Schedule in 30 seconds</button>
     </form>
     <div className="actions">
+      <button disabled={!snapshot} onClick={() => void command('set_paused', { paused: !snapshot?.paused })}>{snapshot?.paused ? 'Resume reminders' : 'Pause reminders'}</button>
+      <button disabled={!snapshot || snapshot.paused} onClick={() => void command('speech_sample')}>Speak sample</button>
+      <button onClick={() => void command('stop_speech')}>Stop speech</button>
       <button onClick={() => void command('reconcile')}>Reconcile now</button>
       <button disabled={!snapshot?.active} onClick={() => void command('open_overlay')}>Focus reminder panel</button>
       <button onClick={() => void command('quit')}>Quit</button>

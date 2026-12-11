@@ -150,3 +150,28 @@ fn mock_speech_is_cancellable_without_producing_audio() {
     speech.cancel().unwrap();
     assert_eq!(speech.status(), SpeechStatus::Idle);
 }
+
+#[test]
+fn simultaneous_deadlines_are_claimed_once_in_order() {
+    // A 30-second interval across the US spring clock change uses elapsed Unix time.
+    let time = Time::new();
+    time.at(1_772_953_185);
+    let mut store = Store::open(":memory:", time.clone()).unwrap();
+    let first = store.create("First", 30).unwrap();
+    let second = store.create("Second", 30).unwrap();
+    time.at(1_772_953_214);
+    assert!(store.reconcile().unwrap().is_empty());
+    time.at(1_772_953_215);
+    let claims = store.reconcile().unwrap();
+    assert_eq!(
+        claims.iter().map(|item| item.id).collect::<Vec<_>>(),
+        [first, second]
+    );
+    assert!(store.reconcile().unwrap().is_empty());
+
+    store.complete(first, claims[0].revision).unwrap();
+    time.at(1_772_953_515);
+    let followups = store.reconcile().unwrap();
+    assert_eq!(followups.len(), 1);
+    assert_eq!(followups[0].id, second);
+}

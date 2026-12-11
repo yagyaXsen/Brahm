@@ -67,3 +67,29 @@
 **Consequences** · Device evidence defines each supported capability independently. Neither a build nor a simulated resume proves desktop behavior.
 
 **Verification** · Device validation pending per the platform matrix.
+
+## ADR 08 · Use the macOS system speech command for Phase 1B
+
+**Context** · The diagnostic spike needs local system speech with cancellation
+and a measurable process outcome on the owner’s Mac.
+
+**Decision** · Use a macOS-only `SpeechService` implementation around
+`/usr/bin/say`. Pass reminder text through stdin, own and reap a single
+child, and report failures without logging reminder content. Speech uses the
+system voice and output level. A new request replaces in-flight playback.
+Done and Snooze cancel playback owned by the acted-on reminder. Keep
+`AVSpeechSynthesizer` from the Swift research as the candidate for an in-process
+production adapter. Apple deprecates AppKit’s `NSSpeechSynthesizer`. [Apple speech API](https://developer.apple.com/documentation/appkit/nsspeechsynthesizer)
+
+**Consequences** · Process exit provides a probe outcome. Owners must confirm
+audibility and output routing directly. Windows and Linux retain visual
+delivery while their adapters are evaluated.
+
+**Decision for future probes** · Start with a narrow in-process EventKit bridge
+that carries value snapshots and generation IDs across the Rust boundary.
+Request full Reminders access when a user explicitly chooses import and enforce
+read-only operation in Brahm. Validate signing, denial, list selection and
+recurrence identity with the preserved Swift probe. Consider a helper only if
+bindings or packaging require it. Evaluate `SMAppService.mainApp` in a
+signed bundle for an explicit user-controlled login toggle, including OS
+approval and de-registration. [Apple EventKit access](https://developer.apple.com/documentation/eventkit/accessing-the-event-store)

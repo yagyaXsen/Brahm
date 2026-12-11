@@ -6,6 +6,9 @@ fn main() {
         "reconcile",
         "open_overlay",
         "dismiss",
+        "set_paused",
+        "speech_sample",
+        "stop_speech",
         "quit",
     ]);
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest))

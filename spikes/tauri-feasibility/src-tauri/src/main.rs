@@ -1,8 +1,16 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod speech;
+
 use brahm_feasibility_core::{Error, Reminder, Store, SystemClock};
 use serde::Serialize;
-use std::{sync::Mutex, time::Duration};
+use std::{
+    sync::{
+        atomic::{AtomicBool, Ordering},
+        Mutex,
+    },
+    time::Duration,
+};
 use tauri::{
     menu::{Menu, MenuItem},
     tray::TrayIconBuilder,
@@ -18,6 +26,10 @@ struct Runtime {
     active: Mutex<Option<(i64, i64)>>,
     feedback: Mutex<&'static str>,
     change: Notify,
+    paused: AtomicBool,
+    playback: Mutex<speech::Playback>,
+    speech_change: Notify,
+    tray_available: bool,
 }
 
 #[derive(Serialize)]
@@ -26,6 +38,7 @@ struct Snapshot {
     active: Option<Reminder>,
     visual_status: &'static str,
     speech: &'static str,
+    paused: bool,
 }
 
 #[tauri::command]
@@ -44,7 +57,12 @@ fn snapshot(window: WebviewWindow, runtime: State<'_, Runtime>) -> Result<Snapsh
             .transpose()?
             .flatten(),
         visual_status,
-        speech: "Unavailable in this build; visual delivery only",
+        speech: runtime
+            .playback
+            .lock()
+            .map_err(|_| Error::Storage)?
+            .status(),
+        paused: runtime.paused.load(Ordering::Relaxed),
     })
 }
 
@@ -91,6 +109,11 @@ fn act(
             Action::Complete => store.complete(id, revision)?,
             Action::Snooze => store.snooze(id, revision)?,
         }
+        runtime
+            .playback
+            .lock()
+            .map_err(|_| Error::Storage)?
+            .stop_owner((id, revision));
         if *active == Some((id, revision)) {
             *active = None;
             if let Some(panel) = app.get_webview_window("overlay") {
@@ -111,6 +134,72 @@ fn reconcile(runtime: State<'_, Runtime>) {
 #[tauri::command]
 fn dismiss(window: WebviewWindow) -> Result<()> {
     window.hide().map_err(|_| Error::InvalidInput)
+}
+
+fn set_pause(app: &AppHandle, runtime: &Runtime, paused: bool) -> Result<()> {
+    // Serialize pause transitions with claims, including a driver pass already in progress.
+    let _store = runtime.store.lock().map_err(|_| Error::Storage)?;
+    runtime.paused.store(paused, Ordering::Relaxed);
+    if paused {
+        runtime.playback.lock().map_err(|_| Error::Storage)?.stop();
+    }
+    runtime.change.notify_one();
+    changed(app);
+    Ok(())
+}
+
+#[tauri::command]
+fn set_paused(app: AppHandle, runtime: State<'_, Runtime>, paused: bool) -> Result<()> {
+    set_pause(&app, &runtime, paused)
+}
+
+#[tauri::command]
+fn speech_sample(app: AppHandle, runtime: State<'_, Runtime>) -> Result<()> {
+    if runtime.paused.load(Ordering::Relaxed) {
+        return Err(Error::InvalidInput);
+    }
+    play(
+        &runtime,
+        "Hey, it's time to solve your five DSA questions.",
+        None,
+    );
+    changed(&app);
+    Ok(())
+}
+
+#[tauri::command]
+fn stop_speech(app: AppHandle, runtime: State<'_, Runtime>) -> Result<()> {
+    runtime.playback.lock().map_err(|_| Error::Storage)?.stop();
+    changed(&app);
+    Ok(())
+}
+
+fn play(runtime: &Runtime, text: &str, owner: Option<(i64, i64)>) {
+    if let Ok(mut playback) = runtime.playback.lock() {
+        if playback.play(text, owner) {
+            runtime.speech_change.notify_one();
+        }
+    }
+}
+
+async fn monitor_speech(app: AppHandle) {
+    let runtime = app.state::<Runtime>();
+    loop {
+        runtime.speech_change.notified().await;
+        loop {
+            let (running, updated) = match runtime.playback.lock() {
+                Ok(mut playback) => playback.poll(),
+                Err(_) => return,
+            };
+            if updated {
+                changed(&app);
+            }
+            if !running {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(200)).await;
+        }
+    }
 }
 
 #[tauri::command]
@@ -152,6 +241,7 @@ fn overlay(app: &AppHandle) -> tauri::Result<WebviewWindow> {
 
 fn show_main(app: &AppHandle) {
     if let Some(main) = app.get_webview_window("main") {
+        let _ = main.unminimize();
         let _ = main.show();
         let _ = main.set_focus();
     }
@@ -161,7 +251,9 @@ fn install_tray(app: &AppHandle) -> tauri::Result<()> {
     let open = MenuItem::with_id(app, "open", "Open diagnostics", true, None::<&str>)?;
     let hide = MenuItem::with_id(app, "hide", "Hide diagnostics", true, None::<&str>)?;
     let quit = MenuItem::with_id(app, "quit", "Quit Brahm Feasibility", true, None::<&str>)?;
-    let menu = Menu::with_items(app, &[&open, &hide, &quit])?;
+    let pause = MenuItem::with_id(app, "pause", "Pause reminders", true, None::<&str>)?;
+    let resume = MenuItem::with_id(app, "resume", "Resume reminders", true, None::<&str>)?;
+    let menu = Menu::with_items(app, &[&open, &hide, &pause, &resume, &quit])?;
     let icon =
         tauri::image::Image::new_owned(include_bytes!("../icons/tray.rgba").to_vec(), 32, 32);
     TrayIconBuilder::with_id("brahm-tray")
@@ -171,6 +263,9 @@ fn install_tray(app: &AppHandle) -> tauri::Result<()> {
         .on_menu_event(|app, event| match event.id().as_ref() {
             "open" => show_main(app),
             "quit" => app.exit(0),
+            "pause" | "resume" => {
+                let _ = set_pause(app, &app.state::<Runtime>(), event.id().as_ref() == "pause");
+            }
             "hide" => {
                 if let Some(window) = app.get_webview_window("main") {
                     let _ = window.hide();
@@ -190,8 +285,11 @@ fn show_claim(app: &AppHandle, id: i64, revision: i64) {
     let Ok(store) = runtime.store.lock() else {
         return;
     };
-    if !matches!(store.awaiting(id, revision), Ok(Some(_))) {
+    let Ok(Some(item)) = store.awaiting(id, revision) else {
         return;
+    };
+    if !runtime.paused.load(Ordering::Relaxed) {
+        play(&runtime, &item.title, Some((id, revision)));
     }
     *active = Some((id, revision));
     drop(store);
@@ -215,6 +313,9 @@ async fn drive(app: AppHandle) {
             .lock()
             .map_err(|_| Error::Storage)
             .and_then(|mut store| {
+                if runtime.paused.load(Ordering::Relaxed) {
+                    return Ok((vec![], 60));
+                }
                 let claims = store.reconcile()?;
                 Ok((claims, store.next_wait_seconds()?))
             });
@@ -262,8 +363,13 @@ fn main() {
                     "Tray unavailable; keep the main window open"
                 }),
                 change: Notify::new(),
+                paused: AtomicBool::new(false),
+                playback: Mutex::default(),
+                speech_change: Notify::new(),
+                tray_available: tray,
             });
             let handle = app.handle().clone();
+            tauri::async_runtime::spawn(monitor_speech(handle.clone()));
             tauri::async_runtime::spawn(drive(handle));
             Ok(())
         })
@@ -273,9 +379,12 @@ fn main() {
                     api.prevent_close();
                     let _ = window.hide();
                 } else if window.label() == "main" {
-                    // Explicit close keeps a normal discoverable taskbar/dock surface.
                     api.prevent_close();
-                    let _ = window.minimize();
+                    if cfg!(target_os = "macos") && window.state::<Runtime>().tray_available {
+                        let _ = window.hide();
+                    } else {
+                        let _ = window.minimize();
+                    }
                 }
             }
         })
@@ -286,8 +395,24 @@ fn main() {
             reconcile,
             open_overlay,
             dismiss,
+            set_paused,
+            speech_sample,
+            stop_speech,
             quit
         ])
-        .run(tauri::generate_context!())
-        .expect("run Brahm feasibility application");
+        .build(tauri::generate_context!())
+        .expect("build Brahm feasibility application")
+        .run(|app, event| match event {
+            tauri::RunEvent::Exit => {
+                if let Ok(mut playback) = app.state::<Runtime>().playback.lock() {
+                    playback.stop();
+                }
+            }
+            #[cfg(target_os = "macos")]
+            tauri::RunEvent::Reopen {
+                has_visible_windows: false,
+                ..
+            } => show_main(app),
+            _ => {}
+        });
 }
