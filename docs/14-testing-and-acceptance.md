@@ -1,6 +1,6 @@
 # Testing and acceptance
 
-Use Rust tests and injected wall/monotonic clocks, time-zone fixtures and fake delivery and provider adapters. Advance clocks explicitly. Use temporary SQLite stores for reopen, race, migration and failing-save tests. Test representative EventKit behavior on a disposable account/list on a supported Mac. Exercise frontend logic with Vitest where it adds value and verify tray, overlay, screen readers and permissions manually by platform. CI builds on independent OS runners. Benchmark startup and resources on each native target.
+Use Rust tests and injected wall/monotonic clocks, time-zone fixtures and fake delivery and recognition adapters. Advance clocks explicitly. Use temporary SQLite stores for reopen, race, migration and failing-save tests. Exercise frontend logic with Vitest where it adds value and verify tray, overlay, screen readers and permissions manually by platform. CI builds on independent OS runners. Benchmark startup and resources on each native target.
 
 | Given | When | Then |
 |---|---|---|
@@ -8,8 +8,8 @@ Use Rust tests and injected wall/monotonic clocks, time-zone fixtures and fake d
 | Eligible reminder and two simultaneous wake signals | Both trigger reconciliation | One attempt claim is committed and at most one speech starts |
 | Persistent item first presented at 13:00 | User dismisses and ignores it | Attempts are eligible at 13:05, 13:15 and 13:30 only under defaults |
 | Pending retry | User acknowledges, completes or deletes as applicable | Future default follow-up stops and late callback is ignored |
-| Snoozed source item | Authoritative snapshot shows completion | Snoozed deadline is cleared before delivery |
-| Failed or partial fetch | Refresh ends | Local records are retained and stale status is shown |
+| Networking disabled and no account configured | User creates or edits and receives a local reminder | Local persistence, output and visual actions work without a provider |
+| Scheduled prompt with an available offline recognizer | User says “Remind me after 30 minutes” through the mic | Commit the new SQLite deadline against the current revision, then speak confirmation. Verify the deadline survives restart. |
 | App running with window closed | A reminder is due | Menu bar remains active and reminder is presented |
 | Optional permissions denied | User completes onboarding | Native create, playback where available and panel actions work |
 | Multiple reminders overdue after wake | Reconciliation runs | Backlog is grouped, catch-up speech is bounded and missed items remain visible |
@@ -17,7 +17,7 @@ Use Rust tests and injected wall/monotonic clocks, time-zone fixtures and fake d
 | VoiceOver and keyboard active | User creates, snoozes and completes | Focus is visible and action/status labels are announced |
 | Ambiguous or stale voice result | Validator runs | No mutation occurs until clarification and fresh confirmation |
 
-Unit coverage also includes calendar gaps/overlaps, quiet hours across midnight, time changes, retry budget and expiry, Undo, imported conflict handling and intent schema. Integration coverage includes cancellation mid-playback, one-claim recovery, store migration, list toggles and permission revocation. Use [edge cases](13-edge-cases.md) as the regression matrix.
+Unit coverage also includes calendar gaps/overlaps, quiet hours across midnight, time changes, retry budget and expiry, Undo and intent schema. Integration coverage includes cancellation mid-playback, one-claim recovery, store migration and speech permission revocation. Post-MVP provider acceptance separately covers list toggles, stale snapshots, authorization and import conflicts. Use [edge cases](13-edge-cases.md) as the regression matrix.
 
 ## Provisional engineering targets
 

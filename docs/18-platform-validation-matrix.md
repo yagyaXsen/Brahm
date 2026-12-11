@@ -16,9 +16,11 @@ macOS and Windows are the primary product targets. Validate on the owner’s Mac
 | Autostart | NOT TESTED · Evaluate SMAppService/plugin | NOT TESTED · Evaluate user startup/plugin | NOT TESTED · Evaluate XDG autostart/plugin |
 | Accessibility | MANUAL VALIDATION REQUIRED · VoiceOver and keyboard | MANUAL VALIDATION REQUIRED · Narrator and keyboard | MANUAL VALIDATION REQUIRED · Orca and keyboard |
 | Packaging / signing | NOT TESTED | NOT TESTED | NOT TESTED |
-| Native integrations | NOT TESTED · EventKit research preserved | NOT TESTED · No provider adapter implemented | NOT TESTED · No provider adapter implemented |
+| External integrations · post-MVP | DEFERRED · Historical EventKit research | DEFERRED | DEFERRED |
 
 [Recorded GitHub Actions run](https://github.com/yagyaXsen/Brahm/actions/runs/48768052322) verified the compile and link stage on all three OS runners.
+
+The Milestone B CI run for `73b3603` passed shared checks and all three native builds. [GitHub Actions](https://github.com/yagyaXsen/Brahm/actions/runs/48873275993)
 
 ## Device checklist
 
@@ -29,7 +31,7 @@ macOS and Windows are the primary product targets. Validate on the owner’s Mac
 5. Navigate by keyboard only, focus the panel explicitly, and read controls and error messages with the platform screen reader. Check light/dark rendering and resizing.
 6. On macOS, use Speak sample and Stop speech. Test an installed voice offline, cancellation, queue ordering, missing voices and audible playback in each desired language. A mock or callback alone is insufficient.
 7. Once an opt-in autostart adapter exists, enable explicitly, verify OS status, log out and back in, then disable and retest. Test packaging/signing and OS permissions separately from the debug executable.
-8. On macOS, use the [Swift research checklist](18-manual-validation-checklist.md) with a disposable Apple Reminders list for EventKit permission and identity behavior. Keep source records unchanged from Brahm.
+8. For future integrations research on macOS, use the [Swift research checklist](18-manual-validation-checklist.md) with a disposable Apple Reminders list for EventKit permission and identity behavior. Keep source records unchanged from Brahm.
 
 Approve Phase 2 after a real Mac run and a credible Windows device validation path. Resolve build or IPC issues and document accepted fallbacks for unresolved native behavior. Validate Linux coverage before making Linux support claims.
 

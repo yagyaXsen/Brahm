@@ -152,3 +152,14 @@ processes before capture, during capture and after confirmation. Record OS,
 locale, app build, sample count and median/range. Repeat offline and compare
 with an output-only baseline. Keep conversation approval as the production
 foundation gate.
+
+## Standalone release scope
+
+The feasibility spike is evidence for the standalone MVP. Historical Swift
+EventKit research stays available for post-MVP work. Current CI built the
+shared frontend and native macOS, Windows and Linux targets for `73b3603`.
+This adds build evidence. The Mac owner results still apply to the earlier
+output-only workflow. Relaunching the locally signed Milestone B bundle
+confirmed native process startup and SQLite schema version 2 with a clean
+integrity check. Native microphone action validation remains open.
+[Milestone B CI](https://github.com/yagyaXsen/Brahm/actions/runs/48873275993)

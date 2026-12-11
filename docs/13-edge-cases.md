@@ -12,15 +12,15 @@
 | Simultaneous reminders | Stable priority ordering and one speech channel. | No overlap and pending items remain accessible. |
 | Quiet hours or pause | Suppress, cancel suppressed output and reconcile at allowed time. | Pause overrides priority and suppressed attempts preserve retry budget. |
 | Delete during delivery | Commit cancellation and invalidate queued/current speech. | Callback cannot restore or schedule the item. |
-| External completion or deletion | Reconcile confirmed change and cancel local snooze and retries. | No new delivery after reconciliation. |
-| Permission revoked | Suspend provider delivery, retain local data controls. | No cached imported item speaks after revocation detection. |
+| External completion or deletion · post-MVP provider | Reconcile confirmed change and cancel local snooze and retries. | No new delivery after reconciliation. |
+| Permission revoked · post-MVP provider | Suspend provider delivery, retain local data controls. | No cached imported item speaks after revocation detection. |
 | Microphone denied | Offer text and buttons. | No audio capture occurs. |
 | Incorrect transcript | Show editable text and confirm consequential changes. | Cancel leaves state unchanged. |
 | Invalid AI output | Reject and preserve draft. | No command reaches persistence. |
-| Integration unavailable | Show freshness and retry. Keep mappings when fetch is incomplete. | Failed refresh causes no mass deletion. |
-| Duplicate snapshots or ID churn | Stable upsert, conservative identity reconciliation. | Replays do not create new attempts and ambiguous items remain silent. |
-| No precise external time | Show eligibility reason. | No generated due time. |
-| External recurrence changes | Invalidate obsolete slot and reconcile next supported slot. | Old callbacks and snoozes cannot fire. |
+| Integration unavailable · post-MVP provider | Show freshness and retry. Keep mappings when fetch is incomplete. | Failed refresh causes no mass deletion. |
+| Duplicate snapshots or ID churn · post-MVP provider | Stable upsert, conservative identity reconciliation. | Replays do not create new attempts and ambiguous items remain silent. |
+| No precise external time · post-MVP provider | Show eligibility reason. | No generated due time. |
+| External recurrence changes · post-MVP provider | Invalidate obsolete slot and reconcile next supported slot. | Old callbacks and snoozes cannot fire. |
 | Clock jumps | Recompute deadlines after signal and timer wake. | Backward change cannot repeat an emitted claim. |
 | Travel | Display device-local time, schedule in stored zone, reevaluate quiet hours locally. | Same native slot identity across travel. |
 | DST gap or overlap | Use first valid instant after gap or earlier overlap. | Exactly one stable slot with expected time. |
