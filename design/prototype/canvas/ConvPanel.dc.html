@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brahm — Floating panel component</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; flex-direction: column; gap: 8px; width: 440px; font-family: Geist, -apple-system, system-ui, sans-serif; font-size: 13px; color: #FAFAFA; font-feature-settings: 'tnum'">
+  <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #B5B5B5">{{ p.step }}</div>
+  <section role="alertdialog" aria-label="{{ p.title }}" style="box-sizing: border-box; background: #1C1C1C; border: 1px solid {{ v.border }}; border-radius: 18px; box-shadow: 0 16px 40px rgba(0,0,0,.35); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 8px; color: #858585; font-size: 12px">
+      <span style="color: #A1A1A1; font-weight: 500">Brahm</span><span>·</span><span>1:00 PM</span><span style="flex: 1"></span>
+      <span role="status" style="display: flex; align-items: center; gap: 6px; color: {{ v.micColor }}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: {{ v.micDot }}"></span>{{ p.mic }}</span>
+    </div>
+    <div style="display: flex; gap: 14px; align-items: center">
+      <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="{{ v.aria }}" style="flex: none; opacity: {{ v.op }}">
+        <g class="{{ v.cls }}">
+          <circle cx="24" cy="24" r="22.5" fill="#0C0C0C" stroke="{{ v.ring }}" stroke-width="1.25"></circle>
+          <sc-if value="{{ v.arc }}" hint-placeholder-val="{{ false }}"><circle class="arc" cx="24" cy="24" r="22.5" fill="none" stroke="#E5E5E5" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="26 115"></circle></sc-if>
+          <sc-if value="{{ v.bars }}" hint-placeholder-val="{{ true }}"><g fill="{{ v.ink }}"><rect class="vb" x="13" y="20" width="3" height="8" rx="1.5"></rect><rect class="vb" x="18" y="16" width="3" height="16" rx="1.5"></rect><rect class="vb" x="23" y="12" width="3" height="24" rx="1.5"></rect><rect class="vb" x="28" y="16" width="3" height="16" rx="1.5"></rect><rect class="vb" x="33" y="20" width="3" height="8" rx="1.5"></rect></g></sc-if>
+          <sc-if value="{{ v.check }}" hint-placeholder-val="{{ false }}"><path d="M16 24.5l5 5 11-11" fill="none" stroke="#8FD19E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></sc-if>
+          <sc-if value="{{ v.err }}" hint-placeholder-val="{{ false }}"><path d="M24 15v11M24 32v.5" fill="none" stroke="#F08A8A" stroke-width="2.4" stroke-linecap="round"></path></sc-if>
+          <sc-if value="{{ v.mute }}" hint-placeholder-val="{{ false }}"><path d="M13 13l22 22" stroke="#A1A1A1" stroke-width="1.6" stroke-linecap="round"></path></sc-if>
+        </g>
+      </svg>
+      <div style="flex: 1; min-width: 0">
+        <div style="font-size: 15px; font-weight: 600; color: {{ v.titleColor }}">{{ p.title }}</div>
+        <div style="color: #A1A1A1; margin-top: 3px; line-height: 1.45">{{ p.body }}</div>
+      </div>
+    </div>
+    <sc-if value="{{ v.hasChip }}" hint-placeholder-val="{{ false }}">
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #A1A1A1; padding: 8px 10px; border-radius: 8px; background: #161616; border: 1px solid #2B2B2B">{{ p.chip }}</div>
+    </sc-if>
+    <sc-if value="{{ v.hasProgress }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div role="progressbar" aria-label="Listening time left" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ p.progress }}" style="flex: 1; height: 3px; border-radius: 2px; background: #2B2B2B; overflow: hidden"><div style="height: 100%; width: {{ v.progressW }}; background: #E5E5E5"></div></div>
+        <span style="font-size: 12px; color: #A1A1A1">{{ p.timer }}</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ v.hasActions }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ v.actions }}" as="a" hint-placeholder-count="3">
+          <button type="button" style="all: unset; box-sizing: border-box; height: 32px; padding: 0 12px; border-radius: 8px; background: {{ a.bg }}; color: {{ a.fg }}; border: 1px solid {{ a.bd }}; font-weight: {{ a.wt }}; cursor: pointer">{{ a.t }}</button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"panel":{"editor":null},"$preview":{"width":440,"height":230}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props.panel ?? { step: '01 · Speaking', mic: 'Mic off', state: 'speaking', title: 'Solve five DSA questions', body: '“It’s time to solve your five DSA questions.”', actions: [{ t: 'Start now', primary: true }, { t: 'Snooze ▾' }, { t: 'Done' }] };
+    const s = p.state;
+    const S = {
+      speaking: { cls: 'spk', ring: '#404040', ink: '#E5E5E5', arc: true, bars: true, aria: 'Speaking' },
+      listening: { cls: 'lst', ring: '#A1A1A1', ink: '#FAFAFA', arc: true, bars: true, aria: 'Listening' },
+      processing: { cls: 'proc', ring: '#404040', ink: '#858585', arc: true, bars: true, aria: 'Processing' },
+      confirmed: { cls: '', ring: '#3F6B4A', ink: '#E5E5E5', arc: false, bars: false, check: true, aria: 'Confirmed' },
+      idle: { cls: '', ring: '#2B2B2B', ink: '#5A5A5A', arc: false, bars: true, aria: 'Idle' },
+      muted: { cls: '', ring: '#2B2B2B', ink: '#5A5A5A', arc: false, bars: true, mute: true, op: 0.6, aria: 'Microphone disabled' },
+      error: { cls: '', ring: '#8A4545', ink: '#5A5A5A', arc: false, bars: false, err: true, aria: 'Error' },
+      unsupported: { cls: '', ring: '#2B2B2B', ink: '#5A5A5A', arc: false, bars: true, mute: true, op: 0.6, aria: 'Recognition unavailable' }
+    }[s] || {};
+    const micOn = p.mic === 'Mic on';
+    const v = { ...S, check: !!S.check, err: !!S.err, mute: !!S.mute, op: S.op ?? 1,
+      border: micOn ? '#5A5A5A' : (s === 'confirmed' ? '#2E4A35' : '#2B2B2B'),
+      micColor: micOn ? '#FAFAFA' : '#858585', micDot: micOn ? '#FAFAFA' : '#404040',
+      titleColor: s === 'confirmed' ? '#FAFAFA' : '#FAFAFA',
+      hasChip: !!p.chip, hasProgress: p.progress != null, progressW: (p.progress || 0) + '%',
+      hasActions: (p.actions || []).length > 0,
+      actions: (p.actions || []).map((a) => ({ t: a.t, bg: a.primary ? '#E5E5E5' : 'transparent', fg: a.primary ? '#0C0C0C' : '#FAFAFA', bd: a.primary ? '#E5E5E5' : '#404040', wt: a.primary ? 500 : 400 }))
+    };
+    return { p, v };
+  }
+}
+</script>
+</body>
+</html>

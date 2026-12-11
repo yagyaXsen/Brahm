@@ -3,6 +3,7 @@
   "windows": ["overlay"],
   "permissions": [
     "core:event:allow-listen", "core:event:allow-unlisten",
-    "allow-snapshot", "allow-act", "allow-dismiss"
+    "allow-snapshot", "allow-act", "allow-dismiss", "allow-stop-speech",
+    "allow-voice-start", "allow-voice-submit", "allow-voice-cancel", "allow-voice-action"
   ]
 }

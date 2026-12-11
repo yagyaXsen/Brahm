@@ -118,6 +118,7 @@ pub(crate) struct Playback {
     native: macos::Say,
     owner: Option<(i64, i64)>,
     feedback: Option<&'static str>,
+    generation: u64,
 }
 
 impl Playback {
@@ -158,7 +159,22 @@ impl Playback {
         }
     }
 
+    pub(crate) fn is_active(&self) -> bool {
+        #[cfg(target_os = "macos")]
+        {
+            use brahm_feasibility_core::{SpeechService, SpeechStatus};
+            self.native.status() == SpeechStatus::Speaking
+        }
+        #[cfg(not(target_os = "macos"))]
+        false
+    }
+
+    pub(crate) fn generation(&self) -> u64 {
+        self.generation
+    }
+
     pub(crate) fn stop(&mut self) {
+        self.generation = self.generation.wrapping_add(1);
         #[cfg(target_os = "macos")]
         {
             use brahm_feasibility_core::{SpeechService, SpeechStatus};
@@ -174,23 +190,27 @@ impl Playback {
     }
 
     // Return whether to check again and whether the UI needs a refresh.
-    pub(crate) fn poll(&mut self) -> (bool, bool) {
+    pub(crate) fn poll(&mut self) -> (bool, bool, Option<(i64, i64)>) {
         #[cfg(target_os = "macos")]
         {
             use brahm_feasibility_core::{SpeechService, SpeechStatus};
             if self.native.status() != SpeechStatus::Speaking {
-                return (false, false);
+                return (false, false, None);
             }
-            let feedback = match self.native.finished() {
-                Ok(None) => return (true, false),
-                Ok(Some(true)) => "System speech process finished",
-                Ok(Some(false)) | Err(_) => "System speech failed; use the visual reminder",
+            let (status, finished) = match self.native.finished() {
+                Ok(None) => return (true, false, None),
+                Ok(Some(true)) => ("System speech process finished", self.owner.take()),
+                Ok(Some(false)) => ("System speech failed; use the visual reminder", None),
+                Err(_) => {
+                    self.feedback = Some("Could not check system speech status");
+                    return (false, true, None);
+                }
             };
-            self.feedback = Some(feedback);
+            self.feedback = Some(status);
             self.owner = None;
-            (false, true)
+            (false, true, finished)
         }
         #[cfg(not(target_os = "macos"))]
-        (false, false)
+        (false, false, None)
     }
 }

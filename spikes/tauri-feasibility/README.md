@@ -62,3 +62,52 @@ spoken item and one reused panel per reconciliation pass. Simultaneous claims
 remain visible in the diagnostics list. Pause applies to the current process.
 The retry interval and snooze duration are the real spike intervals. Quiet
 hours and calendar recurrence are outside this probe.
+
+## Owner walkthrough for two-way voice
+
+Build a local debug app bundle from the spike directory using the same
+locked toolchain and npm dependencies described above.
+
+```sh
+npm run tauri -- build --debug --bundles app --config '{"bundle":{"active":true}}' -- --locked
+codesign --force --sign - "target/debug/bundle/macos/Brahm Tauri Feasibility.app"
+codesign --verify --strict "target/debug/bundle/macos/Brahm Tauri Feasibility.app"
+open "target/debug/bundle/macos/Brahm Tauri Feasibility.app"
+```
+
+1. Select **Push-to-talk** and **English (US)**. Schedule the synthetic
+   reminder for 30 seconds, leave audio enabled, and wait for the floating
+   reminder and audible prompt.
+2. Choose **Talk**, which requests microphone and Speech Recognition access
+   on first use. Wait for **Listening · Mic on** and say “Remind me after 30
+   minutes.” Choose **Finish reply**. After permissions exist, the alternative
+   **Hold to talk (Space)** control starts on press and sends on release.
+3. Confirm **Snooze saved · Mic off** and listen for “I'll remind you in 30
+   minutes.” If a low-confidence prompt appears, record that manual review
+   was needed, verify its proposed delay and choose the confirmation button.
+   Check **Local reminders** for a next delivery 30 minutes after the saved
+   action. Quit and relaunch to verify that date persists.
+4. After the manual test passes, choose **Allow an automatic 8-second reply
+   after reminders** and schedule a fresh test. Verify Mic off throughout
+   reminder playback, Mic on only after playback finishes, then repeat the
+   phrase and verify the same saved deadline and audible confirmation.
+5. Run separate reminders for silence (wait beyond the eight-second
+   window), an ambiguous phrase (“remind me at five”), cancellation with
+   Escape or **Cancel reply**, and **Stop speech** before playback ends.
+   Verify the deadline stays unchanged, the mic is off afterward, and
+   stopping playback does not start automatic listening. Try the 30-minute
+   Snooze button as a keyboard-accessible fallback.
+6. Test microphone and Speech Recognition denial separately using macOS
+   System Settings or a test account. Record the denial status and verify
+   button actions still work. Repeat the English test without network access
+   when practical. Select Hindi (India) to check locale reporting. The
+   owner Mac reported no offline Hindi asset in the preflight.
+7. Record actual recognition, elapsed times, and process CPU and memory
+   using the [measurement guidance](../../docs/17-cross-platform-feasibility.md#phase-1b-two-way-voice).
+   Record permission and output observations without retaining audio or
+   transcripts.
+
+The default mode on each launch is **Voice output only**. For TCC
+permission tests, use the same locally signed bundle and launch path.
+Any signing or permission error should be recorded with its exact dialog
+or status.

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brahm — Engineering handoff</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{border-bottom:1px solid #222;padding:6px 8px;text-align:left;vertical-align:top}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+code{font-family:'Geist Mono',ui-monospace,monospace;font-size:11.5px;color:#E5E5E5}
+</style>
+</helmet>
+<div style="width: 2440px; height: 1600px; box-sizing: border-box; padding: 48px; background: #0C0C0C; color: #FAFAFA; font-family: Geist, -apple-system, system-ui, sans-serif; font-size: 13px; line-height: 1.5; display: flex; flex-direction: column; gap: 32px">
+  <header style="display: flex; align-items: flex-end; gap: 32px">
+    <div style="flex: 1">
+      <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #858585">HANDOFF v1 · 11 Dec 2026 · for Codex · design only, no implementation started</div>
+      <h1 style="margin: 6px 0 0; font-size: 30px; font-weight: 600; letter-spacing: -0.02em">Brahm — engineering handoff</h1>
+      <p style="margin: 6px 0 0; color: #A1A1A1; max-width: 1100px">Build order follows Milestones A → D. Rust and SQLite own every reminder state change; the UI only shows confirmed results. Boards on this canvas are the visual source of truth; this board is the written contract.</p>
+    </div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-items: start">
+
+    <!-- Column 1 -->
+    <div style="display: flex; flex-direction: column; gap: 28px">
+      <section>
+        <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 600">1 · Color tokens (CSS variables)</h2>
+        <table class="t" style="width: 100%; font-size: 12px; color: #A1A1A1">
+          <thead><tr><th scope="col" style="width: 36%; color: #858585; font-weight: 500">Token</th><th scope="col" style="width: 22%; color: #858585; font-weight: 500">Dark</th><th scope="col" style="width: 22%; color: #858585; font-weight: 500">Light</th><th scope="col" style="width: 20%; color: #858585; font-weight: 500">Note</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>--bg-canvas</code></th><td>#0C0C0C</td><td>#FAFAFA</td><td><br></td></tr>
+            <tr><th scope="row"><code>--bg-sidebar</code></th><td>#111111</td><td>#F4F4F4</td><td><br></td></tr>
+            <tr><th scope="row"><code>--bg-surface</code></th><td>#161616</td><td>#FFFFFF</td><td><br></td></tr>
+            <tr><th scope="row"><code>--bg-elevated</code></th><td>#191919</td><td>#FFFFFF</td><td><br></td></tr>
+            <tr><th scope="row"><code>--bg-floating</code></th><td>#1C1C1C</td><td>#FFFFFF</td><td>panel, menus</td></tr>
+            <tr><th scope="row"><code>--bg-hover</code></th><td>#242424</td><td>#EEEEEE</td><td><br></td></tr>
+            <tr><th scope="row"><code>--bg-selected</code></th><td>#292929</td><td>#E8E8E8</td><td><br></td></tr>
+            <tr><th scope="row"><code>--border</code></th><td>#2B2B2B</td><td>#E5E5E5</td><td><br></td></tr>
+            <tr><th scope="row"><code>--border-strong</code></th><td>#404040</td><td>#D4D4D4</td><td><br></td></tr>
+            <tr><th scope="row"><code>--accent</code></th><td>#E5E5E5</td><td>#171717</td><td>primary button</td></tr>
+            <tr><th scope="row"><code>--on-accent</code></th><td>#0C0C0C</td><td>#FFFFFF</td><td>15.5 / 17.9:1</td></tr>
+            <tr><th scope="row"><code>--text</code></th><td>#FAFAFA</td><td>#171717</td><td>18.7 / 17.2:1</td></tr>
+            <tr><th scope="row"><code>--text-secondary</code></th><td>#A1A1A1</td><td>#525252</td><td>7.6 / 7.5:1</td></tr>
+            <tr><th scope="row"><code>--text-muted</code></th><td>#858585</td><td style="color: #FAFAFA">#6B6B6B</td><td style="color: #FAFAFA">changed from #737373: 4.31:1 on sidebar failed</td></tr>
+            <tr><th scope="row"><code>--success</code></th><td>#8FD19E</td><td>#1E7A3C</td><td>9.6 / 5.4:1</td></tr>
+            <tr><th scope="row"><code>--warning</code></th><td>#E0A84E</td><td>#8A5A00</td><td>overdue</td></tr>
+            <tr><th scope="row"><code>--danger</code></th><td>#F08A8A</td><td>#B42318</td><td>7.1 / 6.6:1</td></tr>
+          </tbody>
+        </table>
+        <p style="margin: 10px 0 0; color: #A1A1A1; font-size: 12px">Contrast rules found in review: muted text never sits on <code>--bg-selected</code> (3.9:1 dark, 4.35:1 light) — use secondary there. Borders are 1.4–1.9:1, so every input also has a label and a filled surface; in Increased Contrast mode raise <code>--border-strong</code> to #6B6B6B / #8A8A8A.</p>
+      </section>
+
+      <section>
+        <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 600">2 · Type, space, shape, motion</h2>
+        <div style="display: grid; grid-template-columns: 120px 1fr; gap: 6px 16px; color: #A1A1A1; font-size: 12px">
+          <span style="color: #FAFAFA">Fonts</span><span>Geist 400/500/600, Geist Mono 400/500, bundled as woff2 (OFL). Fallback <code>-apple-system, "Segoe UI Variable", system-ui</code>. No network fonts.</span>
+          <span style="color: #FAFAFA">Scale</span><span>28/600 page · 22 onboarding · 15–16/600 section &amp; panel title · 14 row title · 13 body &amp; buttons · 12 meta · 11 labels &amp; kbd. Letter-spacing −0.02em at ≥22 px. <code>font-feature-settings: "tnum"</code> on times.</span>
+          <span style="color: #FAFAFA">Spacing</span><span>4 6 8 12 16 20 24 32 48. Page padding 40/32. Sidebar 224 (collapsed 60). Nav row 34. Button 34 (32 in panel, 36 page CTA). Input 36–40. Row 48–54.</span>
+          <span style="color: #FAFAFA">Radius</span><span>6 menu items · 8 buttons &amp; inputs · 10 groups &amp; menus · 14 dialogs · 18 floating panel · full for pills.</span>
+          <span style="color: #FAFAFA">Elevation</span><span>Only dialogs, menus, panel: <code>0 16px 40px rgba(0,0,0,.35)</code> dark, <code>0 24px 48px rgba(0,0,0,.16)</code> light.</span>
+          <span style="color: #FAFAFA">Motion</span><span>Ease <code>cubic-bezier(.2,.8,.2,1)</code>. Hover 120 · press 80 · menu 150 · dialog 180 · panel in 220 (8 px rise + fade), out 160 · voice state 200. Reduced motion: fades only, voice bars static.</span>
+          <span style="color: #FAFAFA">Focus</span><span><code>outline: 2px solid var(--accent); outline-offset: 2px</code> on every focusable, via <code>:focus-visible</code>.</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Column 2 -->
+    <div style="display: flex; flex-direction: column; gap: 28px">
+      <section>
+        <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 600">3 · Components → code</h2>
+        <table class="t" style="width: 100%; font-size: 12px; color: #A1A1A1">
+          <thead><tr><th scope="col" style="width: 34%; color: #858585; font-weight: 500">Component</th><th scope="col" style="width: 66%; color: #858585; font-weight: 500">Key props · board</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>AppShell</code>, <code>Sidebar</code></th><td>active, collapsed, platform · Sidebar board</td></tr>
+            <tr><th scope="row"><code>PageHeader</code></th><td>eyebrow, title, actions</td></tr>
+            <tr><th scope="row"><code>ReminderRow</code></th><td>occurrence, selected, pending; states on Component board</td></tr>
+            <tr><th scope="row"><code>ReminderTable</code></th><td>All Reminders; row menu = <code>ContextMenu</code></td></tr>
+            <tr><th scope="row"><code>SourceLabel</code>, <code>StatusBadge</code></th><td>source, readOnly · overdue, paused, missed</td></tr>
+            <tr><th scope="row"><code>Button</code></th><td>variant primary|secondary|ghost|danger, size, loading</td></tr>
+            <tr><th scope="row"><code>ReminderEditor</code></th><td>mode create|edit, scope occurrence|series</td></tr>
+            <tr><th scope="row"><code>CommandPalette</code></th><td>commands, onRun; combobox + listbox ARIA</td></tr>
+            <tr><th scope="row"><code>SettingsRow</code>, <code>Switch</code>, <code>Segmented</code></th><td>Settings boards</td></tr>
+            <tr><th scope="row"><code>IntegrationRow</code></th><td>status available|connected|permission|unsupported|notImplemented</td></tr>
+            <tr><th scope="row"><code>FloatingPanel</code></th><td>occurrence, voiceState, queue, view compact|conversation|snooze|reschedule · FloatingPanel board</td></tr>
+            <tr><th scope="row"><code>PulseRing</code>, <code>CapsuleWave</code></th><td>state, size 16–112, level (0–1, live mic only), reducedMotion</td></tr>
+            <tr><th scope="row"><code>VoiceTranscript</code>, <code>ResponseTimer</code></th><td>text, final · remainingMs, totalMs</td></tr>
+            <tr><th scope="row"><code>Toast</code>, <code>Banner</code>, <code>EmptyState</code></th><td>tone success|warning|danger|neutral, action</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 600">4 · Voice session state machine (Rust owns it)</h2>
+        <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: #E5E5E5; background: #111111; border: 1px solid #2B2B2B; border-radius: 10px; padding: 14px 16px; white-space: pre-line; line-height: 1.7">idle → speaking            (delivery starts)
+speaking → listening       (playback ended + mode=auto + mic allowed)
+speaking → idle            (mode=output-only or push-to-talk)
+idle → listening           (push-to-talk pressed)
+listening → transcribing   (silence ≥ 1.2 s or release or 8 s cap)
+listening → timeout → idle (no speech; follow-up stays scheduled)
+transcribing → processing  (text ready, mic already closed)
+processing → clarification (ambiguous time or reminder)
+processing → saving        (intent valid for current occurrence)
+saving → confirmed         (DB write OK → event → speak confirmation)
+saving | processing → error (stale occurrence, DB error, parse fail)
+any → idle                 (cancel, Esc, pause, quit, permission revoked)
+muted / denied / unavailable = capability flags, not states</div>
+        <p style="margin: 10px 0 0; color: #A1A1A1; font-size: 12px">The UI renders <code>voiceState</code> from events and never moves it on its own. “Listening” visuals are allowed only while Rust reports <code>micActive: true</code>.</p>
+      </section>
+    </div>
+
+    <!-- Column 3 -->
+    <div style="display: flex; flex-direction: column; gap: 28px">
+      <section>
+        <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 600">5 · IPC the screens need (proposed)</h2>
+        <div style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: #E5E5E5; background: #111111; border: 1px solid #2B2B2B; border-radius: 10px; padding: 14px 16px; white-space: pre-line; line-height: 1.7">// commands (validated in Rust, return Result)
+list_occurrences({ view, range, query, filters })
+create_reminder(draft) · update_reminder(id, patch, scope)
+complete(occurrenceId, expectedVersion)
+snooze(occurrenceId, minutes | until, expectedVersion)
+reschedule(occurrenceId, at, scope, expectedVersion)
+skip(occurrenceId) · undo(actionId)
+voice_start(occurrenceId) · voice_cancel(sessionId)
+set_paused(until | null) · get/set_settings(section, patch)
+preview_voice(voiceId, rate) · stop_speech()
+// events (Rust → all windows)
+occurrence_changed { id, version, state, dueAt }
+voice_state { sessionId, state, micActive, level?, transcript?, intent?, error? }
+panel_queue { ids[] } · scheduler_status { paused, next }</div>
+        <p style="margin: 10px 0 0; color: #A1A1A1; font-size: 12px"><code>expectedVersion</code> makes a stale panel action fail safely (“This reminder changed. Showing the latest.”). Names are a proposal for Milestone C, not decided.</p>
+      </section>
+
+      <section>
+        <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 600">6 · Accessibility checklist</h2>
+        <ul style="margin: 0; padding-left: 18px; color: #A1A1A1; font-size: 12px; display: flex; flex-direction: column; gap: 4px">
+          <li>Every voice action has a button and a key (panel: ↵ D S R Esc Space [ ]).</li>
+          <li>Panel is a polite live region; it never takes focus unless the user presses ⌃⌥B / Ctrl Alt B.</li>
+          <li>States always pair color with a word or icon (Overdue, Mic on, Error).</li>
+          <li>Dialogs trap focus and return it on close; Esc closes; ↵ runs the default action.</li>
+          <li>Command palette: <code>combobox</code> + <code>listbox</code>, <code>aria-activedescendant</code>.</li>
+          <li>Reduced motion stops bars, spinners and arc rotation.</li>
+          <li>Test with VoiceOver and Narrator, keyboard only, 200% text, both themes.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 600">7 · Still to decide</h2>
+        <ul style="margin: 0; padding-left: 18px; color: #A1A1A1; font-size: 12px; display: flex; flex-direction: column; gap: 4px">
+          <li>Speech-to-text engine (Milestone B) — Settings and About show placeholders.</li>
+          <li>Hindi / Hinglish commands — hidden until tested.</li>
+          <li>Panel focus shortcut ⌃⌥B may clash; needs a user setting.</li>
+          <li>Linux Wayland panel fallback (notification) needs a device test.</li>
+          <li>Windows speech adapter and tray flyout are designs only.</li>
+          <li>Repo <code>docs/05-design-system.md</code> still holds the old sage palette; update in Milestone A.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section style="border-top: 1px solid #2B2B2B; padding-top: 20px">
+    <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 600">8 · Where each requirement lives on this canvas</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 32px; color: #A1A1A1; font-size: 12px">
+      <span><b style="color: #FAFAFA; font-weight: 500">Today</b> · Today · dark</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Upcoming</b> · Upcoming · light</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">All Reminders</b> · row menu open</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Completed</b> · undo toast</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Activity</b> · Activity · dark</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Integrations</b> · Integrations · light</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Create</b> · New reminder · validation</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Edit</b> · Reminder editor · dark</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Command palette</b> · interactive board</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Tray</b> · Menu bar / tray + Cross-platform</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Floating reminder</b> · 3 boards + component</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Voice states</b> · Complete conversation</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Settings</b> · Voice interaction + all sections</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Onboarding</b> · step 3 + steps 1, 2, 4, 5</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Interface states</b> · Component &amp; interface states</span>
+      <span><b style="color: #FAFAFA; font-weight: 500">Voice indicator</b> · exploration (dev-only)</span>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2440,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

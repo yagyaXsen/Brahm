@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brahm — Menu bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.mi:hover{background:#2E2E2E}
+</style>
+</helmet>
+<div style="width: 560px; height: 760px; position: relative; overflow: hidden; background: #1A1A1A; color: #FAFAFA; font-family: Geist, -apple-system, 'Segoe UI', system-ui, sans-serif; font-size: 13px; font-feature-settings: 'tnum'">
+  <div aria-hidden="true" style="height: 28px; background: #101010; border-bottom: 1px solid #2B2B2B; display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 0 14px; color: #A1A1A1; font-size: 12px">
+    <span style="width: 26px; height: 20px; border-radius: 5px; background: #3A3A3A; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#FAFAFA" stroke-width="3.5"/><g fill="#FAFAFA"><rect x="14" y="19" width="4" height="10" rx="2"/><rect x="22" y="13" width="4" height="22" rx="2"/><rect x="30" y="17" width="4" height="14" rx="2"/></g></svg></span>
+    <span>Fri 11 Dec 12:42</span>
+  </div>
+
+  <div role="menu" aria-label="Brahm" style="position: absolute; right: 70px; top: 34px; width: 320px; box-sizing: border-box; background: #1C1C1C; border: 1px solid #404040; border-radius: 12px; box-shadow: 0 18px 40px rgba(0,0,0,0.5); padding: 6px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px 10px">
+      <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #FAFAFA; box-shadow: 0 0 0 3px #2B2B2B"></span>
+      <span style="font-weight: 600">Brahm is active</span>
+      <span style="flex: 1"></span>
+      <span style="color: #A1A1A1; font-size: 12px; display: flex; align-items: center; gap: 5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Voice on</span>
+    </div>
+    <div style="margin: 0 4px 6px; padding: 10px 12px; border-radius: 9px; background: #161616; border: 1px solid #2B2B2B">
+      <div style="color: #858585; font-size: 11px">Next · in 18 min</div>
+      <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 3px"><span style="font-weight: 500; flex: 1">Solve five DSA questions</span><span style="color: #A1A1A1">1:00 PM</span></div>
+    </div>
+    <div style="font-size: 11px; color: #858585; padding: 6px 10px 2px">Later today</div>
+    <div class="mi" role="menuitem" tabindex="-1" style="display: flex; height: 30px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1; color: #E5E5E5">Call the bank about card renewal</span><span style="color: #858585">4:15 PM</span></div>
+    <div class="mi" role="menuitem" tabindex="-1" style="display: flex; height: 30px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1; color: #E5E5E5">Evening walk</span><span style="color: #858585">7:30 PM</span></div>
+    <div class="mi" role="menuitem" tabindex="-1" style="display: flex; height: 30px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1; color: #E0A84E">1 overdue · Submit lab report</span></div>
+    <div role="separator" style="height: 1px; background: #2B2B2B; margin: 6px 4px"></div>
+    <div class="mi" role="menuitem" tabindex="-1" style="display: flex; height: 30px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1">New reminder…</span><kbd style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #858585">⌘N</kbd></div>
+    <div class="mi" role="menuitemcheckbox" aria-checked="true" tabindex="-1" style="display: flex; height: 30px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1">Speak reminders</span><span style="color: #A1A1A1">✓</span></div>
+    <div class="mi" role="menuitem" aria-haspopup="menu" tabindex="-1" style="display: flex; height: 30px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1">Pause reminders</span><span style="color: #858585">›</span></div>
+    <div role="separator" style="height: 1px; background: #2B2B2B; margin: 6px 4px"></div>
+    <div class="mi" role="menuitem" tabindex="-1" style="display: flex; height: 30px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1">Open Brahm</span><kbd style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #858585">⌘O</kbd></div>
+    <div class="mi" role="menuitem" tabindex="-1" style="display: flex; height: 30px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1">Settings…</span><kbd style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #858585">⌘,</kbd></div>
+    <div role="separator" style="height: 1px; background: #2B2B2B; margin: 6px 4px"></div>
+    <div class="mi" role="menuitem" tabindex="-1" style="display: flex; height: 30px; align-items: center; padding: 0 10px; border-radius: 6px"><span style="flex: 1">Quit Brahm</span><kbd style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #858585">⌘Q</kbd></div>
+    <div style="padding: 2px 10px 6px; color: #858585; font-size: 11px">Reminders won’t be delivered while Brahm is closed.</div>
+  </div>
+
+  <div style="position: absolute; left: 24px; right: 24px; bottom: 24px; color: #A1A1A1; font-size: 12px; line-height: 1.5">
+    <strong style="color: #FAFAFA; font-weight: 600">Windows / Linux:</strong> same items in the native tray menu. If the tray is unavailable, closing the window asks whether to keep Brahm running in the background.
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":560,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

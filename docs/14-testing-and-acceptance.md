@@ -15,7 +15,7 @@ Use Rust tests and injected wall/monotonic clocks, time-zone fixtures and fake d
 | Multiple reminders overdue after wake | Reconciliation runs | Backlog is grouped, catch-up speech is bounded and missed items remain visible |
 | Store save fails or migration cannot complete | Scheduler attempts a claim | No speech begins and error/recovery UI appears |
 | VoiceOver and keyboard active | User creates, snoozes and completes | Focus is visible and action/status labels are announced |
-| P1 ambiguous or stale model result | Validator runs | No mutation occurs until clarification and fresh confirmation |
+| Ambiguous or stale voice result | Validator runs | No mutation occurs until clarification and fresh confirmation |
 
 Unit coverage also includes calendar gaps/overlaps, quiet hours across midnight, time changes, retry budget and expiry, Undo, imported conflict handling and intent schema. Integration coverage includes cancellation mid-playback, one-claim recovery, store migration, list toggles and permission revocation. Use [edge cases](13-edge-cases.md) as the regression matrix.
 

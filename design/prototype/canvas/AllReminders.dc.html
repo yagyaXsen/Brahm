@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brahm — All Reminders</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0C0C}
+a{color:#A1A1A1}a:hover{color:#FAFAFA}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{border-bottom:1px solid #1F1F1F;padding:0 10px;height:48px;text-align:left}
+.t thead th{height:34px;border-bottom:1px solid #2B2B2B}
+.t td{white-space:nowrap}
+.t tbody th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:0}
+@media (max-width: 959px){.t tr > :nth-child(4){display:none}}
+.t tbody tr:hover td,.t tbody tr:hover th{background:#161616}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; background: #0C0C0C; color: #FAFAFA; font-family: Geist, -apple-system, 'Segoe UI', system-ui, sans-serif; font-size: 13px; font-feature-settings: 'tnum'">
+  <dc-import name="Sidebar" active="all" hint-size="224px,760px"></dc-import>
+  <main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 40px 32px 32px; display: flex; flex-direction: column; gap: 18px; position: relative; max-width: 1040px">
+    <header style="display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+      <div style="flex: 1">
+        <div style="color: #858585; font-size: 12px; margin-bottom: 6px">14 reminders · 3 sources</div>
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">All Reminders</h1>
+      </div>
+      <button type="button" style="all: unset; box-sizing: border-box; height: 36px; padding: 0 14px; border-radius: 8px; background: #E5E5E5; color: #0C0C0C; font-weight: 500; cursor: pointer">New reminder</button>
+    </header>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <label style="flex: 1 1 260px; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border: 1px solid #404040; border-radius: 8px; background: #161616; color: #858585">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" aria-label="Search reminders" placeholder="Search reminders  ⌘F" style="all: unset; flex: 1; color: #FAFAFA">
+      </label>
+      <div role="group" aria-label="Status" style="display: flex; border: 1px solid #2B2B2B; border-radius: 8px; overflow: hidden; height: 34px">
+        <button type="button" aria-pressed="true" style="all: unset; padding: 0 12px; background: #292929; color: #FAFAFA; cursor: pointer">Active</button>
+        <button type="button" aria-pressed="false" style="all: unset; padding: 0 12px; color: #A1A1A1; border-left: 1px solid #2B2B2B; cursor: pointer">Paused</button>
+        <button type="button" aria-pressed="false" style="all: unset; padding: 0 12px; color: #A1A1A1; border-left: 1px solid #2B2B2B; cursor: pointer">All</button>
+      </div>
+      <button type="button" style="all: unset; box-sizing: border-box; height: 34px; padding: 0 12px; border: 1px solid #2B2B2B; border-radius: 8px; color: #A1A1A1; cursor: pointer">Source: All ▾</button>
+      <button type="button" style="all: unset; box-sizing: border-box; height: 34px; padding: 0 12px; border: 1px solid #2B2B2B; border-radius: 8px; color: #A1A1A1; cursor: pointer">Repeats: Any ▾</button>
+    </div>
+    <table class="t" style="width: 100%">
+      <thead><tr>
+        <th scope="col" style="width: 40%; font-size: 12px; font-weight: 500; color: #858585">Reminder</th>
+        <th scope="col" style="width: 18%; font-size: 12px; font-weight: 500; color: #858585">Next</th>
+        <th scope="col" style="width: 16%; font-size: 12px; font-weight: 500; color: #858585">Repeats</th>
+        <th scope="col" style="width: 18%; font-size: 12px; font-weight: 500; color: #858585">Source</th>
+        <th scope="col" style="width: 8%; font-size: 12px; font-weight: 500; color: #858585"><br></th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row" style="font-weight: 400; font-size: 14px">Submit lab report</th><td><span style="color: #E0A84E">Overdue · 9:30 AM</span></td><td style="color: #A1A1A1">Once</td><td style="color: #A1A1A1">Brahm</td><td style="color: #858585">···</td></tr>
+        <tr><th scope="row" style="font-weight: 500; font-size: 14px; background: #1C1C1C; box-shadow: inset 2px 0 0 #E5E5E5">Solve five DSA questions</th><td style="background: #1C1C1C">Today 1:00 PM</td><td style="color: #A1A1A1; background: #1C1C1C">Weekdays</td><td style="color: #A1A1A1; background: #1C1C1C">Brahm</td><td style="color: #FAFAFA; background: #1C1C1C">···</td></tr>
+        <tr><th scope="row" style="font-weight: 400; font-size: 14px">Call the bank about card renewal</th><td>Today 4:15 PM</td><td style="color: #A1A1A1">Once</td><td style="color: #A1A1A1">Apple Reminders · read-only</td><td style="color: #858585">···</td></tr>
+        <tr><th scope="row" style="font-weight: 400; font-size: 14px">Evening walk</th><td>Today 7:30 PM</td><td style="color: #A1A1A1">Daily</td><td style="color: #A1A1A1">Brahm</td><td style="color: #858585">···</td></tr>
+        <tr><th scope="row" style="font-weight: 400; font-size: 14px">Water the plants</th><td>Sat 8:00 AM</td><td style="color: #A1A1A1">Every 2 days</td><td style="color: #A1A1A1">Brahm</td><td style="color: #858585">···</td></tr>
+        <tr><th scope="row" style="font-weight: 400; font-size: 14px">Pay electricity bill</th><td>Sun 10:00 AM</td><td style="color: #A1A1A1">Monthly</td><td style="color: #A1A1A1">Apple Reminders · read-only</td><td style="color: #858585">···</td></tr>
+        <tr><th scope="row" style="font-weight: 400; font-size: 14px; color: #858585">Read before bed <span style="font-size: 11px; border: 1px solid #2B2B2B; border-radius: 5px; padding: 1px 6px; margin-left: 6px">Paused</span></th><td style="color: #858585">—</td><td style="color: #858585">Daily</td><td style="color: #858585">Brahm</td><td style="color: #858585">···</td></tr>
+      </tbody>
+    </table>
+
+    <div role="menu" aria-label="Actions for Solve five DSA questions" style="position: absolute; right: 48px; top: 290px; width: 236px; background: #1C1C1C; border: 1px solid #404040; border-radius: 10px; box-shadow: 0 14px 32px rgba(0,0,0,.5); padding: 5px">
+      <div role="menuitem" style="display: flex; height: 30px; align-items: center; padding: 0 10px; border-radius: 6px; background: #292929"><span style="flex: 1">Edit…</span><kbd style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #858585">↵</kbd></div>
+      <div role="menuitem" style="display: flex; height: 30px; align-items: center; padding: 0 10px"><span style="flex: 1">Complete today’s</span><kbd style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #858585">⌘D</kbd></div>
+      <div role="menuitem" style="display: flex; height: 30px; align-items: center; padding: 0 10px"><span style="flex: 1">Snooze</span><span style="color: #858585">›</span></div>
+      <div role="menuitem" style="display: flex; height: 30px; align-items: center; padding: 0 10px"><span style="flex: 1">Skip this occurrence</span></div>
+      <div role="menuitem" style="display: flex; height: 30px; align-items: center; padding: 0 10px"><span style="flex: 1">Pause series</span></div>
+      <div role="separator" style="height: 1px; background: #2B2B2B; margin: 5px 4px"></div>
+      <div role="menuitem" style="display: flex; height: 30px; align-items: center; padding: 0 10px; color: #F08A8A"><span style="flex: 1">Delete series…</span><kbd style="font-family: 'Geist Mono', monospace; font-size: 11px">⌘⌫</kbd></div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

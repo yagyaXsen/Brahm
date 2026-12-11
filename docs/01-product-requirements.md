@@ -13,12 +13,13 @@ Visual alerts are easy to miss while studying or working. A student repeating a 
 | R5 Lifecycle | Keep reminders active across window closure | Close the window, receive a due reminder, then verify bounded recovery after sleep |
 | R6 Existing lists | Add spoken delivery without migrating | Opt in to a list, refresh twice, and get one local delivery per supported occurrence |
 | R7 Understand outcomes | See what happened | Activity distinguishes presentation, snooze, completion, skip and missed delivery |
+| R9 Two-way voice | Reply to the current reminder offline where supported | Speak a bounded snooze request, save it against the current revision, and hear confirmation after persistence. Offer the same action by keyboard. |
 | R8 Accessible controls | Use the full core workflow without speaking | Create, reach and act on a reminder by keyboard and VoiceOver |
 
 ## Scope and status
 
 **P0 requirements** include the above, basic daily/weekly/selected-weekday recurrence, Gentle and Persistent modes, local settings, launch-at-login preference and optional Apple Reminders access. The primary targets are macOS and Windows. Linux is secondary, with Android and iOS deferred. Start device validation on macOS. Apple Reminders is optional and macOS-specific. Platform baselines are proposals until validated.
 
-**P1 candidates** include monthly/custom recurrence, typed natural language, push-to-talk, explicit task shortcuts, richer integration controls and Smart Mode limited to supported context. **P2 candidates** include additional providers, cloud voices, cross-device sync and broader platforms. Team features, continuous listening, remote storage and autonomous execution are outside the initial product.
+**P1 candidates** include monthly/custom recurrence, general-purpose typed natural language, explicit task shortcuts, richer integration controls and Smart Mode limited to supported context. **P2 candidates** include additional providers, cloud voices, cross-device sync and broader platforms. Team features, continuous listening, remote storage and autonomous execution are outside the initial product.
 
 Engineering targets and verification are in [testing and acceptance](14-testing-and-acceptance.md). Product choices awaiting approval are in [open decisions](16-open-decisions.md).
