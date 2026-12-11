@@ -1,0 +1,45 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1;
+  classes = {};
+  objectVersion = 56;
+  objects = {
+    000000000000000000000001 = { isa = "PBXFileReference"; lastKnownFileType = "sourcecode.swift"; path = "DeliveryPolicy.swift"; sourceTree = "<group>"; };
+    000000000000000000000002 = { isa = "PBXBuildFile"; fileRef = 000000000000000000000001; };
+    000000000000000000000003 = { isa = "PBXFileReference"; lastKnownFileType = "sourcecode.swift"; path = "Scheduler.swift"; sourceTree = "<group>"; };
+    000000000000000000000004 = { isa = "PBXBuildFile"; fileRef = 000000000000000000000003; };
+    000000000000000000000005 = { isa = "PBXFileReference"; lastKnownFileType = "sourcecode.swift"; path = "NativeServices.swift"; sourceTree = "<group>"; };
+    000000000000000000000006 = { isa = "PBXBuildFile"; fileRef = 000000000000000000000005; };
+    000000000000000000000007 = { isa = "PBXFileReference"; lastKnownFileType = "sourcecode.swift"; path = "FeasibilityApp.swift"; sourceTree = "<group>"; };
+    000000000000000000000008 = { isa = "PBXBuildFile"; fileRef = 000000000000000000000007; };
+    000000000000000000000009 = { isa = "PBXFileReference"; lastKnownFileType = "sourcecode.swift"; path = "SchedulerTests.swift"; sourceTree = "<group>"; };
+    00000000000000000000000A = { isa = "PBXBuildFile"; fileRef = 000000000000000000000009; };
+    00000000000000000000000B = { isa = "PBXFileReference"; explicitFileType = "wrapper.application"; path = "BrahmFeasibility.app"; sourceTree = "BUILT_PRODUCTS_DIR"; };
+    00000000000000000000000C = { isa = "PBXFileReference"; explicitFileType = "wrapper.cfbundle"; path = "BrahmFeasibilityTests.xctest"; sourceTree = "BUILT_PRODUCTS_DIR"; };
+    00000000000000000000000D = { isa = "PBXFileReference"; lastKnownFileType = "text.plist.xml"; path = "Info.plist"; sourceTree = "<group>"; };
+    00000000000000000000000E = { isa = "PBXFileReference"; lastKnownFileType = "text.plist.xml"; path = "BrahmFeasibility.entitlements"; sourceTree = "<group>"; };
+    00000000000000000000000F = { isa = "PBXGroup"; children = (000000000000000000000001, 000000000000000000000003, 000000000000000000000005, 000000000000000000000007); sourceTree = "<group>"; path = "Sources"; };
+    000000000000000000000010 = { isa = "PBXGroup"; children = (000000000000000000000009); sourceTree = "<group>"; path = "Tests"; };
+    000000000000000000000011 = { isa = "PBXGroup"; children = (00000000000000000000000B, 00000000000000000000000C); sourceTree = "<group>"; name = "Products"; };
+    000000000000000000000012 = { isa = "PBXGroup"; children = (00000000000000000000000F, 000000000000000000000010, 000000000000000000000011, 00000000000000000000000D, 00000000000000000000000E); sourceTree = "<group>"; };
+    000000000000000000000013 = { isa = "XCBuildConfiguration"; name = "Debug"; buildSettings = { MACOSX_DEPLOYMENT_TARGET = "14.0"; SWIFT_VERSION = "5.0"; SDKROOT = "macosx"; ENABLE_TESTABILITY = "YES"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = "dwarf"; }; };
+    000000000000000000000014 = { isa = "XCBuildConfiguration"; name = "Release"; buildSettings = { MACOSX_DEPLOYMENT_TARGET = "14.0"; SWIFT_VERSION = "5.0"; SDKROOT = "macosx"; }; };
+    000000000000000000000015 = { isa = "XCConfigurationList"; buildConfigurations = (000000000000000000000013, 000000000000000000000014); defaultConfigurationIsVisible = 0; defaultConfigurationName = "Debug"; };
+    000000000000000000000016 = { isa = "XCBuildConfiguration"; name = "Debug"; buildSettings = { PRODUCT_NAME = "BrahmFeasibility"; PRODUCT_BUNDLE_IDENTIFIER = "com.yagyaxsen.brahm.feasibility"; INFOPLIST_FILE = "Info.plist"; CODE_SIGN_ENTITLEMENTS = "BrahmFeasibility.entitlements"; CODE_SIGN_STYLE = "Automatic"; CODE_SIGN_IDENTITY = "-"; ENABLE_APP_SANDBOX = "YES"; ENABLE_HARDENED_RUNTIME = "YES"; }; };
+    000000000000000000000017 = { isa = "XCBuildConfiguration"; name = "Release"; buildSettings = { PRODUCT_NAME = "BrahmFeasibility"; PRODUCT_BUNDLE_IDENTIFIER = "com.yagyaxsen.brahm.feasibility"; INFOPLIST_FILE = "Info.plist"; CODE_SIGN_ENTITLEMENTS = "BrahmFeasibility.entitlements"; CODE_SIGN_STYLE = "Automatic"; CODE_SIGN_IDENTITY = "-"; ENABLE_APP_SANDBOX = "YES"; ENABLE_HARDENED_RUNTIME = "YES"; }; };
+    000000000000000000000018 = { isa = "XCConfigurationList"; buildConfigurations = (000000000000000000000016, 000000000000000000000017); defaultConfigurationIsVisible = 0; defaultConfigurationName = "Debug"; };
+    000000000000000000000019 = { isa = "XCBuildConfiguration"; name = "Debug"; buildSettings = { PRODUCT_NAME = "BrahmFeasibilityTests"; PRODUCT_BUNDLE_IDENTIFIER = "com.yagyaxsen.brahm.feasibility.tests"; GENERATE_INFOPLIST_FILE = "YES"; CODE_SIGN_STYLE = "Automatic"; CODE_SIGN_IDENTITY = "-"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BrahmFeasibility.app/Contents/MacOS/BrahmFeasibility"; BUNDLE_LOADER = "$(TEST_HOST)"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/../Frameworks @executable_path/../Frameworks"; }; };
+    00000000000000000000001A = { isa = "XCBuildConfiguration"; name = "Release"; buildSettings = { PRODUCT_NAME = "BrahmFeasibilityTests"; PRODUCT_BUNDLE_IDENTIFIER = "com.yagyaxsen.brahm.feasibility.tests"; GENERATE_INFOPLIST_FILE = "YES"; CODE_SIGN_STYLE = "Automatic"; CODE_SIGN_IDENTITY = "-"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BrahmFeasibility.app/Contents/MacOS/BrahmFeasibility"; BUNDLE_LOADER = "$(TEST_HOST)"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/../Frameworks @executable_path/../Frameworks"; }; };
+    00000000000000000000001B = { isa = "XCConfigurationList"; buildConfigurations = (000000000000000000000019, 00000000000000000000001A); defaultConfigurationIsVisible = 0; defaultConfigurationName = "Debug"; };
+    00000000000000000000001E = { isa = "PBXContainerItemProxy"; containerPortal = 00000000000000000000001C; proxyType = 1; remoteGlobalIDString = 00000000000000000000001D; remoteInfo = "BrahmFeasibility"; };
+    00000000000000000000001F = { isa = "PBXTargetDependency"; target = 00000000000000000000001D; targetProxy = 00000000000000000000001E; };
+    000000000000000000000020 = { isa = "PBXSourcesBuildPhase"; buildActionMask = 2147483647; files = (000000000000000000000002, 000000000000000000000004, 000000000000000000000006, 000000000000000000000008); runOnlyForDeploymentPostprocessing = 0; };
+    000000000000000000000021 = { isa = "PBXFrameworksBuildPhase"; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+    00000000000000000000001D = { isa = "PBXNativeTarget"; buildConfigurationList = 000000000000000000000018; buildPhases = (000000000000000000000020, 000000000000000000000021); buildRules = (); dependencies = (); name = "BrahmFeasibility"; productName = "BrahmFeasibility"; productReference = 00000000000000000000000B; productType = "com.apple.product-type.application"; };
+    000000000000000000000022 = { isa = "PBXSourcesBuildPhase"; buildActionMask = 2147483647; files = (00000000000000000000000A); runOnlyForDeploymentPostprocessing = 0; };
+    000000000000000000000023 = { isa = "PBXFrameworksBuildPhase"; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+    000000000000000000000024 = { isa = "PBXNativeTarget"; buildConfigurationList = 00000000000000000000001B; buildPhases = (000000000000000000000022, 000000000000000000000023); buildRules = (); dependencies = (00000000000000000000001F); name = "BrahmFeasibilityTests"; productName = "BrahmFeasibilityTests"; productReference = 00000000000000000000000C; productType = "com.apple.product-type.bundle.unit-test"; };
+    00000000000000000000001C = { isa = "PBXProject"; attributes = { LastUpgradeCheck = "1500"; TargetAttributes = { 000000000000000000000024 = { TestTargetID = 00000000000000000000001D; }; }; }; buildConfigurationList = 000000000000000000000015; compatibilityVersion = "Xcode 14.0"; developmentRegion = "en"; hasScannedForEncodings = 0; knownRegions = ("en", "Base"); mainGroup = 000000000000000000000012; productRefGroup = 000000000000000000000011; projectDirPath = ""; projectRoot = ""; targets = (00000000000000000000001D, 000000000000000000000024); };
+  };
+  rootObject = 00000000000000000000001C;
+}
