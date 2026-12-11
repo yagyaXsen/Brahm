@@ -2,9 +2,9 @@
 
 ## P0 output
 
-Use local templates and system speech via AVSpeechSynthesizer. List available voices by locale and preview with generic text. Offer English, Hindi or other choices only as system voices expose them. Hinglish pronunciation and quality need device testing. Store voice identifier, language, speed, volume, tone and optional name. If a voice disappears, try an installed same-language voice and show selection status. Otherwise present visually. Discreet mode uses a generic spoken prompt and can hide notification content.
+Use local templates and system speech through the platform speech adapter. List available voices by locale and preview with generic text. Offer English, Hindi or other choices only as system voices expose them. Hinglish pronunciation and quality need device testing. Evaluate AVSpeechSynthesizer on macOS, Windows SpeechSynthesis or SAPI on Windows, and Speech Dispatcher on Linux. If the service or a voice is absent, surface a visual reminder and an unavailable status. Store voice identifier, language, speed, volume, tone and optional name. If a voice disappears, try an installed same-language voice and show selection status. Otherwise present visually. Discreet mode uses a generic spoken prompt and can hide notification content.
 
-Use one cancellable priority queue across reminders and previews. Reminder delivery preempts preview. Recheck eligibility before playback. Record callbacks as playback outcomes, without assuming audible sound from a callback. If audio route or mute prevents hearing speech, visual actions remain available. Test routing and interruption on macOS with system audio behavior. Handle cancel, finish and failure even when the item revision changes during playback.
+Use one cancellable priority queue across reminders and previews. Reminder delivery preempts preview. Recheck eligibility before playback. Record callbacks as playback outcomes, without assuming audible sound from a callback. If audio route or mute prevents hearing speech, visual actions remain available. Test routing and interruption on each desktop OS. Handle cancel, finish and failure even when the item revision changes during playback.
 
 ## P1 input
 

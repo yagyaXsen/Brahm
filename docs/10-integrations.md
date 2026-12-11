@@ -1,6 +1,6 @@
 # Integrations
 
-## Apple Reminders (P0)
+## Apple Reminders (macOS only)
 
 Recommend a read-only EventKit projection. Apple owns title, notes, list, recurrence, due time, deletion and source completion. The local app owns voice opt-in, mode, follow-ups, local snooze and local occurrence resolution. EventKit permission may allow writes at the OS level. The P0 adapter exposes no write command.
 
@@ -10,8 +10,8 @@ Recommend a read-only EventKit projection. Apple owns title, notes, list, recurr
 | List selection | Project selected lists. Require per-list voice opt-in. Disabling voice cancels speech while retaining visual delivery. Deselecting cancels all pending delivery for that list. |
 | Precise timed source item | Normalize calendar and zone information and schedule only when unambiguous. Preserve source identifiers and timing fingerprint. |
 | All-day, untimed or unsupported recurrence | List as imported with a visible reason. Generate no delivery until supported timing is available. |
-| Snooze or reschedule | Snooze changes this Mac's delivery only. Imported reschedule and series edits direct users to Apple Reminders. |
-| Complete or skip | Done on this Mac and Skip affect only the local occurrence. Apple completion cancels pending local work even if snoozed. |
+| Snooze or reschedule | Snooze changes this device’s delivery only. Imported reschedule and series edits direct users to Apple Reminders. |
+| Complete or skip | Done in Brahm and Skip affect only the local occurrence. Apple completion cancels pending local work even if snoozed. |
 | Disconnect | Stop delivery, detach provider cache, remove imported notes and titles, and retain only permitted content-free history and dedup markers under retention policy. Apple data is untouched. |
 
 Fetch selected-list snapshots initially, on debounced store-change notifications, on foreground entry, on wake and on manual refresh. Treat change notifications as invalidation signals. Commit each successful authoritative snapshot with a generation check. A failed or partial fetch cannot prove deletion. Suppress affected deliveries on authorization loss or when source freshness cannot be established at due time after a known invalidation. Show stale status and retry with bounded backoff on later eligible lifecycle events. No network is required for locally available EventKit data. Remote Apple syncing is controlled by the OS.
@@ -22,7 +22,7 @@ P0 allows only the timed source slot exposed reliably by EventKit for recurring 
 
 ## Provider boundary
 
-Adapters report capabilities for list fetch, precise timing, recurrence, fetch (snapshot or cursor), create/edit/complete and offline caching. Return normalized records, scoped IDs, freshness and authorization state. Reconciliation maps provider results to domain commands. Scheduler has no EventKit dependency.
+The desktop backend only registers adapters supported on that platform. Cloud provider adapters are OS-neutral where practical. Adapters report capabilities for list fetch, precise timing, recurrence, fetch (snapshot or cursor), create/edit/complete and offline caching. Return normalized records, scoped IDs, freshness and authorization state. Reconciliation maps provider results to domain commands. Scheduler has no EventKit dependency.
 
 ## Future providers
 

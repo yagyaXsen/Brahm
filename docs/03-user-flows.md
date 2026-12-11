@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart TD
-  A[Intro and voice preview] --> B{Connect Apple Reminders?}
+  A[Intro and voice preview] --> B{Apple Reminders available and chosen?}
   B -->|Skip or denied| C[Choose mode and quiet hours]
   B -->|Granted and lists selected| C
   C --> D[Try sample with Done or Snooze]
@@ -25,7 +25,7 @@ flowchart TD
   E --> F[Due delivery]
 ```
 
-## 3. Apple Reminders
+## 3. Apple Reminders on macOS
 
 ```mermaid
 flowchart TD

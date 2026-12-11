@@ -1,6 +1,6 @@
 # Design system
 
-Use native macOS controls and system materials. Prefer flat lists, restrained borders and one accent color.
+Use system typography and familiar desktop control styling. Verify layout, focus indicators and contrast in WKWebView, WebView2 and WebKitGTK. Prefer flat lists, restrained borders and one accent color.
 
 | Token | Light | Dark |
 |---|---|---|
