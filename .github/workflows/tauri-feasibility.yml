@@ -1,0 +1,57 @@
+name: Tauri feasibility
+
+on:
+  push:
+    paths:
+      - 'spikes/tauri-feasibility/**'
+      - '.github/workflows/tauri-feasibility.yml'
+  pull_request:
+    paths:
+      - 'spikes/tauri-feasibility/**'
+      - '.github/workflows/tauri-feasibility.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: spikes/tauri-feasibility
+
+jobs:
+  shared:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: spikes/tauri-feasibility/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt
+      - run: cargo +1.100.1 fmt --all --check
+      - run: cargo +1.100.1 test --locked -p brahm-feasibility-core
+
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: spikes/tauri-feasibility/package-lock.json
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev libxdo-dev librsvg2-dev
+      - run: rustup toolchain install 1.100.1 --profile minimal
+      - run: rustup override set 1.100.1
+      - run: npm ci
+      - run: npm run tauri -- build --debug --no-bundle -- --locked
