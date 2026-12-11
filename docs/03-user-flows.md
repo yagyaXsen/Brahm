@@ -4,9 +4,8 @@
 
 ```mermaid
 flowchart TD
-  A[Intro and voice preview] --> B{Apple Reminders available and chosen?}
-  B -->|Skip or denied| C[Choose mode and quiet hours]
-  B -->|Granted and lists selected| C
+  A[Intro and voice preview] --> B[Choose voice interaction and permissions if needed]
+  B --> C[Choose reminders preferences and quiet hours]
   C --> D[Try sample with Done or Snooze]
   D -->|Skip or finish| E[Today]
   D -->|Speech unavailable| F[Visual sample] --> E
@@ -25,7 +24,7 @@ flowchart TD
   E --> F[Due delivery]
 ```
 
-## 3. Apple Reminders on macOS
+## 3. Future Apple Reminders connection on macOS
 
 ```mermaid
 flowchart TD
@@ -71,7 +70,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A[Select Snooze or P1 voice command] --> B{Resolve duration}
+  A[Select Snooze or use a voice command] --> B{Resolve duration}
   B -->|Cancel| C[Keep current schedule]
   B -->|Ambiguous or invalid| D[Offer presets or ask for time] --> B
   B -->|Valid| E[Persist effective time and cancel old attempt]
@@ -119,7 +118,7 @@ flowchart TD
   G --> H
 ```
 
-## 10. External conflict
+## 10. Future external conflict
 
 ```mermaid
 flowchart TD
@@ -134,11 +133,11 @@ flowchart TD
   G --> H
 ```
 
-## 11. P1 voice response
+## 11. Standalone voice response
 
 ```mermaid
 flowchart TD
-  A[Push to talk] --> B{Permission and speech stopped?}
+  A[Push to talk or opt-in reply after playback] --> B{Permission and speech stopped?}
   B -->|Denied or unavailable| C[Use text or buttons]
   B -->|Ready| D[Capture short utterance]
   D -->|Cancel or fail| C

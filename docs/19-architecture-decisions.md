@@ -112,3 +112,19 @@ require an on-device recognizer before opening capture. The Windows and
 Linux spike keeps button actions. Compare local cross-platform engines
 only after recording actual recognition quality, latency and resource
 cost. [Feasibility evidence](17-cross-platform-feasibility.md#phase-1b-two-way-voice)
+
+## ADR 11 · Validate the standalone app before provider integrations
+
+**Decision** · The first production version owns reminder creation, editing,
+deletion, recurrence, delivery, two-way voice, occurrence actions, recovery
+and data locally. Onboarding requires no provider, account or connection.
+Defer Apple Reminders, Google Calendar, Google Tasks, Todoist, Microsoft To
+Do and Outlook Calendar until the standalone product is functional,
+reliable and validated.
+
+**Consequences** · Preserve the provider boundary, EventKit research and
+approved Integrations design references for later. Standalone navigation
+may omit Integrations or show it as coming later. No OAuth, provider sync,
+external API clients or production EventKit belongs in the standalone
+milestone. Start the production foundation after the owner reviews actual
+two-way voice feasibility.

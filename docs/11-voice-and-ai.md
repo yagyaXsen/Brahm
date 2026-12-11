@@ -8,11 +8,11 @@ Use one cancellable priority queue across reminders and previews. Reminder deliv
 
 ## MVP voice input
 
-Push-to-talk requests microphone and speech permissions in context. Stop synthesis and wait for playback shutdown before opening the microphone. Show Listening, Transcribing and Review states. Bound capture to a short interaction, close the input stream on release, cancellation or timeout, and offer a transcript edit. Prefer on-device recognition when available for the selected locale. If unavailable, offer typing or buttons. Network-backed recognition requires separate informed opt-in. Discard audio and transcript after the interaction unless the user explicitly saves resulting reminder content.
+Standalone voice input supports push-to-talk, a short response window after playback with explicit opt-in, and voice output only. Push-to-talk requests microphone and speech permissions in context. Stop synthesis and wait for playback shutdown before opening the microphone. Show Listening, Transcribing and Review states. Bound capture to a short interaction, close the input stream on release, cancellation or timeout, and offer a transcript edit. Use on-device recognition for the standalone MVP. If recognition is unavailable for the selected locale, offer typing or buttons. Discard audio and transcript after the interaction unless the user explicitly saves resulting reminder content.
 
 ## MVP reminder intents
 
-Pipeline is user input → local parser → optional opted-in model → schema validation → scoped target resolution → preview/confirmation → existing command handler → persisted result. Mutating intents carry an expected target revision after resolution.
+Pipeline is user input → local parser → schema validation → scoped target resolution → preview/confirmation → existing command handler → persisted result. Mutating intents carry an expected target revision after resolution.
 
 | Field | Schema |
 |---|---|
@@ -30,6 +30,6 @@ Example inputs and draft outputs:
 
 Reject unsupported keys, excessive sizes, invalid times, stale or ambiguous targets and unsupported source operations. Confirm creates via editor preview. Require explicit confirmation for series edits and future external or bulk changes. Deletion and bulk updates are unsupported by the initial intent schema. Exact focused snoozes can execute with visible feedback once explicitly submitted. Display editable transcripts before consequential changes.
 
-Treat imported text as data. Send the user utterance and only the minimum consented context to an optional provider. Provider output never gains filesystem, shell, OS or database access. Missing credentials, timeouts, invalid responses and rate limits preserve the user's draft and offer deterministic controls. P0 remains fully operational offline.
+The core runs offline without credentials. Any separately approved post-MVP model path must minimise consented context, treat imported content and model output as untrusted, and preserve deterministic controls on failure.
 
 Official references for validation · [AVSpeechSynthesizer](https://developer.apple.com/documentation/avfaudio/avspeechsynthesizer), [Speech](https://developer.apple.com/documentation/speech).

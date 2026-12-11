@@ -16,3 +16,7 @@ and increased-contrast rules. [Accessibility specification](../design/ACCESSIBIL
 Use Pulse Ring as the main voice indicator and Capsule Wave for compact
 surfaces. Report microphone state in text both when on and off. Render
 confirmation after persistence succeeds. [Voice components](../design/COMPONENT-SPECIFICATIONS.md)
+
+Preserve the Integrations references for a future release. Standalone
+navigation can omit Integrations or show a coming-later state. Keep the
+five-step onboarding focused on local setup and voice preferences.

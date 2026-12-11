@@ -1,10 +1,12 @@
 # Integrations
 
+Integrations are deferred until the standalone MVP is functional, reliable and validated. The first release ships without OAuth, provider synchronization, API clients or production EventKit. The provider boundary and approved screen references below support future work.
+
 ## Apple Reminders (macOS only)
 
-Recommend a read-only EventKit projection. Apple owns title, notes, list, recurrence, due time, deletion and source completion. The local app owns voice opt-in, mode, follow-ups, local snooze and local occurrence resolution. EventKit permission may allow writes at the OS level. The P0 adapter exposes no write command.
+Recommend a read-only EventKit projection. Apple owns title, notes, list, recurrence, due time, deletion and source completion. The local app owns voice opt-in, mode, follow-ups, local snooze and local occurrence resolution. EventKit permission may allow writes at the OS level. The proposed first adapter exposes no write command.
 
-| Operation | P0 behavior |
+| Operation | Proposed post-MVP behavior |
 |---|---|
 | Connect | Explain list access and local use before requesting reminder authorization. Show denied/revoked status and retry guidance. |
 | List selection | Project selected lists. Require per-list voice opt-in. Disabling voice cancels speech while retaining visual delivery. Deselecting cancels all pending delivery for that list. |
@@ -18,7 +20,7 @@ Fetch selected-list snapshots initially, on debounced store-change notifications
 
 Use provider item ID scoped to connection. Verify secondary external IDs are unique and consistent before any remap. If identity is ambiguous, withhold affected delivery until reconciliation can resolve it. Diff timing separately from metadata. Metadata changes preserve a local snooze. Source due or recurrence changes invalidate obsolete occurrences, including stale local snooze. Source completion wins and source deletion cancels. Reopening source items requires a new eligible future slot or explicit local recovery. Keep deduplication markers for resolved slots when they can be matched reliably after refresh.
 
-P0 allows only the timed source slot exposed reliably by EventKit for recurring items. Do not expand an external rule locally until actual series behavior, completion rollover and stable identity are verified. Test disabled voice lists and repeated snapshots. The app cannot promise suppression of Apple alerts. Users can adjust Apple Reminders notifications separately in System Settings.
+The proposed initial import allows only the timed source slot exposed reliably by EventKit for recurring items. Do not expand an external rule locally until actual series behavior, completion rollover and stable identity are verified. Test disabled voice lists and repeated snapshots. The app cannot promise suppression of Apple alerts. Users can adjust Apple Reminders notifications separately in System Settings.
 
 ## Provider boundary
 
