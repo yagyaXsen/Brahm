@@ -112,3 +112,34 @@ require an on-device recognizer before opening capture. The Windows and
 Linux spike keeps button actions. Compare local cross-platform engines
 only after recording actual recognition quality, latency and resource
 cost. [Feasibility evidence](17-cross-platform-feasibility.md#phase-1b-two-way-voice)
+
+## ADR 11 · Validate the standalone app before provider integrations
+
+**Decision** · The first production version owns reminder creation, editing,
+deletion, recurrence, delivery, two-way voice, occurrence actions, recovery
+and data locally. Onboarding requires no provider, account or connection.
+Defer Apple Reminders, Google Calendar, Google Tasks, Todoist, Microsoft To
+Do and Outlook Calendar until the standalone product is functional,
+reliable and validated.
+
+**Consequences** · Preserve the provider boundary, EventKit research and
+approved Integrations design references for later. Standalone navigation
+may omit Integrations or show it as coming later. No OAuth, provider sync,
+external API clients or production EventKit belongs in the standalone
+milestone. Start the production foundation after the owner reviews actual
+two-way voice feasibility.
+
+## ADR 12 · Separate the desktop product from the feasibility spikes
+
+**Decision** · The production application uses `com.yagyaxsen.brahm` and an
+independent `brahm.sqlite` store. The Tauri shell owns window lifecycle, typed
+IPC and platform adapters. The reminder crate owns revision-checked
+commands, recurrence, settings, and transactional SQLite claims. The React
+application reads snapshots and sends typed intents.
+
+**Consequences** · Feasibility data stays in its original profiles. Use a
+main-window capability for data management and a narrower floating-window
+capability for the current reminder and microphone interaction. The
+desktop links directly to the approved token sheet and bundles licensed
+Geist assets. The owner confirmed the core macOS two-way spike experience
+and approved beginning the production foundation.

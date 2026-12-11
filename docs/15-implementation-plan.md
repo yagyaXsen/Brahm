@@ -1,17 +1,24 @@
 # Implementation plan
 
-Phases 0 and 1 cover the architecture revision and isolated technical spike. Phase 2 requires owner approval after reviewing native device evidence. macOS is first for manual validation. Windows is a primary platform with independent build and device gates.
+Milestone A established the cross-platform architecture, reconciled the
+approved design, and recorded standalone-first scope. Milestone B focuses
+on actual two-way voice feasibility. The owner confirmed the core macOS voice interaction and authorized the production foundation and approved UI. Track remaining device evidence independently.
 
-| Phase | Deliverable and exit check |
+| Order | Deliverable and exit check |
 |---|---|
-| 0 · Cross-platform design | Update the original planning package, preserve Swift research, agree on shared and OS-specific boundaries. |
-| 1 · Technical feasibility | Tauri diagnostic shell, SQLite and Rust scheduler, speech contract, tray, overlay and recovery probes. Verify shared logic, frontend build, native compilation and device behavior separately. |
-| 2 · Production foundation | Production Tauri project, shared layout/navigation, settings and onboarding. Validate background lifecycle on primary platforms before depending on it. |
-| 3 · Reminder management | CRUD, data migrations, recurrence, search, filters and activity retention. |
-| 4 · Production engine | Durable recovery, quiet hours, serialized voice, actionable panel and snooze/reschedule/follow-ups. |
-| 5 · Platform adapters | macOS and Windows native tests, Linux compatibility and graceful fallback. |
-| 6 · External integrations | Read-only EventKit, provider contracts, identity reconciliation, permissions and duplicate prevention. Assess future providers separately. |
-| 7 · Conversational features | MVP push-to-talk and opt-in bounded conversation for deterministic reminder intents. Task shortcuts and broader context are later work. |
-| 8 · Quality and packaging | Resource benchmarks, accessibility, reliability, security and OS-specific packaging verification. |
+| 1 · Two-way voice feasibility | In the isolated Tauri spike, validate offline microphone capture, recognition, revision-checked snooze, persisted deadline and spoken confirmation. Test push-to-talk before opt-in conversation. |
+| 2 · Production application foundation | Create a separate Tauri project with typed IPC, SQLite migrations, shared shell, lifecycle and platform adapter boundaries. |
+| 3 · Standalone reminder management | Implement local create, edit, delete, recurrence, occurrence actions, search, filters and activity. |
+| 4 · Production voice and reminder engine | Ship bounded two-way voice, a keyboard fallback, quiet hours, serialized speech, recovery and follow-ups. |
+| 5 · Approved desktop UI | Implement the approved design and verify responsiveness, keyboard access, screen readers, dark/light themes and desktop behavior. Scope onboarding to local use. |
+| 6 · Cross-platform validation and polish | Verify standalone workflows offline. Use independent macOS and Windows device gates and assess Linux separately. Measure startup and idle resources, and verify packaging. |
+| 7 · External reminder integrations | Begin only after the standalone product is functional, reliable and validated. Keep provider contracts separate and assess authorization, sync and identity by provider. |
+| 8 · Advanced AI capabilities | Review broader natural-language workflows after standalone delivery, with independent scope and evaluation. |
 
-Use the [platform matrix](18-platform-validation-matrix.md) for Phase 1 sign-off. Resolve native feasibility blockers or approve a documented fallback before starting the production foundation.
+[Platform matrix](18-platform-validation-matrix.md) · [Acceptance criteria](14-testing-and-acceptance.md)
+
+## Repository structure
+
+The current GitHub default is `main`. The cross-platform
+foundation and approved design landed through PRs #1 and #2 respectively,
+with PR #2 targeting `feat/cross-platform-foundation`. Production milestones use dedicated feature branches based on `main`. Historical pull requests remain available.
