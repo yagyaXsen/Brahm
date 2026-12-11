@@ -1,6 +1,6 @@
 # Cross-platform feasibility
 
-Brahm is a local-first assistant that speaks reminders when platform support is available, provides actionable visual reminders and follows up within a user-controlled limit. Phase 1 is an isolated diagnostic spike. Production work remains gated on native validation and owner approval.
+Brahm is a local-first assistant that speaks reminders when platform support is available, provides actionable visual reminders and follows up within a user-controlled limit. Phase 1 is an isolated diagnostic spike. The owner later approved production foundation work. See the [production status](20-production-desktop.md) for current findings.
 
 ## Environment and toolchain
 
@@ -163,3 +163,12 @@ output-only workflow. Relaunching the locally signed Milestone B bundle
 confirmed native process startup and SQLite schema version 2 with a clean
 integrity check. Native microphone action validation remains open.
 [Milestone B CI](https://github.com/yagyaXsen/Brahm/actions/runs/48873275993)
+
+## Owner-reported two-way voice evidence
+
+The owner confirmed the core two-way voice interaction works on macOS in the
+isolated spike. This is an owner-reported result. No separate result was
+reported for microphone timeout, offline transcription, automatic
+conversation, permission denial or the exact saved deadline. The earlier
+capability-only observation for offline English still applies. Windows and
+Linux device behavior remains unverified.

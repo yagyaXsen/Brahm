@@ -1,6 +1,6 @@
 # Project instructions
 
-- Phase 1 authorizes the isolated Tauri project under `spikes/tauri-feasibility/`. Preserve `spikes/BrahmFeasibility/` as historical macOS research. Production implementation and Phase 2 require explicit product-owner approval after review of real two-way voice feasibility.
+- The owner approved production foundation and approved UI work after reporting that the core macOS two-way spike works. Build production at the repository root. Preserve both isolated feasibility projects as research.
 - The first production MVP is a standalone offline reminder app with bounded two-way voice and keyboard parity. Defer external reminder integrations until the standalone app is functional, reliable and validated. Keep provider architecture and the approved design handoff as future references.
 - Prioritize local-first operation, predictable delivery, accessibility, privacy and platform-appropriate desktop conventions. Provide a keyboard-accessible visual path for every voice action.
 - Keep recurrence, state transitions and policy deterministic. Inject clocks and platform services. Persist mutations through one writer and keep UI and provider adapters outside the domain engine.

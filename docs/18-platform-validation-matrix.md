@@ -61,3 +61,9 @@ remain open.
 | On-device recognition capability | PASS · en-US capability flag on the owner Mac. Hindi offline asset unavailable. | NOT TESTED | NOT TESTED |
 | Audio capture and transcription | MANUAL VALIDATION REQUIRED · Both push-to-talk and opt-in conversation | NOT TESTED · Button fallback | NOT TESTED · Button fallback |
 | Voice intent and persistence | PASS · Deterministic Rust/SQLite and simulated callback tests. MANUAL VALIDATION REQUIRED · Actual spoken snooze. | Shared automated logic | Shared automated logic |
+
+## Owner-reported core voice result
+
+macOS · PASS, owner-reported for the core two-way interaction in the spike.
+The separate microphone cases and the production app's complete voice
+workflow still require device checks.

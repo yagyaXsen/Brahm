@@ -128,3 +128,18 @@ may omit Integrations or show it as coming later. No OAuth, provider sync,
 external API clients or production EventKit belongs in the standalone
 milestone. Start the production foundation after the owner reviews actual
 two-way voice feasibility.
+
+## ADR 12 · Separate the desktop product from the feasibility spikes
+
+**Decision** · The production application uses `com.yagyaxsen.brahm` and an
+independent `brahm.sqlite` store. The Tauri shell owns window lifecycle, typed
+IPC and platform adapters. The reminder crate owns revision-checked
+commands, recurrence, settings, and transactional SQLite claims. The React
+application reads snapshots and sends typed intents.
+
+**Consequences** · Feasibility data stays in its original profiles. Use a
+main-window capability for data management and a narrower floating-window
+capability for the current reminder and microphone interaction. The
+desktop links directly to the approved token sheet and bundles licensed
+Geist assets. The owner confirmed the core macOS two-way spike experience
+and approved beginning the production foundation.

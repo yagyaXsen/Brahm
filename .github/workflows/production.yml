@@ -1,0 +1,67 @@
+name: Brahm desktop
+
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'src-tauri/**'
+      - 'crates/**'
+      - 'design/tokens/**'
+      - 'Cargo.*'
+      - 'package*.json'
+      - 'index.html'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - '.github/workflows/production.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'src-tauri/**'
+      - 'crates/**'
+      - 'design/tokens/**'
+      - 'Cargo.*'
+      - 'package*.json'
+      - 'index.html'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - '.github/workflows/production.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shared:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt
+      - run: cargo +1.100.1 fmt --all --check
+      - run: cargo +1.100.1 test --locked -p brahm-reminders
+      - run: python3 design/tokens/build_tokens.py --check
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev libxdo-dev librsvg2-dev
+      - run: rustup toolchain install 1.100.1 --profile minimal
+      - run: rustup override set 1.100.1
+      - run: npm ci
+      - run: npm run tauri -- build --debug --no-bundle -- --locked

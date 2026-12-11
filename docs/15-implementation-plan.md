@@ -2,8 +2,7 @@
 
 Milestone A established the cross-platform architecture, reconciled the
 approved design, and recorded standalone-first scope. Milestone B focuses
-on actual two-way voice feasibility. Production foundation work requires
-owner approval after reviewing the microphone-to-persisted-action evidence.
+on actual two-way voice feasibility. The owner confirmed the core macOS voice interaction and authorized the production foundation and approved UI. Track remaining device evidence independently.
 
 | Order | Deliverable and exit check |
 |---|---|
@@ -20,9 +19,6 @@ owner approval after reviewing the microphone-to-persisted-action evidence.
 
 ## Repository structure
 
-The current GitHub default is `feat/macos-feasibility`. The cross-platform
+The current GitHub default is `main`. The cross-platform
 foundation and approved design landed through PRs #1 and #2 respectively,
-with PR #2 targeting `feat/cross-platform-foundation`. After owner approval,
-establish `main` from the reviewed cross-platform foundation as the stable
-default, use feature branches for isolated milestones, and retain the
-historical branches and pull requests.
+with PR #2 targeting `feat/cross-platform-foundation`. Production milestones use dedicated feature branches based on `main`. Historical pull requests remain available.

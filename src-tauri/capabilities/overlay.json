@@ -1,0 +1,9 @@
+{
+  "identifier": "overlay",
+  "windows": ["overlay"],
+  "permissions": [
+    "core:event:allow-listen", "core:event:allow-unlisten",
+    "allow-snapshot", "allow-act", "allow-dismiss", "allow-stop-audio",
+    "allow-reply-start", "allow-reply-finish", "allow-reply-cancel", "allow-reply-accept"
+  ]
+}

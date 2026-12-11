@@ -14,9 +14,7 @@ a reply, and follows up within limits you control.
 >
 > **Brahm** · “Sure, I'll remind you in 30 minutes.”
 
-This example shows a planned standalone MVP interaction. The macOS feasibility
-spike implements the voice path, and real microphone-to-saved-snooze validation
-is still pending.
+This example shows a planned standalone MVP interaction. The owner confirmed the core macOS voice interaction in the feasibility spike. Production device validation is pending.
 
 ## Project status
 
@@ -26,11 +24,11 @@ a floating panel, a tray or menu bar, and cancellable native macOS speech.
 Six Rust and SQLite tests passed in the initial validation. The latest
 Milestone B local run passed eleven tests, including simulated recognition
 callbacks. The owner reported twelve macOS device checks passed for the
-output-only spike. Production development is at the feasibility stage.
+output-only spike. The separate production desktop project is in development.
 
 | Platform | Priority | Evidence |
 |---|---|---|
-| macOS | Primary | Native build, plus owner-reported startup, audible playback, scheduling and recovery checks for the output-only spike. Two-way voice device validation is pending. |
+| macOS | Primary | Native build, plus owner-reported startup, audible playback, scheduling and recovery checks for the output-only spike. Core two-way interaction owner-confirmed in the spike. Production runtime and native edge cases are pending. |
 | Windows | Primary | Native CI build passed. Device behavior awaits validation. |
 | Linux | Secondary | Native CI build passed. Device behavior awaits validation. |
 
@@ -79,6 +77,28 @@ adapters keep platform-specific behavior outside the shared reminder engine.
 6. Cross-platform validation and standalone product polish
 7. External reminder integrations
 8. Advanced AI capabilities
+
+## Run the desktop app
+
+Use Node 24, Rust 1.100.1, and the platform prerequisites listed in the
+[spike setup](spikes/tauri-feasibility/README.md). From the repository root:
+
+```sh
+npm ci
+cargo test --locked -p brahm-reminders
+npm run tauri -- dev
+npm run tauri -- build --debug --no-bundle -- --locked
+```
+
+On macOS, use a bundle for microphone permission checks:
+
+```sh
+npm run tauri -- build --debug --bundles app -- --locked
+codesign --force --sign - "target/debug/bundle/macos/Brahm.app"
+open "target/debug/bundle/macos/Brahm.app"
+```
+
+[Production foundation and validation status](docs/20-production-desktop.md)
 
 ## Run the macOS feasibility spike
 

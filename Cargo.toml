@@ -1,0 +1,4 @@
+[workspace]
+members = ["crates/reminders", "src-tauri"]
+default-members = ["crates/reminders"]
+resolver = "2"
