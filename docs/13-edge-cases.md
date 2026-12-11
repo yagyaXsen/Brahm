@@ -4,6 +4,7 @@
 |---|---|---|
 | Sleep | Reconcile on wake using grace window and grouped backlog. | No speech during sleep and one eligible catch-up speech at most. |
 | Shutdown | Reconcile after the app launches again. | Older due items show Missed and current ones use normal grace. |
+| Tray unavailable | Keep the main window available and explain process lifetime. | Closing the only usable surface does not leave an inaccessible background process. |
 | App quit | In-process delivery stops. Respect actual login registration. | Relaunch restores persisted schedule. |
 | Restart during speech | Recover uncertain committed attempt without replay. | Same claim yields at most one speech start across restart. |
 | Offline | Deliver local reminders using available system voices. | Create, deliver, snooze and complete with networking disabled. |

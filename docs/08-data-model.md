@@ -1,6 +1,6 @@
 # Local data model
 
-Use UUID primary keys unless specified. Dates are UTC instants unless represented as calendar components. Store enum values with a versioned encoding. Store relationships by required IDs where applicable.
+Use UUID primary keys unless specified. Store UTC instants as integer Unix milliseconds. Store recurrence wall time, IANA zone and calendar semantics separately. Store enum values with a versioned encoding. Store relationships by required IDs where applicable.
 
 ```mermaid
 erDiagram
@@ -26,4 +26,4 @@ erDiagram
 | UserPreferences | singleton key, voice ID/language/name/tone/rate/volume, voiceEnabled Bool, defaultMode enum, snooze duration, quiet intervals and days, priority exception Bool, pause state, login desired Bool, privacy style enum | Persist preferences separately from actual system authorization and registration state. |
 | ActivityEvent | timestamp Date, kind enum, occurrenceID UUID?, source enum, reason enum? | Append with transition where possible. No raw transcripts or payloads. Expire by retention or clear on data deletion. |
 
-Use explicit unique keys or adapter-enforced composite keys with single-writer checks backed by storage constraints where available. Persist deadlines, attempt claims, revisions and source fingerprints. Derive dashboard groups, overdue status, next timer and display strings. Index deadline and history fetches as supported and validate query costs. Use versioned schemas and migration fixtures. Migration failure preserves the store and disables delivery until recovery. Explicit data deletion first cancels pending work. Future provider tokens belong in Keychain.
+Enable foreign keys on every connection. Use explicit composite uniqueness over definition and nominal slot key, and over occurrence, generation and attempt ordinal. External identity is unique within a provider connection. Route all writes through the Rust store. Use an immediate transaction to claim an attempt and advance the occurrence deadline together. Add a partial index on active next-attempt timestamps and an activity timestamp index for retention. Cascade owned occurrences and attempts on final purge, and retain only permitted content-free history. Apply versioned SQL migrations transactionally and reject future schema versions. Persist deadlines, attempt claims, revisions and source fingerprints. Derive dashboard groups, overdue status, next timer and display strings. Index deadline and history fetches as supported and validate query costs. Use versioned schemas and migration fixtures. Migration failure preserves the store and disables delivery until recovery. Explicit data deletion first cancels pending work. Future provider tokens belong in Keychain.

@@ -1,6 +1,6 @@
 # Testing and acceptance
 
-Use XCTest and injected wall/monotonic clocks, time-zone fixtures and fake delivery and provider adapters. Advance clocks explicitly. Use temporary SwiftData stores for reopen, race, migration and failing-save tests. Test representative EventKit behavior on a disposable account/list on a supported Mac. Exercise UI with XCTest where practical, then verify menu bar, VoiceOver, Space transitions and permissions manually on signed builds.
+Use Rust tests and injected wall/monotonic clocks, time-zone fixtures and fake delivery and provider adapters. Advance clocks explicitly. Use temporary SQLite stores for reopen, race, migration and failing-save tests. Test representative EventKit behavior on a disposable account/list on a supported Mac. Exercise frontend logic with Vitest where it adds value and verify tray, overlay, screen readers and permissions manually by platform. CI builds on independent OS runners. Benchmark startup and resources on each native target.
 
 | Given | When | Then |
 |---|---|---|
@@ -21,7 +21,7 @@ Unit coverage also includes calendar gaps/overlaps, quiet hours across midnight,
 
 ## Provisional engineering targets
 
-Benchmark on a baseline Apple Silicon Mac with macOS 14, installed voice and 1,000 definitions. Record OS, hardware, workload and instrumentation.
+Start benchmarks on Apple Silicon with macOS 14, an installed voice and 1,000 definitions. Repeat on representative Windows and Linux devices. Record OS, hardware, workload and instrumentation.
 
 | Quality | Proposed target |
 |---|---|

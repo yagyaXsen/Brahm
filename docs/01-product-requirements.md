@@ -17,7 +17,7 @@ Visual alerts are easy to miss while studying or working. A student repeating a 
 
 ## Scope and status
 
-**P0 requirements** include the above, basic daily/weekly/selected-weekday recurrence, Gentle and Persistent modes, local settings, launch-at-login preference and optional Apple Reminders access. The Phase 1 deployment target is macOS 14 Sonoma with local development distribution. Apple Silicon is the primary validation target.
+**P0 requirements** include the above, basic daily/weekly/selected-weekday recurrence, Gentle and Persistent modes, local settings, launch-at-login preference and optional Apple Reminders access. The primary targets are macOS and Windows. Linux is secondary, with Android and iOS deferred. Start device validation on macOS. Apple Reminders is optional and macOS-specific. Platform baselines are proposals until validated.
 
 **P1 candidates** include monthly/custom recurrence, typed natural language, push-to-talk, explicit task shortcuts, richer integration controls and Smart Mode limited to supported context. **P2 candidates** include additional providers, cloud voices, cross-device sync and broader platforms. Team features, continuous listening, remote storage and autonomous execution are outside the initial product.
 

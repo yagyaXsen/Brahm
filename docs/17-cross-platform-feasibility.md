@@ -1,0 +1,98 @@
+# Cross-platform feasibility
+
+Brahm is a local-first assistant that speaks reminders when platform support is available, provides actionable visual reminders and follows up within a user-controlled limit. Phase 1 is an isolated diagnostic spike. Production work remains gated on native validation and owner approval.
+
+## Environment and toolchain
+
+The Cloud machine is Debian 13 x86_64 with Node 24.22.3 and npm 11.19.1. A temporary Rust 1.100.1 toolchain was installed under `/tmp` from the checksum-verified Rustup distribution. Both lockfiles are committed. The resolved spike uses Tauri/CLI 2.13.0, Vite 7.3.8 and rusqlite 0.37 with bundled SQLite.
+
+The base machine lacked GLib, GTK3, WebKitGTK 4.1 and AppIndicator development metadata. The first `cargo check --locked -p brahm-tauri-feasibility` stopped at `glib-2.0.pc`. Debian APT packages were downloaded through signed repository metadata and extracted under `/tmp` without a system installation. The extracted dependency metadata reported GLib 2.84.4, GTK 3.24.49, WebKitGTK 2.52.6 and Ayatana AppIndicator 0.5.94. The shell had no configured graphical display. A virtual X11 display was used for a later startup probe. The Tauri docs website request returned a proxy 403, but its official GitHub source was available. [Tauri prerequisites source](https://github.com/tauri-apps/tauri-docs/blob/v2/src/content/docs/start/prerequisites.mdx)
+
+## Verification record
+
+| Layer | Status and evidence |
+|---|---|
+| Shared Rust and SQLite | PASS. `cargo test --locked -p brahm-feasibility-core` runs five tests covering deadlines, bounded follow-ups, stale actions, completion, simulated recovery, SQLite reopen and mock speech. |
+| Frontend | PASS. `npm ci` and `npm run build` completed TypeScript checking and the Vite production bundle. Frontend behavioral tests remain outside this spike. |
+| Linux native | PASS. With extracted Debian dependencies, `cargo check --locked -p brahm-tauri-feasibility` and `npm run tauri -- build --debug --no-bundle -- --locked` succeeded. The output was an x86-64 ELF and all linked libraries resolved with the local library path. |
+| Native CI builds | PASS. GitHub Actions built unbundled debug executables on macos-15, windows-2025 and ubuntu-24.04. The shared frontend and Rust job also passed. [CI run](https://github.com/yagyaXsen/Brahm/actions/runs/48768052322) |
+| Linux virtual-display startup | BLOCKED. Under Xvfb, WebKitGTK terminated the process (exit 133) while spawning its hardcoded system-path `WebKitNetworkProcess`. Workspace-local libraries enabled linking but the helper was absent from its expected system location. No IPC or UI behavior was verified. |
+| Device runtime | MANUAL VALIDATION REQUIRED. Compilation does not exercise a WebView, tray host, monitor layout, session or audio output. |
+
+## Scope and limitations
+
+- Typed Tauri IPC connects the React diagnostic view to the Rust store. The primary and overlay views get different capability allowlists. SQLite lives in the spike’s app-data directory. The initial migration is transactional and the core refuses a newer database version.
+- A durable deadline and unique claim plus schedule update commit before an overlay request. Only one panel is requested per reconciliation pass; other claims are visible in the main list. Stale UI actions are rejected. A crash after claim commit can suppress a presentation that never happened. Older deadlines become overdue, and multiple elapsed retry slots within the window coalesce. No exactly-once guarantee applies to physical output.
+- The driver lives outside React, sleeps up to 60 seconds, wakes after mutations or explicit reconciliation, and rereads wall time. Reopen behavior is tested with SQLite; physical wake signals and session-lock handling are deferred native work.
+- The tray offers Hide, Open, Pause, Resume and Quit. On macOS with a tray, close hides the main window and Dock reopen restores it when no windows are visible. Other configurations retain the minimize fallback. The floating window requests always-on-top and no initial focus. Focus, positioning, dismiss and multiple-display behavior depend on the OS.
+- The shared core tests use mock speech. On macOS the desktop also starts local system speech for the sample and the first valid claim per pass. Windows and Linux use visual delivery. The official Tauri autostart plugin documents enable, disable and status for macOS, Windows and Linux. For production, compare its behavior with the intended packaged app and native approval flow. Keep registration behind an explicit user action and narrowly scoped Rust command. This spike makes no registrations. Native notifications, secure credential storage and EventKit remain device-dependent follow-on probes.
+- CSP and generated command permissions are scoped to bundled local windows. The shell exposes no generic process, file or SQL command. Production adapters must preserve that boundary.
+- The earlier Swift Xcode project and its [historical report](17-macos-feasibility-report.md) remain available for macOS-specific research. They still require native validation.
+
+See the [Mac build commands](../spikes/tauri-feasibility/README.md) and [manual device tests](18-platform-validation-matrix.md).
+
+Autostart API reference · [Tauri plugin source](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/autostart).
+
+
+## Phase 1B local macOS record
+
+Tested on 11 December 2026 in an Aqua session on an Apple M3 Mac (Mac15,3,
+8 GB RAM), macOS 27.2.1 build 26B131, arm64. Apple Command Line Tools, Apple
+clang 21.0.0 and macOS SDK 27.2 were present. The default Rust and Cargo
+binaries already reported the requested 1.100.1. Rustup's version-named alias
+needed a toolchain refresh that the sandbox blocked. The existing 1.100.1
+installation was used. The system Node was 26.5.0. A temporary direct Node
+24.24.0 arm64 installation used the installed npm 11.17.0. The npm wrapper
+installer failed with npm's script-approval error, so the architecture-specific
+binary package was installed directly. The network-restricted shell could
+not resolve npm or Cargo registries. Approved fetches completed without
+changing either lockfile.
+
+| Local check | Status and evidence |
+|---|---|
+| TypeScript and Vite | PASS · `npm ci`, `tsc --noEmit` and locked Vite 7.3.8 production bundle. TypeScript 5.9.3 and Tauri API/CLI 2.13.0. |
+| Core and SQLite | PASS · Six locked Rust tests with rusqlite 0.37.0 and bundled SQLite. Coverage includes simultaneous claims, elapsed time across the UTC instant of US spring DST, stale actions, snooze, completion, bounded retries, simulated recovery, reopen and mock speech. Calendar recurrence is outside this probe. |
+| Native compilation | PASS · Locked unbundled debug build produced the arm64 executable. A separate local debug app bundle was built for native automation discovery. |
+| Native process and app-data SQLite | PASS · Executable launched and created the isolated 20,480-byte database. Read-only inspection returned schema version 1 and `quick_check=ok`. |
+| Visible startup and native WebView-to-Rust IPC | BLOCKED · Desktop automation could not discover the unbundled binary and was denied access to the debug bundle. UI command responses and visible controls require owner confirmation. |
+| Speech, tray and complete reminder flow | MANUAL VALIDATION REQUIRED · Run the owner checklist, including the 30-second background delivery, 10-minute snooze, second audible delivery, Done and obsolete follow-up check. |
+| Physical sleep, lock, focus, multi-display and fullscreen | MANUAL VALIDATION REQUIRED · Core tests inject time. Native sleep/wake and window behavior require the Mac session owner. |
+| Quiet hours, Apple Reminders and login registration | NOT TESTED · Quiet hours are unimplemented. The historical Swift read-only and opt-in login probes were reviewed without activating them. |
+
+The routine scheduler waits for the nearest deadline or mutation with a
+60-second reconciliation cap. Speech exit polling runs at 200 ms only when a
+speech process is active. The diagnostic UI may refresh on the idle
+reconciliation pass. Native power events and lock-state suppression remain
+open. An abrupt app termination can leave a speech child until the current
+utterance ends. Explicit quit stops and reaps it.
+
+Windows device coverage still needs Windows 11 SpeechSynthesis/SAPI, the
+notification area, overlay focus and power/WTS resume behavior. Linux needs a
+supported speech service such as Speech Dispatcher, AppIndicator host coverage,
+Wayland and X11 focus behavior, and a system-installed WebKitGTK 4.1 and helper
+processes. Prior CI evidence applies to its recorded revision.
+
+Owner walkthrough and timings are in the [spike README](../spikes/tauri-feasibility/README.md#macos-phase-1b-device-checks).
+
+### Resource measurements
+
+One unbundled debug launch against the initialized, empty spike database.
+The first `lsof` observation of the open SQLite file was 2.22 seconds after
+launch. This includes polling overhead and does not measure when the WebView
+becomes interactive. The main process measured 104.4 MiB RSS and 58.0% CPU
+at that observation. Four subsequent macOS `ps` samples were:
+
+| Elapsed | Main-process CPU | Main-process RSS |
+|---|---:|---:|
+| 17 s | 7.6% | 48.2 MiB |
+| 33 s | 4.7% | 59.6 MiB |
+| 48 s | 1.8% | 43.8 MiB |
+| 63 s | 7.5% | 43.2 MiB |
+
+These point samples include residual startup activity and exclude WebKit
+helpers, which were not attributed to an individual app. The last sample was
+near the idle reconciliation interval. A single run cannot attribute that
+CPU sample to the scheduler or establish sustained idle CPU. Hidden-window
+and active-speech memory remain MANUAL VALIDATION REQUIRED. Compare repeated
+samples of the main process and its attributable WebKit and speech processes
+with the dashboard open, hidden and speaking.

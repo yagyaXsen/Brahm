@@ -31,3 +31,65 @@
 **Alternatives and reasoning** · Immediate import or write-back would depend on unverified timing, identity and recurrence behavior.
 **Consequences** · Source events remain visible for analysis. Completion write-back remains deferred.
 **Verification** · Entitlements, permission UI, recurring slots, deletion and stable identity require native observation.
+
+## ADR 05 · Shared Tauri application
+
+**Context** · macOS and Windows are primary targets. Linux is a secondary target. The earlier SwiftUI app model ties product UI, persistence and permissions to Apple APIs.
+
+**Decision** · Use Tauri v2 with React/TypeScript and a Rust application boundary. Keep SwiftUI/AppKit feasibility sources as research for macOS behavior.
+
+**Alternatives and reasoning** · Electron offers a consistent Chromium runtime and a mature desktop surface. Tauri uses system WebViews and lets the Rust scheduler own local state without a Node runtime in the app. Keep Electron as a fallback if measured WebView differences or native integration costs outweigh these benefits. SwiftUI remains valuable for Apple-specific research but would require a separate Windows UI.
+
+**Consequences** · WebView2, WKWebView and WebKitGTK need separate rendering and accessibility checks. Package metadata and permission configuration are platform-specific.
+
+**Verification** · See the current feasibility report and platform matrix.
+
+## ADR 06 · Rust and SQLite
+
+**Context** · The scheduler runs with closed windows and must recover durable deadlines on all platforms.
+
+**Decision** · Rust owns policy and writes. SQLite groups a claim and deadline transition in one transaction with durable uniqueness. Keep the core testable without the Tauri shell.
+
+**Alternatives and reasoning** · SwiftData ties the store to macOS. Frontend timers, Web storage and direct SQL IPC cannot provide the required ownership and lifecycle guarantees.
+
+**Consequences** · Database versions and migration failures are part of the application contract. A claim written before output can lose audible delivery on a crash, but prevents replay of the same attempt.
+
+**Verification** · See deterministic tests and their reported results.
+
+## ADR 07 · Capability adapters
+
+**Context** · Desktop hosts vary in tray presence, overlay control, speech, session events, login approval and credential storage.
+
+**Decision** · Use small platform adapters where a feature crosses native APIs. Query actual availability, use visual fallback, and keep read-only provider data separate. The mock speech adapter tests the contract and produces no audio.
+
+**Alternatives and reasoning** · Shared behavior with hardcoded platform assumptions would make unsupported paths fail opaquely. A helper per OS is a later option if bindings or plugins cannot support an API safely.
+
+**Consequences** · Device evidence defines each supported capability independently. Neither a build nor a simulated resume proves desktop behavior.
+
+**Verification** · Device validation pending per the platform matrix.
+
+## ADR 08 · Use the macOS system speech command for Phase 1B
+
+**Context** · The diagnostic spike needs local system speech with cancellation
+and a measurable process outcome on the owner’s Mac.
+
+**Decision** · Use a macOS-only `SpeechService` implementation around
+`/usr/bin/say`. Pass reminder text through stdin, own and reap a single
+child, and report failures without logging reminder content. Speech uses the
+system voice and output level. A new request replaces in-flight playback.
+Done and Snooze cancel playback owned by the acted-on reminder. Keep
+`AVSpeechSynthesizer` from the Swift research as the candidate for an in-process
+production adapter. Apple deprecates AppKit’s `NSSpeechSynthesizer`. [Apple speech API](https://developer.apple.com/documentation/appkit/nsspeechsynthesizer)
+
+**Consequences** · Process exit provides a probe outcome. Owners must confirm
+audibility and output routing directly. Windows and Linux retain visual
+delivery while their adapters are evaluated.
+
+**Decision for future probes** · Start with a narrow in-process EventKit bridge
+that carries value snapshots and generation IDs across the Rust boundary.
+Request full Reminders access when a user explicitly chooses import and enforce
+read-only operation in Brahm. Validate signing, denial, list selection and
+recurrence identity with the preserved Swift probe. Consider a helper only if
+bindings or packaging require it. Evaluate `SMAppService.mainApp` in a
+signed bundle for an explicit user-controlled login toggle, including OS
+approval and de-registration. [Apple EventKit access](https://developer.apple.com/documentation/eventkit/accessing-the-event-store)
